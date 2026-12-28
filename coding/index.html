@@ -387,6 +387,109 @@
     .syn-mem-val { color: #0F172A; }
     .syn-mem-type { font-size: 10.5px; background: #E0F2FE; color: #0369A1; padding: 1px 6px; border-radius: 999px; }
 
+    /* PaiPai Cat Talking Mentor + Codemao-Style Story / Anatomy / Interact Scenes */
+    .pp-mentor-bar {
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B; border-radius: 16px; padding: 10px 12px;
+    }
+    body.eye-care .pp-mentor-bar { background: #F3E8CE; border-color: #C49746; }
+    .pp-avatar-wrap { position: relative; flex-shrink: 0; width: 62px; height: 62px; display: grid; place-items: center; }
+    .pp-avatar-wrap.talking svg { animation: ppBounce 0.65s ease-in-out infinite; }
+    .pp-mood-tag {
+      position: absolute; bottom: -2px; right: -3px; width: 24px; height: 24px; border-radius: 999px;
+      background: #FFF; border: 2px solid #F59E0B; display: grid; place-items: center; font-size: 13px;
+    }
+    .pp-bubble { flex: 1; min-width: 0; }
+    .pp-speech-text { font-size: 14px; font-weight: 800; color: #1E293B; line-height: 1.52; }
+    .pp-wave-pill {
+      font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+      background: #FFF; color: #92400E; border: 1.5px solid #FCD34D;
+    }
+    .pp-wave-pill.on { background: #059669; color: #FFF; border-color: #059669; animation: ppPulse 1.1s ease-in-out infinite; }
+    @keyframes ppBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes ppPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    .story-badge {
+      align-self: center; background: rgba(56, 189, 248, 0.2); border: 1.5px solid #38BDF8;
+      color: #BAE6FD; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .story-card {
+      background: rgba(30, 41, 59, 0.9); border: 2px solid #475569; border-radius: 15px;
+      padding: 12px 9px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .story-ico { font-size: 30px; }
+    .story-t { font-size: 13.5px; font-weight: 900; color: #FDE047; }
+    .story-d { font-size: 12px; font-weight: 700; color: #CBD5E1; line-height: 1.45; }
+
+    .anat-code-big {
+      background: #020617; border: 2px solid #334155; border-radius: 13px; padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900;
+      color: #FDE047; text-align: center; white-space: pre-wrap; letter-spacing: 0.4px;
+    }
+    .anat-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .anat-chip {
+      border: 2.5px solid #38BDF8; background: rgba(30, 41, 59, 0.92); color: #F8FAFC;
+      border-radius: 14px; padding: 8px 11px; min-height: 54px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; transition: all 0.14s;
+    }
+    .anat-chip.c-cyan { border-color: #38BDF8; }
+    .anat-chip.c-amber { border-color: #FBBF24; }
+    .anat-chip.c-green { border-color: #34D399; }
+    .anat-chip.c-purple { border-color: #A78BFA; }
+    .anat-chip.c-rose { border-color: #FB7185; }
+    .anat-chip.sel { transform: translateY(-3px) scale(1.04); background: #0369A1; box-shadow: 0 0 16px rgba(253, 224, 71, 0.55); border-color: #FDE047; }
+    .anat-ico { font-size: 18px; }
+    .anat-tok { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 900; color: #FEF08A; }
+    .anat-lbl { font-size: 11px; font-weight: 800; color: #E2E8F0; }
+    .anat-tip {
+      background: rgba(14, 116, 144, 0.35); border: 2px solid #38BDF8; border-radius: 13px;
+      padding: 9px 12px; font-size: 13.5px; font-weight: 700; color: #F0F9FF; line-height: 1.55;
+    }
+
+    .inter-prompt { font-size: 14.5px; font-weight: 900; color: #FEF08A; text-align: center; }
+    .inter-opts { display: flex; flex-direction: column; gap: 8px; }
+    .inter-opt {
+      width: 100%; border: 2.5px solid #475569; background: rgba(30, 41, 59, 0.92); color: #F8FAFC;
+      border-radius: 13px; padding: 10px 13px; min-height: 50px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; text-align: left;
+    }
+    .inter-opt:hover { border-color: #38BDF8; background: rgba(3, 105, 161, 0.45); }
+    .inter-opt.ok { border-color: #34D399; background: rgba(6, 95, 70, 0.65); }
+    .inter-opt.bad { border-color: #FB7185; background: rgba(159, 18, 57, 0.55); }
+    .inter-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 900; color: #FEF08A; }
+    .inter-tag { font-size: 11.5px; font-weight: 800; background: rgba(255,255,255,0.14); padding: 2px 9px; border-radius: 999px; color: #E2E8F0; }
+    .inter-fb { border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 800; line-height: 1.52; }
+    .inter-fb.ok { background: rgba(6, 95, 70, 0.55); border: 2px solid #34D399; color: #ECFDF5; }
+    .inter-fb.bad { background: rgba(159, 18, 57, 0.48); border: 2px solid #FB7185; color: #FFF1F2; }
+    .inter-win-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.3), rgba(16, 185, 129, 0.3));
+      border: 2px solid #FDE047; border-radius: 12px; padding: 8px 12px; text-align: center;
+      font-size: 13.5px; font-weight: 900; color: #FEF08A;
+    }
+
+    .an-dot-pill {
+      border: 2px solid #CBD5E1; background: #FFF; color: #475569; border-radius: 999px;
+      padding: 4px 10px; min-height: 34px; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .an-dot-pill.done { background: #DCFCE7; border-color: #10B981; color: #065F46; }
+    .an-dot-pill.cur { background: #0369A1; border-color: #0369A1; color: #FFF; transform: scale(1.06); }
+
+    .gloss-strip {
+      background: #F0F9FF; border: 1.5px solid #7DD3FC; border-radius: 13px; padding: 8px 11px;
+    }
+    body.eye-care .gloss-strip { background: #F5EEDB; border-color: #CBB991; }
+    .gloss-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .gloss-pill {
+      font-size: 12px; font-weight: 800; color: #0C4A6E; background: #FFF;
+      border: 1px solid #BAE6FD; border-radius: 8px; padding: 3px 8px;
+    }
+    .gloss-pill code { font-weight: 900; color: #B45309; }
+    .snip-btn.bilingual { font-family: inherit; background: #E0F2FE; border-color: #38BDF8; color: #0C4A6E; }
+    body.eye-care .snip-btn.bilingual { background: #EFE6CF; border-color: #CBB991; color: #3D2E14; }
+    @media (max-width: 640px) { .story-grid { grid-template-columns: 1fr; } }
+
     @keyframes popIn {
       0% { transform: scale(0.78); opacity: 0.25; }
       70% { transform: scale(1.06); opacity: 1; }
@@ -404,7 +507,7 @@
     .pop { animation: popIn 0.34s ease-out; }
     .shake { animation: boxShake 0.42s ease-in-out; }
     @media (prefers-reduced-motion: reduce) {
-      .pop, .shake, .an-gear.spin { animation: none !important; }
+      .pop, .shake, .an-gear.spin, .pp-avatar-wrap.talking svg, .pp-wave-pill.on { animation: none !important; }
     }
     @media (max-width: 960px) {
       .chap-strip { grid-template-columns: repeat(4, 1fr); }
@@ -641,7 +744,7 @@
         <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0E7490,#3730A3);display:grid;place-items:center;font-size:24px;">🤖</div>
         <div>
           <div style="font-weight:900;font-size:16px;">Python 趣味编程大冒险（1–6 年级）</div>
-          <div style="font-size:12px;color:#CBD5E1;">5 大语法互动动画剧场 · 旁侧真 Python 沙盒 · 不会写一键出题 · 积木↔迷宫 · 海龟画图</div>
+          <div style="font-size:12px;color:#CBD5E1;">派派猫零基础配音互动课 · 魔法咒语逐词拆解 · 旁侧真 Python 沙盒 · 不会写一键出题 · 积木迷宫与海龟</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -1644,8 +1747,13 @@
 
   </script>
   <script>
-/* 5 Interactive Animated Python Syntax Theaters + 15 Progressive Coding Challenges
- * Designed for Grades 1-6 kids: learn visually via playful cartoon animation -> remix live -> guided 3-tier challenges.
+/* 编程猫式零基础互动配音动画课堂 — 5 大 Python 核心语法剧场 + 15 道三阶编程挑战
+ * 每个章节包含：
+ *   1) 生活动画故事引入（0 代码门槛）
+ *   2) 🔍 魔法咒语逐词放大镜拆解（讲清每个英文词、括号、引号、冒号、缩进的意思）
+ *   3) 👆 2 个动画中段亲手点一点互动环节（点对即时动画演出+彩带，点错派派猫语音温柔纠错）
+ *   4) 🎛️ 交互参数实验舞台（换数据看动画实时变化）
+ *   5) 旁侧双语积木自由写 + 15 道三阶出题引导
  */
 (function (global) {
   'use strict';
@@ -1656,7 +1764,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // ---------- Playful Web Audio Synthesized SFX (zero external audio files needed) ----------
+  // ---------- Synthesized SFX (pop / coin / buzz / win) ----------
   const Sfx = (() => {
     let ctx = null;
     function getCtx() {
@@ -1682,106 +1790,243 @@
       osc.start(t0); osc.stop(t0 + (dur || 0.14) + 0.02);
     }
     return {
-      pop() { tone(520, 0.1, 'triangle', 0.08, 0); tone(760, 0.09, 'sine', 0.06, 0.05); },
+      pop() { tone(520, 0.1, 'triangle', 0.07, 0); tone(760, 0.09, 'sine', 0.05, 0.05); },
       coin() { tone(988, 0.09, 'sine', 0.07, 0); tone(1319, 0.18, 'sine', 0.08, 0.07); },
-      step() { tone(440, 0.08, 'triangle', 0.06, 0); },
-      buzz() { tone(220, 0.16, 'sawtooth', 0.05, 0); },
+      buzz() { tone(240, 0.16, 'triangle', 0.06, 0); },
       win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, 'triangle', 0.08, i * 0.08)); }
     };
   })();
 
-  function speakCn(text) {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text || '').replace(/[📦🚦🔁🎒⚡🖥️🎯✅💡⭐💎🟢🔴]/g, ''));
-      u.lang = 'zh-CN';
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
-  }
+  // ---------- iPad-Safari-Safe Single HTMLAudioElement Voiceover Player ----------
+  const Voice = (() => {
+    let audioEl = null;
+    let speaking = false;
+    let onStateCb = null;
+    let playToken = 0;
 
-  // ---------- 5 Syntax Chapter Definitions (Animations + Interactive Params + Remix + 3 Guided Challenges) ----------
+    function setSpeaking(flag) {
+      speaking = flag;
+      if (typeof onStateCb === 'function') onStateCb(flag);
+    }
+
+    function stop() {
+      playToken++;
+      if (audioEl) {
+        try { audioEl.pause(); audioEl.currentTime = 0; } catch (_) {}
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      setSpeaking(false);
+    }
+
+    function fallbackTts(text, myToken, onEnd) {
+      if (typeof window === 'undefined' || !window.speechSynthesis) {
+        setSpeaking(false);
+        if (onEnd) onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text || ''));
+        u.lang = 'zh-CN';
+        u.rate = 0.94;
+        u.onend = () => { if (myToken === playToken) { setSpeaking(false); if (onEnd) onEnd(); } };
+        u.onerror = () => { if (myToken === playToken) { setSpeaking(false); if (onEnd) onEnd(); } };
+        setSpeaking(true);
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        setSpeaking(false);
+        if (onEnd) onEnd();
+      }
+    }
+
+    function play(clipId, fallbackText, opts) {
+      stop();
+      const myToken = ++playToken;
+      const rate = (opts && opts.slow) ? 0.85 : 1.0;
+      const onEnd = opts && opts.onEnd;
+      if (typeof Audio === 'undefined' || !clipId) {
+        fallbackTts(fallbackText, myToken, onEnd);
+        return;
+      }
+      if (!audioEl) {
+        audioEl = new Audio();
+        audioEl.preload = 'auto';
+      }
+      audioEl.onended = () => {
+        if (myToken !== playToken) return;
+        setSpeaking(false);
+        if (onEnd) onEnd();
+      };
+      audioEl.onerror = () => {
+        if (myToken !== playToken) return;
+        fallbackTts(fallbackText, myToken, onEnd);
+      };
+      audioEl.src = `./audio/coding/${clipId}.mp3`;
+      audioEl.playbackRate = rate;
+      try { audioEl.preservesPitch = true; } catch (_) {}
+      setSpeaking(true);
+      const p = audioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (myToken !== playToken) return;
+          // Autoplay blocked or file missing: fallback gently
+          setSpeaking(false);
+        });
+      }
+    }
+
+    return {
+      play,
+      stop,
+      isSpeaking() { return speaking; },
+      onState(fn) { onStateCb = fn; }
+    };
+  })();
+
+  // ---------- 5 Zero-Basis Interactive Voiced Lessons ----------
   const SYNTAX_CHAPTERS = {
     c1: {
       id: 'c1', num: 1, icon: '📦', name: '变量与打印', type: 'syntax',
-      title: '第 1 关：变量魔法盒 & print() 动画剧场',
-      subtitle: '看动画秒懂“变量贴标签装盒”与“print 向大屏幕说话”，看完马上在右边自己写！',
+      title: '第 1 关：派派猫带你认识 print 大喇叭 & 变量魔法盒',
+      subtitle: '零基础入门第一课！派派猫老师全程配音，先讲懂每个英文词，再边点边学、边学边写！',
+      glossary: [
+        { tok: 'print(...)', cn: '大喇叭：把括号里的内容喊到屏幕上' },
+        { tok: '"文字"', cn: '双引号：文字必须穿上的保护衣' },
+        { tok: '=', cn: '装盒箭头：把右边装进左边盒子（不是数学等于）' }
+      ],
       snippets: [
-        { label: 'name = "Milo"', code: 'name = "Milo"' },
-        { label: 'stars = 10', code: 'stars = 10' },
-        { label: 'stars = stars + 5', code: 'stars = stars + 5' },
-        { label: 'print(...)', code: 'print("Hi", name, stars)' }
+        { label: '📢 喊话 print("你好")', code: 'print("你好，我是小小编程家！")' },
+        { label: '📦 存名字 name = "Milo"', code: 'name = "Milo"' },
+        { label: '⭐ 存数字 stars = 10', code: 'stars = 10' },
+        { label: '➕ 盒子加5 stars = stars + 5', code: 'stars = stars + 5' },
+        { label: '🗣️ 一起打印 print(name, stars)', code: 'print("你好", name, "星星:", stars)' }
       ],
-      remixStarter: 'name = "Milo"\nstars = 10\nstars = stars + 5\nprint("你好", name)\nprint("现在有", stars, "颗星星！")',
+      remixStarter: '# 📢 print 就是大喇叭，让电脑把引号里的话喊出来！\nname = "Milo"\nstars = 10\nstars = stars + 5\nprint("你好", name)\nprint("现在有", stars, "颗星星！")',
       remixIdeas: [
-        '把 "Milo" 改成你自己的名字再运行！',
-        '把 stars = stars + 5 改成 + 100 试试！',
-        '试着多写一行 print("⭐" * 5) 看看出现什么！'
+        '把 "Milo" 改成你自己的名字，点运行看看大喇叭怎么喊你！',
+        '把 stars = stars + 5 改成 + 100，观察右下角「变量魔法盒」怎么变！',
+        '试着加一行 print("⭐" * 5)，看大喇叭一口气喊出 5 颗星！'
       ],
-      stories: [
-        { id: 'box', label: '📦 剧场1：变量装盒与更新' },
-        { id: 'strnum', label: '✨ 剧场2：文字拼接 vs 数字加法' }
-      ],
-      buildSteps(storyId) {
-        if (storyId === 'strnum') {
-          return [
-            {
-              line: 0, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
-              caption: '📦 穿上引号衣服的 "3" 和 "5" 是【文字积木】，不是数字哦！',
-              boxes: [{ name: 'a', val: '"3"', kind: 'str', fresh: true }, { name: 'b', val: '"5"', kind: 'str', fresh: true }],
-              calc: null, screen: []
-            },
-            {
-              line: 2, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
-              caption: '🧩 两个带引号的文字相加，"3" 和 "5" 像胶水一样粘成 "35" 打印出来！',
-              boxes: [{ name: 'a', val: '"3"', kind: 'str' }, { name: 'b', val: '"5"', kind: 'str' }],
-              calc: { expr: '"3" + "5"', res: '"35"', note: '文字胶水拼接' },
-              screen: ['35']
-            },
-            {
-              line: 3, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
-              caption: '🧮 不带引号的 3 + 5 才是真正的数学加法，算出 8 打印到屏幕！',
-              boxes: [{ name: 'a', val: '"3"', kind: 'str' }, { name: 'b', val: '"5"', kind: 'str' }],
-              calc: { expr: '3 + 5', res: '8', note: '数学数字加法' },
-              screen: ['35', '8']
-            }
-          ];
-        }
+      buildSteps(paramVal) {
+        const extra = paramVal == null ? 5 : Number(paramVal);
+        const total = 10 + extra;
         return [
           {
-            line: 0, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
-            caption: '📦 拿出一个空魔法盒，贴上标签 name，用等号 = 把文字 "Milo" 装进去！',
-            boxes: [{ name: 'name', val: '"Milo"', kind: 'str', fresh: true }],
-            calc: null, screen: []
-          },
-          {
-            line: 1, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
-            caption: '⭐ 再拿一个盒子贴上 stars，装进数字 10（数字不需要加引号哦）！',
-            boxes: [{ name: 'name', val: '"Milo"', kind: 'str' }, { name: 'stars', val: '10', kind: 'num', fresh: true }],
-            calc: null, screen: []
-          },
-          {
-            line: 2, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
-            caption: '🔄 更新盒子！先取出原来的 10 加上 5 算出 15，再放回 stars 盒子（旧的 10 被换掉啦）！',
-            boxes: [{ name: 'name', val: '"Milo"', kind: 'str' }, { name: 'stars', val: '15', old: '10', kind: 'num', updated: true }],
-            calc: { expr: '10 + 5', res: '15', note: '算出新值再装回盒子' },
+            id: 'c1_s0', kind: 'story', mood: 'wave',
+            title: '认识魔法大喇叭 print',
+            voice: '小朋友你好！我是派派猫老师！欢迎来到 Python 编程魔法岛！想让电脑听你的话、在屏幕上跟你打招呼，首先要认识我们的第一个魔法道具：大喇叭 print！',
+            caption: '欢迎来到 Python 魔法岛！想让电脑在屏幕上“开口说话”，我们只需要递给它一个魔法大喇叭：print！',
+            storyCards: [
+              { icon: '🤖', title: '小机器人派派', desc: '平时安安静静，听懂咒语就会立刻干活！' },
+              { icon: '📢', title: '大喇叭 print', desc: '英文原意是「打印」，在编程里就是让电脑向屏幕大声喊话！' },
+              { icon: '🖥️', title: '魔法大屏幕', desc: '大喇叭喊出的文字或数字，会立刻亮在黑色屏幕上！' }
+            ],
             screen: []
           },
           {
-            line: 3, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
-            caption: '🖥️ print() 像魔法广播，读取盒子里的 "Milo" 和 15，一起显示到黑色大屏幕上！',
-            boxes: [{ name: 'name', val: '"Milo"', kind: 'str', glow: true }, { name: 'stars', val: '15', kind: 'num', glow: true }],
-            calc: null,
-            screen: ['Hi Milo 15']
+            id: 'c1_s1', kind: 'anatomy', mood: 'teach',
+            title: '放大镜拆解：print("你好")',
+            voice: '快用放大镜看这句魔法咒语！最前面英文 print 是大喇叭的意思；中间的小括号就像大喇叭张开的嘴巴；里面那对双引号，是文字必须穿上的保护衣，告诉电脑：“你好”是一句要直接念出来的话！点一点每个积木就能看详细说明哦！',
+            caption: '🔍 逐词拆解第一句 Python 代码（点击任意彩色卡片可看小贴士）：',
+            codeLine: 'print("你好")',
+            tokens: [
+              { tok: 'print', color: 'cyan', icon: '📢', label: '魔法大喇叭', tip: '英文 print = 打印/喊出来。必须全部小写，告诉电脑把内容显示到屏幕上！' },
+              { tok: '(', color: 'amber', icon: '👄', label: '喇叭张嘴', tip: '英文小括号左半边，代表大喇叭开始装要喊的内容（一定要用英文括号哦）！' },
+              { tok: '"你好"', color: 'green', icon: '👕', label: '穿引号衣的文字', tip: '只要是中文或英文句子，两头都要穿上英文双引号 "" 保护衣！' },
+              { tok: ')', color: 'amber', icon: '👄', label: '喇叭闭嘴', tip: '英文小括号右半边，成对闭合，魔法咒语才算说完！' }
+            ],
+            screen: ['你好']
+          },
+          {
+            id: 'c1_s2', kind: 'interact', mood: 'ask',
+            title: '👆 轮到你啦！帮机器人喊出“你好”',
+            voice: '现在轮到你动手试试看！下面有三张咒语卡，哪一张能让小机器人正确在屏幕上喊出“你好”呢？提示一下：文字可千万不能忘穿双引号衣服哦！点一点你选的卡片吧！',
+            caption: '👆 亲手点一点：哪句咒语能让小机器人正确在屏幕上喊出「你好」？',
+            prompt: '帮小机器人挑选正确的大喇叭咒语：',
+            options: [
+              {
+                id: 'c1_i1_w1', code: 'print(你好)', tag: '不加引号', ok: false,
+                fb: '哎呀，“你好”没穿双引号衣服！电脑会以为“你好”是一个神秘盒子名字，结果找不到就报错啦，再试试带双引号的那个吧！'
+              },
+              {
+                id: 'c1_i1_ok', code: 'print("你好")', tag: '穿好引号保护衣', ok: true,
+                fb: '太棒啦！你一次就选对了！print 大喇叭张开括号嘴，把穿着双引号保护衣的“你好”响亮地喊到了屏幕上！'
+              },
+              {
+                id: 'c1_i1_w2', code: '"你好" = print', tag: '倒过来写', ok: false,
+                fb: '哈哈写反啦！我们要先拿出大喇叭 print 放在最前面，再把想说的话放进它的括号嘴巴里哦！'
+              }
+            ],
+            okScreen: ['你好'],
+            okVisual: '🤖📢 “你好！” 响亮地显示在屏幕上啦！'
+          },
+          {
+            id: 'c1_s3', kind: 'anatomy', mood: 'teach',
+            title: '认识“贴标签魔法盒”：变量 Variable',
+            voice: '接下来认识第二个超级法宝：变量！什么是变量呢？它就像一个贴着英文标签的收纳魔法盒！看这句 name 等于 Milo：注意啦！在编程里，等号不是数学课的等于，而是“装进盒子里”的魔法箭头！意思是把文字 Milo 装进贴着 name 标签的盒子里！',
+            caption: '🔍 拆解变量赋值：编程里的「=」是“装盒箭头”，把右边装进左边盒子里！',
+            codeLine: 'name = "Milo"',
+            tokens: [
+              { tok: 'name', color: 'purple', icon: '🏷️', label: '盒子标签（变量名）', tip: '给魔法盒起个英文名字（比如 name、stars、age），以后喊名字就能拿出里面的宝物！' },
+              { tok: '=', color: 'rose', icon: '⬅️', label: '装盒箭头（赋值）', tip: '千万记住：在 Python 里单等号 = 读作“装进去”，把右边的数据装进左边的盒子！' },
+              { tok: '"Milo"', color: 'green', icon: '💎', label: '装进去的宝物', tip: '文字要穿双引号 "" 衣服；如果是数字（比如 10），光着身子直接装就行，不加引号！' }
+            ],
+            boxes: [{ name: 'name', val: '"Milo"', kind: 'str', fresh: true }],
+            screen: []
+          },
+          {
+            id: 'c1_s4', kind: 'interact', mood: 'ask',
+            title: '👆 动手装盒：把数字 10 装进 stars 盒子！',
+            voice: '考考小探险家！桌上有一个贴着 stars 标签的空盒子，我们要把数字 10 装进去，方便后面做加法算总分。应该选哪一张卡片呢？记住：盒子名在左边，数字不需要穿引号衣服哦！',
+            caption: '👆 亲手点一点：把数字 10 装进贴着 stars 标签的盒子（数字要用来算加法哦）！',
+            prompt: '选出把数字 10 装进 stars 盒子的正确写法：',
+            options: [
+              {
+                id: 'c1_i2_ok', code: 'stars = 10', tag: '标签在左 · 纯数字', ok: true,
+                fb: '满分！stars 标签在等号左边，纯数字 10 不用加引号放在右边，叮咚一声装进魔法盒里啦！'
+              },
+              {
+                id: 'c1_i2_w1', code: '10 = stars', tag: '数字放左边', ok: false,
+                fb: '反过来啦！装盒箭头永远是把右边装进左边，所以贴标签的盒子名 stars 一定要写在等号左边哦！'
+              },
+              {
+                id: 'c1_i2_w2', code: 'stars = "10"', tag: '给数字穿了引号', ok: false,
+                fb: '小心陷阱！给 10 穿上引号变成文字 "10" 后，它就变成文字积木而不是数学数字啦，纯数字不用加引号哦！'
+              }
+            ],
+            okBoxes: [{ name: 'stars', val: '10', kind: 'num', fresh: true }],
+            okScreen: [],
+            okVisual: '📦 叮咚！纯数字 10 稳稳跳进了 stars 魔法盒！'
+          },
+          {
+            id: 'c1_s5', kind: 'demo', mood: 'cheer',
+            title: '魔法盒子会更新！试着改一改数字看变化',
+            voice: '最神奇的来啦！变量盒子里的数字可以随时更新！看 stars 等于 stars 加 5：电脑会先从盒子里取出旧的 10，加上新奖励算出新总数，再放回盒子把旧的替换掉！你可以点上面不同的加分按钮，亲眼看看魔法盒和大屏幕怎么变化，看完就去右边自己写吧！',
+            caption: `🎉 换一换上面按钮，看 stars = stars + ${extra} 怎么把旧的 10 更新成 ${total} 再用大喇叭喊出来！`,
+            paramLabel: '🎛️ 点一点给星星加分：',
+            paramOptions: [
+              { label: '+ 5 颗星', val: 5 },
+              { label: '+ 20 颗星', val: 20 },
+              { label: '+ 90 颗星', val: 90 }
+            ],
+            code: ['name = "Milo"', 'stars = 10', `stars = stars + ${extra}`, 'print("你好", name, stars)'],
+            activeLine: 2,
+            boxes: [
+              { name: 'name', val: '"Milo"', kind: 'str', glow: true },
+              { name: 'stars', val: String(total), old: '10', kind: 'num', updated: true, glow: true }
+            ],
+            calc: { expr: `10 + ${extra}`, res: String(total), note: '算出新值，替换旧值！' },
+            screen: [`你好 Milo ${total}`]
           }
         ];
       },
       challenges: [
         {
           id: 'c1_1', level: '⭐ 入门模仿', title: '制作我的探险家名片',
-          task: '照着动画，创建两个变量：name 装进你的名字（加引号），age 装进你的年龄（数字），最后用 print(name, age) 打印出来！',
-          expectHint: '示例输出：Milo 10（名字和数字都可以自己定）',
+          task: '照着派派猫刚教的，创建两个盒子：name 装你的名字（加引号），age 装你的年龄（纯数字），再用大喇叭 print(name, age) 喊出来！',
+          expectHint: '示例输出：Milo 10（名字和年龄都可以填你自己的）',
           hint: '第 1 行写 name = "你的名字"，第 2 行写 age = 10，第 3 行写 print(name, age)。',
           template: 'name = "___"\nage = 10\nprint(name, age)',
           solution: 'name = "Milo"\nage = 10\nprint(name, age)',
@@ -1789,183 +2034,199 @@
             if (!res.ok) return { ok: false, msg: res.error.msg };
             const vName = res.vars.find(v => v.name === 'name' && v.type === 'str' && v.value.trim() && v.value !== '___');
             const vAge = res.vars.find(v => v.name === 'age' && (v.type === 'int' || v.type === 'float'));
-            if (!vName) return { ok: false, msg: '还没给 name 变量装进文字名字哦（别忘了把 ___ 换成真实名字并加引号）！' };
-            if (!vAge) return { ok: false, msg: '还没给 age 变量装进数字年龄哦（例如 age = 10）！' };
-            if (!res.outputs.length) return { ok: false, msg: '盒子装好啦，别忘了最后一行用 print(name, age) 打印到屏幕哦！' };
+            if (!vName) return { ok: false, msg: '还没给 name 盒子装进名字哦（记得把 ___ 换成真实名字并保留英文双引号）！' };
+            if (!vAge) return { ok: false, msg: '还没给 age 盒子装进纯数字年龄哦（例如 age = 10）！' };
+            if (!res.outputs.length) return { ok: false, msg: '盒子装好啦，别忘了最后用大喇叭 print(name, age) 喊到屏幕上！' };
             const joined = res.outputs.join(' ');
             if (!joined.includes(vName.value) || !joined.includes(String(vAge.value))) {
-              return { ok: false, msg: '记得把 name 和 age 两个变量都用 print(...) 打印出来哦！' };
+              return { ok: false, msg: '记得把 name 和 age 两个盒子都放进 print(name, age) 里打印哦！' };
             }
-            return { ok: true, msg: `🎉 名片制作成功！你的变量盒子 name="${vName.value}"、age=${vAge.value} 都完美亮灯！` };
+            return { ok: true, msg: `🎉 名片制作成功！你的魔法盒 name="${vName.value}"、age=${vAge.value} 都亮灯啦！` };
           }
         },
         {
           id: 'c1_2', level: '⭐⭐ 变式进阶', title: '金币翻倍大丰收',
-          task: '先创建变量 coins = 10，再写一句运算让 coins 增加 25（例如 coins = coins + 25），最后用 print(coins) 输出 35！',
+          task: '先设 coins = 10，再用加法更新 coins（写 coins = coins + 25），最后用 print(coins) 在屏幕输出 35！',
           expectHint: '屏幕输出：35，且变量 coins 最终等于 35',
-          hint: '照着动画第 3 步：coins = coins + 25 会先算出 10 + 25 = 35 再存回 coins！',
-          template: 'coins = 10\n# 下面写一句让 coins 增加 25 的代码：\ncoins = coins + 0\nprint(coins)',
+          hint: '第 2 行写 coins = coins + 25，把旧的 10 加上 25 存回盒子！',
+          template: 'coins = 10\ncoins = coins + 0\nprint(coins)',
           solution: 'coins = 10\ncoins = coins + 25\nprint(coins)',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
             const c = res.vars.find(v => v.name === 'coins');
-            if (!c || c.value !== 35) return { ok: false, msg: '变量 coins 最终应该等于 35（先设 10，再加上 25）！' };
-            if (!/\+|(\+=)/.test(code)) return { ok: false, msg: '试试用加法运算（如 coins = coins + 25）来更新变量，不要直接写 coins = 35 哦！' };
-            if (!res.outputs.some(o => o.trim() === '35' || o.includes('35'))) return { ok: false, msg: '别忘了用 print(coins) 把 35 打印出来！' };
-            return { ok: true, msg: '🏆 太棒了！你已经彻底掌握了“变量盒子的值可以随时算新值更新”！' };
+            if (!c || c.value !== 35) return { ok: false, msg: '变量 coins 最终应该等于 35（先装 10，再加 25）！' };
+            if (!/\+|(\+=)/.test(code)) return { ok: false, msg: '试着用加法（coins = coins + 25）更新盒子，不要直接写 coins = 35 哦！' };
+            if (!res.outputs.some(o => o.trim() === '35' || o.includes('35'))) return { ok: false, msg: '别忘了用 print(coins) 喊出 35！' };
+            return { ok: true, msg: '🏆 太棒了！你完全学会了“用变量自己更新自己”的魔法！' };
           }
         },
         {
           id: 'c1_3', level: '⭐⭐⭐ 创意挑战', title: '文字拼接魔法海报',
-          task: '用字符串乘法或拼接打印一条由 5 颗星组成的装饰线（如 print("⭐" * 5)），再把两个文字变量拼接打印出你的战队口号！',
-          expectHint: '至少 2 行输出，包含连续 5 颗星且用到字符串拼接（+）或乘法（*）',
-          hint: '可以写 print("⭐" * 5)，再写 hero = "闪电" 和 team = "战队"，最后 print(hero + team)！',
+          task: '用 print("⭐" * 5) 打印 5 颗星装饰线，再建两个文字盒子用加号 + 拼在一起打印出你的战队名！',
+          expectHint: '至少 2 行输出：一行 5 颗星，一行文字拼接战队名',
+          hint: '第 1 行写 print("⭐" * 5)，下面设 a = "超级"、b = "探险家"，最后 print(a + b)！',
           template: 'print("⭐" * 1)\na = "超级"\nb = "___"\nprint(a + b)',
           solution: 'print("⭐" * 5)\na = "超级"\nb = "探险家"\nprint(a + b)',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
-            if (code.includes('___')) return { ok: false, msg: '先把模板里的 ___ 换成你自己的战队词语哦！' };
-            if (res.outputs.length < 2) return { ok: false, msg: '海报至少要打印 2 行哦（一行星星装饰线 + 一行拼接口号）！' };
+            if (code.includes('___')) return { ok: false, msg: '先把模板里的 ___ 换成你喜欢的战队词语哦！' };
+            if (res.outputs.length < 2) return { ok: false, msg: '海报至少要打印 2 行哦（一行星星 + 一行战队名）！' };
             const hasStar = res.outputs.some(o => o.includes('⭐⭐⭐⭐⭐') || o.includes('*****'));
-            if (!hasStar) return { ok: false, msg: '试试用 print("⭐" * 5) 或 print("*" * 5) 打印 5 颗星装饰线！' };
+            if (!hasStar) return { ok: false, msg: '把乘数改成 5：print("⭐" * 5) 就能打出 5 颗星！' };
             if (!/\+/.test(code)) return { ok: false, msg: '再试着用加号 + 把两个文字变量拼在一起打印吧！' };
-            return { ok: true, msg: '🌟 创意满分！你把数字乘法和文字拼接都玩明白了！' };
+            return { ok: true, msg: '🌟 创意满分！文字乘法和文字拼接全都被你玩明白了！' };
           }
         }
       ],
       questions: [
         { q: '运行下面代码，屏幕会输出什么？\nx = 8\nx = x + 4\nprint(x)', opts: ['8', '4', '12', 'x + 4'], ans: 2, exp: 'x 先装 8，再算出 8 + 4 = 12 存回 x，所以输出 12！' },
-        { q: '想把文字 "Hi" 装进变量 msg 并打印出来，哪一种写法正确？', opts: ['msg = Hi; print(msg)', 'msg = "Hi"\nprint(msg)', 'print = "Hi"', '1msg = "Hi"'], ans: 1, exp: '字符串文字必须加引号，变量名不能以数字开头。' },
-        { q: '运行 print("3" + "5") 和 print(3 + 5)，结果分别是什么？', opts: ['都是 8', '都是 35', '先 35，后 8', '先 8，后 35'], ans: 2, exp: '"3"+"5" 是文字拼接 "35"；3+5 才是数学加法 8！' }
+        { q: '想把文字 "Hi" 装进变量 msg 并打印出来，哪一种写法正确？', opts: ['msg = Hi; print(msg)', 'msg = "Hi"\nprint(msg)', 'print = "Hi"', '1msg = "Hi"'], ans: 1, exp: '文字必须穿双引号衣服，变量名不能以数字开头。' },
+        { q: '运行 print("3" + "5") 和 print(3 + 5)，结果分别是什么？', opts: ['都是 8', '都是 35', '先 35，后 8', '先 8，后 35'], ans: 2, exp: '"3"+"5" 是文字胶水拼接 "35"；3+5 才是数学加法 8！' }
       ]
     },
 
     c2: {
       id: 'c2', num: 2, icon: '🚦', name: '条件判断', type: 'syntax',
-      title: '第 2 关：if / elif / else 魔法岔路口剧场',
-      subtitle: '点击切换不同分数，看小火车怎么闯过红绿灯岔道口，秒懂冒号、缩进和双等号 ==！',
+      title: '第 2 关：派派猫教你 if / else 魔法红绿灯',
+      subtitle: '先弄懂英文 if、elif、else、冒号和缩进的含义，再亲手指挥探险火车闯红绿灯！',
+      glossary: [
+        { tok: 'if ...:', cn: '如果成立，就执行下面缩进的小跟班' },
+        { tok: 'elif ...:', cn: '否则如果（else if 的缩写）' },
+        { tok: 'else:', cn: '否则（兜底路线）' },
+        { tok: '==', cn: '侦探双等号：检查两边相不相等' }
+      ],
       snippets: [
-        { label: 'if ...:', code: 'if score >= 90:\n    print("太棒了！")' },
-        { label: 'elif ...:', code: 'elif score >= 60:\n    print("合格！")' },
-        { label: 'else:', code: 'else:\n    print("继续加油！")' },
-        { label: '== 等于', code: 'if code == 2026:\n    print("解锁！")' }
+        { label: '🚦 如果 if score >= 90:', code: 'if score >= 90:\n    print("太棒了！")' },
+        { label: '🟡 否则如果 elif score >= 60:', code: 'elif score >= 60:\n    print("合格！")' },
+        { label: '🛣️ 否则 else:', code: 'else:\n    print("继续加油！")' },
+        { label: '🔍 判断相等 ==', code: 'if code == 2026:\n    print("密码正确！")' }
       ],
-      remixStarter: 'score = 95\nif score >= 90:\n    print("🏆 获得金星星！")\nelif score >= 60:\n    print("👍 顺利过关！")\nelse:\n    print("💪 再试一次！")',
+      remixStarter: '# 🚦 试着把 95 改成 75 或 45，看看火车走哪条路！\nscore = 95\nif score >= 90:\n    print("🏆 获得金星星！")\nelif score >= 60:\n    print("👍 顺利过关！")\nelse:\n    print("💪 继续加油！")',
       remixIdeas: [
-        '把第一行 score = 95 改成 75 或 45，看看打印出哪一句！',
-        '试着把 90 改成 80，看看门槛变化！',
-        '试试写 if age == 10:（记住双等号 == 哦！）'
+        '把第一行 score = 95 改成 75，看看是不是亮起第 2 条轨道！',
+        '再改成 45，看看 else 兜底轨道怎么接住它！',
+        '试着改写条件：if score == 100: print("满分天才！")'
       ],
-      stories: [
-        { id: 'train', label: '🚦 剧场1：红绿灯岔道火车' },
-        { id: 'eqeq', label: '🔍 剧场2：= 装盒 vs == 侦探对比' }
-      ],
-      paramOptions: [
-        { label: '试试 score = 95', val: 95 },
-        { label: '试试 score = 75', val: 75 },
-        { label: '试试 score = 45', val: 45 }
-      ],
-      defaultParam: 95,
-      buildSteps(storyId, paramVal) {
+      buildSteps(paramVal) {
         const sc = paramVal == null ? 95 : Number(paramVal);
-        if (storyId === 'eqeq') {
-          return [
-            {
-              line: 0, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
-              caption: '📦 第 1 行单等号 = 是【装盒动作】：把数字 7 放进 key 盒子里！',
-              gateMode: 'eqeq', score: 7, activeGate: 0, gateStates: ['idle', 'idle', 'idle'], screen: []
-            },
-            {
-              line: 1, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
-              caption: '🔍 第 2 行双等号 == 是【侦探放大镜】：不改盒子，只检查 key 里是不是 7 → True 绿灯！',
-              gateMode: 'eqeq', score: 7, activeGate: 1, gateStates: ['pass', 'idle', 'idle'], screen: []
-            },
-            {
-              line: 2, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
-              caption: '🎉 绿灯放行！执行缩进在 if 下面的代码，打印「宝箱打开！」',
-              gateMode: 'eqeq', score: 7, activeGate: 1, gateStates: ['win', 'skip', 'skip'], screen: ['宝箱打开！']
-            }
-          ];
-        }
-        const code = [
-          `score = ${sc}`,
-          'if score >= 90:',
-          '    print("🏆 金星星")',
-          'elif score >= 60:',
-          '    print("👍 合格")',
-          'else:',
-          '    print("💪 加油")'
-        ];
-        const steps = [
+        const gateStates = sc >= 90 ? ['win', 'skip', 'skip'] : sc >= 60 ? ['fail', 'win', 'skip'] : ['fail', 'fail', 'win'];
+        const activeGate = sc >= 90 ? 1 : sc >= 60 ? 2 : 3;
+        const outTxt = sc >= 90 ? '🏆 金星星' : sc >= 60 ? '👍 合格' : '💪 加油';
+        return [
           {
-            line: 0, code, score: sc, activeGate: 0, gateStates: ['idle', 'idle', 'idle'], screen: [],
-            caption: `🚂 小火车带着 score = ${sc} 出发，开向 3 条魔法岔道口！`
+            id: 'c2_s0', kind: 'story', mood: 'wave',
+            title: '电脑怎么像人一样“做决定”？',
+            voice: '生活里我们每天都在做决定：如果外面下雨，就带雨伞；否则，就戴太阳帽！在 Python 里，怎么让笨笨的电脑也学会看情况做选择呢？秘密武器就是魔法红绿灯：if 和 else！',
+            caption: '生活里的“如果下雨就打伞，否则戴帽子”，在 Python 里就是魔法红绿灯 if / else！',
+            storyCards: [
+              { icon: '☔', title: 'if（如果）', desc: '英文 if 就是“如果”！条件成立亮绿灯 🟢，立刻干活！' },
+              { icon: '🟡', title: 'elif（否则如果）', desc: '是 else if 的简写，第一道门没过，再来检查第二道！' },
+              { icon: '🧢', title: 'else（否则）', desc: '英文 else 就是“否则”，前面都没成立就走这条兜底路！' }
+            ],
+            screen: []
+          },
+          {
+            id: 'c2_s1', kind: 'anatomy', mood: 'teach',
+            title: '放大镜拆解：if、冒号和“4 空格小跟班”',
+            voice: '用放大镜看这句条件判断！if 是如果，score 大于等于 90 是检查题目；末尾一定要加一个英文冒号，意思是“听好了，下面开始干活”；最关键的是下一行前面空出来的 4 个空格，叫缩进，就像排队站进小跟班队列，表示这句话归上面的 if 管！',
+            caption: '🔍 逐词拆解 if 语句（重点看英文冒号 : 和 4 空格缩进！点击卡片看详解）：',
+            codeLine: 'if score >= 90:\n    print("太棒了")',
+            tokens: [
+              { tok: 'if', color: 'purple', icon: '🚦', label: '英文：如果', tip: '条件判断的开头，后面紧跟你要检查的问题！' },
+              { tok: 'score >= 90', color: 'cyan', icon: '🔍', label: '检查条件', tip: '如果条件是真的（True），红绿灯就变绿；假的就是红灯（False）！' },
+              { tok: ':', color: 'rose', icon: '👇', label: '英文冒号', tip: '新手最容易漏！英文冒号告诉电脑：“条件说完啦，下面缩进的是要干的活！”' },
+              { tok: '····缩进', color: 'amber', icon: '👣', label: '4空格小跟班', tip: '下一行开头空 4 格（按 Tab 键），表示这句 print 归上面的 if 管辖！' }
+            ],
+            screen: []
+          },
+          {
+            id: 'c2_s2', kind: 'interact', mood: 'ask',
+            title: '👆 小陷阱挑战：= 和 == 分得清吗？',
+            voice: '这里藏着所有初学者最容易踩的一号大坑！想让电脑检查密码 code 是不是刚好等于 2026，括号外面应该写一个等号，还是两个等号呢？记住上一关讲的：一个等号是装盒子哦！快点选吧！',
+            caption: '👆 避开初学者一号大坑：检查密码 code 是不是 2026，该用哪个符号？',
+            prompt: '选出检查“code 是否等于 2026”的正确写法：',
+            options: [
+              {
+                id: 'c2_i1_w1', code: 'if code = 2026:', tag: '单等号 =', ok: false,
+                fb: '踩坑啦！单等号 = 是把东西装进盒子的动作，不能用来提问！提问“是不是相等”要用两个等号排排站：== 哦！'
+              },
+              {
+                id: 'c2_i1_ok', code: 'if code == 2026:', tag: '双等号 ==', ok: true,
+                fb: '火眼金睛！单等号装盒子，双等号 == 像侦探的双眼放大镜，专门用来检查两边相不相等！'
+              },
+              {
+                id: 'c2_i1_w2', code: 'if code == 2026', tag: '忘了冒号', ok: false,
+                fb: '双等号写对啦，但快看尾巴——是不是漏掉了英文冒号 : 呀？没有冒号电脑不知道下面要干活哦！'
+              }
+            ],
+            okScreen: ['🔓 密码正确！'],
+            okVisual: '🔍 双等号 == 查验通过 + 冒号齐全，宝箱弹开啦！'
+          },
+          {
+            id: 'c2_s3', kind: 'interact', mood: 'ask',
+            title: '👆 亲手指挥火车！75 分会走哪条轨道？',
+            voice: '现在你来当小小火车站长！这列火车载着 score 等于 75 分开过来啦：1 号轨道要求大于等于 90，2 号轨道要求大于等于 60，3 号轨道是 else 兜底。75 分会亮起哪一条轨道的绿灯呢？点一点指挥它吧！',
+            caption: '👆 小站长快指挥：火车载着 score = 75 分，会开进哪一条魔法轨道？',
+            prompt: '当前 score = 75，点击会亮绿灯的轨道：',
+            options: [
+              {
+                id: 'c2_i2_w1', code: 'if score >= 90: → 🏆 金星星', tag: '1号轨道', ok: false,
+                fb: '红灯停！75 没有大于等于 90，1 号轨道亮红灯拦住啦，火车会继续往下看第 2 道闸门哦！'
+              },
+              {
+                id: 'c2_i2_ok', code: 'elif score >= 60: → 👍 合格', tag: '2号轨道', ok: true,
+                fb: '指挥得太准啦！1 号门红灯后，火车来到 2 号门 elif 检查 75 大于等于 60 成立，绿灯放行打印“合格”，后面的 else 自动跳过！'
+              },
+              {
+                id: 'c2_i2_w2', code: 'else: → 💪 加油', tag: '3号轨道', ok: false,
+                fb: '别急呀！火车是从上往下一道道检查的，75 在 2 号门就已经满足大于等于 60 啦，不用掉进最后的 else 哦！'
+              }
+            ],
+            okScreen: ['👍 合格'],
+            okVisual: '🚂 呜呜——2 号绿灯轨道放行，屏幕上亮出「👍 合格」！'
+          },
+          {
+            id: 'c2_s4', kind: 'demo', mood: 'cheer',
+            title: '自由切换分数，观察 3 条红绿灯轨道！',
+            voice: '你已经完全掌握红绿灯岔路口啦！点上面三个不同的分数按钮，看看小火车怎么在不同分数下自动切换轨道，玩明白之后就去右边亲手写一个身高检测仪吧！',
+            caption: `🎉 当前 score = ${sc} → 火车自动走第 ${activeGate} 条轨道，屏幕打印「${outTxt}」！`,
+            paramLabel: '🎛️ 换个分数指挥火车：',
+            paramOptions: [
+              { label: 'score = 95', val: 95 },
+              { label: 'score = 75', val: 75 },
+              { label: 'score = 45', val: 45 }
+            ],
+            code: [`score = ${sc}`, 'if score >= 90:', '    print("🏆 金星星")', 'elif score >= 60:', '    print("👍 合格")', 'else:', '    print("💪 加油")'],
+            activeLine: activeGate === 1 ? 2 : activeGate === 2 ? 4 : 6,
+            gateStage: { score: sc, activeGate, gateStates },
+            screen: [outTxt]
           }
         ];
-        if (sc >= 90) {
-          steps.push({
-            line: 1, code, score: sc, activeGate: 1, gateStates: ['pass', 'idle', 'idle'], screen: [],
-            caption: `🟢 第 1 道闸门检查 ${sc} >= 90：成立（True）！绿灯亮起，直接进 1 号轨道！`
-          });
-          steps.push({
-            line: 2, code, score: sc, activeGate: 1, gateStates: ['win', 'skip', 'skip'], screen: ['🏆 金星星'],
-            caption: '🏆 进了 1 号轨道打印「🏆 金星星」，后面的 elif 和 else 轨道自动跳过！'
-          });
-        } else if (sc >= 60) {
-          steps.push({
-            line: 1, code, score: sc, activeGate: 1, gateStates: ['fail', 'idle', 'idle'], screen: [],
-            caption: `🔴 第 1 道闸门检查 ${sc} >= 90：不成立（False）！红灯拦住，继续开向下一道！`
-          });
-          steps.push({
-            line: 3, code, score: sc, activeGate: 2, gateStates: ['fail', 'pass', 'idle'], screen: [],
-            caption: `🟢 第 2 道闸门 elif 检查 ${sc} >= 60：成立（True）！绿灯亮起，驶入 2 号轨道！`
-          });
-          steps.push({
-            line: 4, code, score: sc, activeGate: 2, gateStates: ['fail', 'win', 'skip'], screen: ['👍 合格'],
-            caption: '👍 打印「👍 合格」，后面的 else 自动跳过！'
-          });
-        } else {
-          steps.push({
-            line: 1, code, score: sc, activeGate: 1, gateStates: ['fail', 'idle', 'idle'], screen: [],
-            caption: `🔴 第 1 道闸门检查 ${sc} >= 90：不成立（False）！红灯，继续往下走！`
-          });
-          steps.push({
-            line: 3, code, score: sc, activeGate: 2, gateStates: ['fail', 'fail', 'idle'], screen: [],
-            caption: `🔴 第 2 道闸门检查 ${sc} >= 60：也不成立（False）！开向最后的 else 兜底轨道！`
-          });
-          steps.push({
-            line: 6, code, score: sc, activeGate: 3, gateStates: ['fail', 'fail', 'win'], screen: ['💪 加油'],
-            caption: '💪 进入 else 兜底轨道，打印「💪 加油」！无论什么分数都有路可走！'
-          });
-        }
-        return steps;
       },
       challenges: [
         {
           id: 'c2_1', level: '⭐ 入门模仿', title: '游乐园过山车身高闸机',
           task: '设 height = 135，写 if height >= 120: 打印 "可以玩"，否则 else: 打印 "再长高一点"（系统还会偷偷换成 100 厘米帮你验一次 else 分支哦！）。',
           expectHint: 'height = 135 时输出「可以玩」，换成 100 时输出「再长高一点」',
-          hint: '记住 if 和 else 后面都要加英文冒号 : ，下面的 print() 前面要缩进 4 个空格！',
+          hint: '记住 if 和 else 后面都要加英文冒号 : ，下面的 print() 前面要缩进 4 空格！',
           template: 'height = 135\nif height >= 120:\n    print("___")\nelse:\n    print("___")',
           solution: 'height = 135\nif height >= 120:\n    print("可以玩")\nelse:\n    print("再长高一点")',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
             if (!/\bif\b/.test(code) || !/\belse\s*:/.test(code)) return { ok: false, msg: '请同时写上 if 和 else 两条岔路哦！' };
             if (!res.outputs.some(o => o.includes('可以玩'))) return { ok: false, msg: '当 height = 135 时应该打印 "可以玩" 哦！' };
-            // Test else branch automatically by replacing height = 135 -> height = 100
-            const altCode = code.replace(/\bheight\s*=\s*\d+/, 'height = 100');
-            const altRes = global.PyRuntime.runPython(altCode);
+            const altRes = global.PyRuntime.runPython(code.replace(/\bheight\s*=\s*\d+/, 'height = 100'));
             if (!altRes.ok || !altRes.outputs.some(o => o.includes('再长高'))) {
-              return { ok: false, msg: '我偷偷把 height 改成 100 试了一下，else 分支没有打印「再长高一点」哦，检查一下 else 下面！' };
+              return { ok: false, msg: '我偷偷把 height 改成 100 试了一下，else 分支没有打印「再长高一点」哦！' };
             }
-            return { ok: true, msg: '🎉 双分支全部验通！135 厘米绿灯放行，100 厘米自动走 else 提醒！' };
+            return { ok: true, msg: '🎉 双分支全部验通！135 厘米绿灯放行，100 厘米自动提醒！' };
           }
         },
         {
           id: 'c2_2', level: '⭐⭐ 变式进阶', title: '三档分数红绿灯',
           task: '设 score = 78，用 if / elif / else 实现：>= 90 打印 "A"，>= 60 打印 "B"，其余打印 "C"。',
           expectHint: 'score = 78 时输出 B（需包含 if、elif、else 三段）',
-          hint: '三档判断结构：if score >= 90: ... elif score >= 60: ... else: ...',
+          hint: '三档判断：if score >= 90: ... elif score >= 60: ... else: ...',
           template: 'score = 78\nif score >= 90:\n    print("A")\nelif score >= 60:\n    print("___")\nelse:\n    print("C")',
           solution: 'score = 78\nif score >= 90:\n    print("A")\nelif score >= 60:\n    print("B")\nelse:\n    print("C")',
           verify(code, res) {
@@ -1991,11 +2252,11 @@
           solution: 'password = 2026\nif password == 2026:\n    print("大门打开")\nelse:\n    print("密码错误")',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
-            if (!/==/.test(code)) return { ok: false, msg: '这道题专门训练双等号 ==，记得写 if password == 2026: 哦！' };
+            if (!/==/.test(code)) return { ok: false, msg: '记得用双等号 == 比较相等哦！' };
             if (!res.outputs.some(o => o.includes('打开'))) return { ok: false, msg: '密码 2026 正确时要打印「大门打开」哦！' };
             const wrong = global.PyRuntime.runPython(code.replace(/\bpassword\s*=\s*\d+/, 'password = 1111'));
             if (!wrong.ok || !wrong.outputs.some(o => o.includes('错误'))) return { ok: false, msg: '密码输错（如 1111）时要走 else 打印「密码错误」哦！' };
-            return { ok: true, msg: '🔓 密码大门解锁！你彻底分清了 =（赋值）和 ==（比较相等）！' };
+            return { ok: true, msg: '🔓 密码大门解锁！你彻底分清了 = 和 == ！' };
           }
         }
       ],
@@ -2008,87 +2269,143 @@
 
     c7: {
       id: 'c7', num: 3, icon: '🔁', name: '循环魔法', type: 'syntax',
-      title: '第 3 关：for / while 循环传送带动画剧场',
-      subtitle: '看星星传送带怎么一圈圈自动干活，彻底搞懂 range(N) 为什么从 0 开始、怎么累加求和！',
+      title: '第 3 关：派派猫带你玩转 for / while 循环传送带',
+      subtitle: '不用傻傻复制 100 行代码！先拆懂 for、in、range，再动手控制星星传送带和倒计时火箭！',
+      glossary: [
+        { tok: 'for i in ...:', cn: '重复执行：小计数器 i 依次取每个数字' },
+        { tok: 'range(5)', cn: '生成 0,1,2,3,4 共 5 个数（从 0 开始！）' },
+        { tok: 'while 条件:', cn: '只要条件还成立，就一直循环' }
+      ],
       snippets: [
-        { label: 'for i in range(5):', code: 'for i in range(5):\n    print(i)' },
-        { label: 'range(1, 6)', code: 'for i in range(1, 6):\n    print("⭐" * i)' },
-        { label: 'total = total + i', code: 'total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)' },
-        { label: 'while hp > 0:', code: 'hp = 3\nwhile hp > 0:\n    print("冲呀！体力:", hp)\n    hp = hp - 1' }
+        { label: '🔁 重复5次 for i in range(5):', code: 'for i in range(5):\n    print(i)' },
+        { label: '⭐ 星星塔 range(1, 6)', code: 'for i in range(1, 6):\n    print("⭐" * i)' },
+        { label: '🐷 累加求和 total = total + i', code: 'total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)' },
+        { label: '🚀 倒计时 while t > 0:', code: 't = 3\nwhile t > 0:\n    print("倒数", t)\n    t = t - 1' }
       ],
-      remixStarter: 'for i in range(1, 6):\n    print("⭐" * i)',
+      remixStarter: '# 🔁 range(1, 6) 会依次拿出 1, 2, 3, 4, 5！\nfor i in range(1, 6):\n    print("⭐" * i)',
       remixIdeas: [
-        '把 range(1, 6) 改成 range(1, 9) 搭一座更高的星星金字塔！',
-        '把 "⭐" 换成 "🚀" 或 "❤️" 试试看！',
-        '试着写 while 倒计时：3 → 2 → 1 → 发射！'
+        '把 range(1, 6) 改成 range(1, 9)，一口气搭 8 层星星塔！',
+        '把 "⭐" 换成 "🚀" 或 "🎈" 看看效果！',
+        '试着点上方「🚀 倒计时 while」，看火箭从 3 倒数到 1！'
       ],
-      stories: [
-        { id: 'forloop', label: '🏭 剧场1：for 星星传送带 & 存钱罐' },
-        { id: 'whileloop', label: '🔋 剧场2：while 条件倒计时火箭' }
-      ],
-      paramOptions: [
-        { label: 'range(3) 3圈', val: 3 },
-        { label: 'range(4) 4圈', val: 4 },
-        { label: 'range(5) 5圈', val: 5 }
-      ],
-      defaultParam: 4,
-      buildSteps(storyId, paramVal) {
+      buildSteps(paramVal) {
         const n = Math.max(3, Math.min(5, Number(paramVal) || 4));
-        if (storyId === 'whileloop') {
-          const code = ['t = 3', 'while t > 0:', '    print("倒数", t)', '    t = t - 1', 'print("🚀 发射！")'];
-          return [
-            { line: 0, code, mode: 'while', curI: 3, total: 3, belt: [3, 2, 1], doneIdx: -1, screen: [], caption: '🔋 设定倒计时变量 t = 3，准备进入 while 循环！' },
-            { line: 2, code, mode: 'while', curI: 3, total: 3, belt: [3, 2, 1], doneIdx: 0, screen: ['倒数 3'], caption: '🟢 检查 t > 0（3 > 0 成立！），打印「倒数 3」，然后 t 减 1 变成 2！' },
-            { line: 2, code, mode: 'while', curI: 2, total: 2, belt: [3, 2, 1], doneIdx: 1, screen: ['倒数 3', '倒数 2'], caption: '🟢 再次检查 t > 0（2 > 0 成立！），打印「倒数 2」，t 减 1 变成 1！' },
-            { line: 2, code, mode: 'while', curI: 1, total: 1, belt: [3, 2, 1], doneIdx: 2, screen: ['倒数 3', '倒数 2', '倒数 1'], caption: '🟢 检查 t > 0（1 > 0 成立！），打印「倒数 1」，t 减 1 变成 0！' },
-            { line: 4, code, mode: 'while', curI: 0, total: 0, belt: [3, 2, 1], doneIdx: 3, screen: ['倒数 3', '倒数 2', '倒数 1', '🚀 发射！'], caption: '🔴 再次检查 0 > 0 不成立！跳出 while 循环，打印「🚀 发射！」' }
-          ];
-        }
-        const code = [
-          'total = 0',
-          `for i in range(${n}):`,
-          '    total = total + (i + 1)',
-          '    print("第", i, "圈 存钱罐=", total)'
-        ];
         const belt = Array.from({ length: n }, (_, k) => k);
-        const steps = [
-          {
-            line: 0, code, mode: 'for', curI: '-', total: 0, belt, doneIdx: -1, screen: [],
-            caption: `🐷 先准备一个空的存钱罐 total = 0，传送带准备好 ${n} 个编号（0 到 ${n - 1}）！`
-          }
-        ];
         let sum = 0;
         const scr = [];
-        for (let k = 0; k < n; k++) {
-          sum += (k + 1);
-          scr.push(`第 ${k} 圈 存钱罐= ${sum}`);
-          steps.push({
-            line: 2, code, mode: 'for', curI: k, total: sum, belt, doneIdx: k, screen: scr.slice(),
-            caption: `⚙️ 第 ${k + 1} 圈：计数器 i = ${k}，往存钱罐投进 ${k + 1} 颗星，现在共有 ${sum} 颗！`
-          });
-        }
-        return steps;
+        for (let k = 0; k < n; k++) { sum += (k + 1); scr.push(`第 ${k} 圈：存钱罐 = ${sum}`); }
+        return [
+          {
+            id: 'c7_s0', kind: 'story', mood: 'wave',
+            title: '不想手写 100 遍？请出循环传送带！',
+            voice: '如果老师让你在屏幕上打印 100 句“加油”，你会傻傻复制 100 行 print 吗？太累啦！程序员最喜欢偷懒，我们造一条“循环传送带”，只写 2 行魔法咒语，就能让电脑自动重复干活 100 遍！',
+            caption: '不想手写 100 遍？用循环魔法，2 行代码就能让传送带自动干活 100 遍！',
+            storyCards: [
+              { icon: '😩', title: '笨办法：手写 5 遍', desc: 'print() 复制粘贴写到手酸，改一次还要改 5 处！' },
+              { icon: '🏭', title: '魔法循环 for', desc: '像工厂传送带，设定好圈数，下面缩进的动作自动重复！' },
+              { icon: '🔢', title: '小计数器 i', desc: '每转一圈，计数器 i 自动报出当前是第几号！' }
+            ],
+            screen: []
+          },
+          {
+            id: 'c7_s1', kind: 'anatomy', mood: 'teach',
+            title: '放大镜拆解：for i in range(4):',
+            voice: '快拿放大镜拆开这句超级咒语！for 是“对于每一个”，i 是负责数数的小计数器盒子，in 是“在什么里面”，而英文 range 4 是“制造一排 4 个数字”。特别注意哦：计算机爱从 0 开始数数，所以 range 4 造出来的是 0、1、2、3 这四个数字！',
+            caption: '🔍 逐词拆解 for 循环（记住 range(4) 是从 0 数到 3，一共 4 个数！）：',
+            codeLine: 'for i in range(4):\n    print(i)',
+            tokens: [
+              { tok: 'for', color: 'purple', icon: '🔁', label: '启动循环', tip: '英文 for = 对于每一个，告诉电脑准备一圈圈重复干活啦！' },
+              { tok: 'i', color: 'amber', icon: '🏷️', label: '计数器盒子', tip: '每次循环自动装入下一个数字，通常用字母 i（index 序号的缩写）！' },
+              { tok: 'in', color: 'cyan', icon: '👉', label: '在……里面', tip: '英文 in = 在……里面，意思是“从右边那一排数字里依次拿出来”！' },
+              { tok: 'range(4)', color: 'green', icon: '🔢', label: '0, 1, 2, 3', tip: '英文 range = 范围。计算机从 0 开始数，所以 range(4) 产生 0、1、2、3 共 4 个数！' },
+              { tok: ':', color: 'rose', icon: '👇', label: '冒号+缩进', tip: '和 if 一样，末尾加英文冒号，下一行缩进 4 空格写要重复的动作！' }
+            ],
+            screen: ['0', '1', '2', '3']
+          },
+          {
+            id: 'c7_s2', kind: 'interact', mood: 'ask',
+            title: '👆 考考你：range(4) 会拿出哪 4 个数字？',
+            voice: '派派猫来考考你刚刚有没有听清！for i in range 4，计数器 i 会依次拿到哪几个数字呢？悄悄提醒你：计算机是从几开始数数的呀？点一点选出正确答案！',
+            caption: '👆 亲手点一点：for i in range(4): 会依次让 i 变成哪几个数字？',
+            prompt: '选出 range(4) 真正产生的数字队列：',
+            options: [
+              {
+                id: 'c7_i1_w1', code: '1, 2, 3, 4', tag: '从 1 开始数', ok: false,
+                fb: '差一点点哦！人类习惯从 1 开始数，但计算机小机器人总是从 0 开始数！所以 range(4) 不会出现 4，而是 0、1、2、3！'
+              },
+              {
+                id: 'c7_i1_ok', code: '0, 1, 2, 3', tag: '从 0 开始数 4 个', ok: true,
+                fb: '记性太棒啦！0、1、2、3 刚好 4 个数字，从 0 起步、到 4 前面停住！如果想要 1 到 4，只要写成 range(1, 5) 就行啦！'
+              },
+              {
+                id: 'c7_i1_w2', code: '0, 1, 2, 3, 4', tag: '一共 5 个数', ok: false,
+                fb: '数一数，0 到 4 一共有 5 个数字啦！range(4) 只要 4 个数字，到 3 就刚好凑满 4 个停下哦！'
+              }
+            ],
+            okScreen: ['0', '1', '2', '3'],
+            okVisual: '🏭 传送带飞转 4 圈：i = 0 → 1 → 2 → 3，一个不多一个不少！'
+          },
+          {
+            id: 'c7_s3', kind: 'interact', mood: 'ask',
+            title: '👆 拯救倒计时火箭：while 怎么停下来？',
+            voice: '除了数圈数的 for，还有一种看条件的循环叫 while，意思是“只要条件还成立，就一直转”。看这枚倒计时火箭：开始 t 等于 3，只要 t 大于 0 就喊倒数。可是为了不让它永远停不下来变成死循环，循环里面必须补上哪一句呢？',
+            caption: '👆 拯救火箭！while t > 0: 里面必须写哪一句，火箭才不会卡死在死循环里？',
+            prompt: 't = 3，while t > 0: 下面必须补上哪句才能倒数到 0 发射？',
+            options: [
+              {
+                id: 'c7_i2_ok', code: 't = t - 1', tag: '每圈减 1', ok: true,
+                fb: '成功发射！3 变 2、2 变 1、1 变 0，当 t 变成 0 时条件 t 大于 0 不再成立，安全跳出循环，火箭轰隆发射啦！'
+              },
+              {
+                id: 'c7_i2_w1', code: 't = t + 1', tag: '越加越大', ok: false,
+                fb: '糟糕！3 变 4、变 5、越加越大，永远大于 0 停不下来，变成死循环啦！倒计时要越变越小哦！'
+              },
+              {
+                id: 'c7_i2_w2', code: '什么都不写', tag: 't 永远是 3', ok: false,
+                fb: '如果 t 一直保持 3 不变，电脑就会永远卡在“倒数 3”里停不下来！while 循环一定要记得让条件慢慢结束哦！'
+              }
+            ],
+            okScreen: ['倒数 3', '倒数 2', '倒数 1', '🚀 发射！'],
+            okVisual: '🚀 3… 2… 1… 轰隆！安全跳出 while 循环，火箭升空！'
+          },
+          {
+            id: 'c7_s4', kind: 'demo', mood: 'cheer',
+            title: '传送带 + 存钱罐实验台：改改圈数看结果！',
+            voice: '厉害极了！点上面不同的圈数按钮，观察传送带怎么把每一圈的星星累加进 total 存钱罐里！看懂之后点右边，亲手搭一座星星金字塔吧！',
+            caption: `🎉 当前 range(${n}) 转了 ${n} 圈（i 从 0 到 ${n - 1}），存钱罐一共存进 ${sum} 颗星！`,
+            paramLabel: '🎛️ 调整传送带圈数：',
+            paramOptions: [
+              { label: 'range(3) 转3圈', val: 3 },
+              { label: 'range(4) 转4圈', val: 4 },
+              { label: 'range(5) 转5圈', val: 5 }
+            ],
+            code: ['total = 0', `for i in range(${n}):`, '    total = total + (i + 1)', '    print("第", i, "圈：存钱罐 =", total)'],
+            activeLine: 2,
+            loopStage: { curI: n - 1, total: sum, belt, doneIdx: n - 1 },
+            screen: scr
+          }
+        ];
       },
       challenges: [
         {
           id: 'c7_1', level: '⭐ 入门模仿', title: '自动报数 0 到 4',
           task: '用 for i in range(5): 循环，把 0、1、2、3、4 依次打印在 5 行里！',
-          expectHint: '5 行输出：0, 1, 2, 3, 4（记住只写 2 行代码就能打印 5 行！）',
+          expectHint: '5 行输出：0, 1, 2, 3, 4（只写 2 行代码！）',
           hint: '第 1 行写 for i in range(5): ，第 2 行缩进 4 空格写 print(i)！',
           template: 'for i in range(5):\n    print(___)',
           solution: 'for i in range(5):\n    print(i)',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
             if (!/\bfor\b/.test(code) || !/range\s*\(/.test(code)) return { ok: false, msg: '要用 for ... in range(...) 循环来写，不要手写 5 次 print() 哦！' };
-            if (res.outputs.join(',') !== '0,1,2,3,4') return { ok: false, msg: `当前输出是 [${res.outputs.join(', ')}]，目标是从 0 到 4 一共 5 行哦！` };
-            return { ok: true, msg: '🎉 太棒了！2 行循环代码轻松搞定 5 次输出，range(5) 就是 0,1,2,3,4！' };
+            if (res.outputs.join(',') !== '0,1,2,3,4') return { ok: false, msg: `当前输出是 [${res.outputs.join(', ')}]，目标是从 0 到 4 共 5 行！` };
+            return { ok: true, msg: '🎉 2 行循环轻松打印 5 行！你彻底懂了 range(5)！' };
           }
         },
         {
           id: 'c7_2', level: '⭐⭐ 变式进阶', title: '搭建 5 层星星金字塔',
           task: '用 for i in range(1, 6): 和 print("⭐" * i)，打印 5 层越来越长的星星塔！',
           expectHint: '第 1 行 ⭐，第 2 行 ⭐⭐，……第 5 行 ⭐⭐⭐⭐⭐',
-          hint: 'range(1, 6) 会依次产生 1, 2, 3, 4, 5，每次打印 "⭐" * i 就能自动变长！',
+          hint: 'range(1, 6) 依次产生 1, 2, 3, 4, 5，每次打印 "⭐" * i 就能自动变长！',
           template: 'for i in range(1, 6):\n    print("⭐" * ___)',
           solution: 'for i in range(1, 6):\n    print("⭐" * i)',
           verify(code, res) {
@@ -2097,100 +2414,154 @@
             const want = ['⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'];
             const ok = res.outputs.length === 5 && want.every((w, i) => res.outputs[i].trim() === w || res.outputs[i].trim() === '*'.repeat(i + 1));
             if (!ok) return { ok: false, msg: '检查一下是不是刚好输出 5 层，第 1 层 1 颗星、第 5 层 5 颗星！' };
-            return { ok: true, msg: '🌟 星星金字塔建成！你把循环变量 i 用得太巧啦！' };
+            return { ok: true, msg: '🌟 星星金字塔建成！循环变量 i 用得太巧啦！' };
           }
         },
         {
           id: 'c7_3', level: '⭐⭐⭐ 创意挑战', title: '1 加到 5 存钱罐求和',
           task: '先设 total = 0，用 for i in range(1, 6): 把 1+2+3+4+5 累加到 total 里，循环结束后 print(total) 输出 15！',
           expectHint: '最终输出 15，且 total == 15',
-          hint: '在循环里缩进写 total = total + i，循环外顶格写 print(total)！',
+          hint: '循环里缩进写 total = total + i，循环外顶格写 print(total)！',
           template: 'total = 0\nfor i in range(1, 6):\n    total = total + ___\nprint(total)',
           solution: 'total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
-            if (!/\bfor\b|\bwhile\b/.test(code)) return { ok: false, msg: '要用 for 或 while 循环来累加求和哦！' };
+            if (!/\bfor\b|\bwhile\b/.test(code)) return { ok: false, msg: '要用循环来累加求和哦！' };
             const tv = res.vars.find(v => v.name === 'total');
-            if (!tv || tv.value !== 15) return { ok: false, msg: 'total 最终应该累加得到 15（1+2+3+4+5 = 15）！' };
-            if (!res.outputs.some(o => o.trim() === '15')) return { ok: false, msg: '循环结束后记得顶格写 print(total) 把 15 打印出来！' };
-            return { ok: true, msg: '🏆 高手！累加器思想（total = total + i）是编程里最核心的魔法之一！' };
+            if (!tv || tv.value !== 15) return { ok: false, msg: 'total 最终应该累加得到 15（1+2+3+4+5）！' };
+            if (!res.outputs.some(o => o.trim() === '15')) return { ok: false, msg: '循环结束后顶格写 print(total) 打印 15！' };
+            return { ok: true, msg: '🏆 高手！累加存钱罐思想被你完全拿下啦！' };
           }
         }
       ],
       questions: [
-        { q: 'for i in range(4): 会依次让 i 等于哪些数字？', opts: ['1, 2, 3, 4', '0, 1, 2, 3', '0, 1, 2, 3, 4', '1, 2, 3'], ans: 1, exp: 'range(4) 从 0 开始数 4 个数：0、1、2、3（不含 4）！' },
-        { q: 'range(1, 5) 一共会循环几次？', opts: ['3 次', '4 次', '5 次', '6 次'], ans: 1, exp: '包含起点 1，不包含终点 5，即 1、2、3、4 共 4 次！' },
-        { q: 'while 循环最需要注意避免什么错误？', opts: ['加冒号', '条件永远为 True 造成死循环', '使用 print()', '变量名太短'], ans: 1, exp: 'while 循环里一定要记得更新条件变量（如 t = t - 1），否则会一直停不下来！' }
+        { q: 'for i in range(4): 会依次让 i 等于哪些数字？', opts: ['1, 2, 3, 4', '0, 1, 2, 3', '0, 1, 2, 3, 4', '1, 2, 3'], ans: 1, exp: 'range(4) 从 0 开始数 4 个数：0、1、2、3！' },
+        { q: 'range(1, 5) 一共会循环几次？', opts: ['3 次', '4 次', '5 次', '6 次'], ans: 1, exp: '包含起点 1，不含终点 5，即 1、2、3、4 共 4 次！' },
+        { q: 'while 循环最需要注意避免什么错误？', opts: ['加冒号', '条件永远为 True 造成死循环', '使用 print()', '变量名太短'], ans: 1, exp: 'while 循环里要记得更新条件变量，让循环能正常结束！' }
       ]
     },
 
     c4: {
       id: 'c4', num: 4, icon: '🎒', name: '列表背包', type: 'syntax',
-      title: '第 4 关：list 探险背包列车动画剧场',
-      subtitle: '看编号从 0 开始的宝物列车怎么按序号取宝、用 .append() 加新车厢、用 len() 数车厢！',
+      title: '第 4 关：派派猫教你 list 宝物列车背包',
+      subtitle: '装很多宝物不再建十几个盒子！拆懂方括号 [ ]、0 号车厢、.append() 和 len()！',
+      glossary: [
+        { tok: '[a, b, c]', cn: '列表列车：用方括号把一堆宝物串起来' },
+        { tok: 'bag[0]', cn: '按车厢号取宝（从 0 号开始数！）' },
+        { tok: '.append(x)', cn: '英文追加：在列车末尾挂一节新车厢' },
+        { tok: 'len(bag)', cn: 'length 长度：数一数一共有几节车厢' }
+      ],
       snippets: [
-        { label: 'bag = [...]', code: 'bag = ["apple", "map", "key"]' },
-        { label: 'bag[0] 取第1个', code: 'print(bag[0])' },
-        { label: '.append(...)', code: 'bag.append("gem")' },
-        { label: 'len(bag)', code: 'print(len(bag))' },
-        { label: 'for x in bag:', code: 'for item in bag:\n    print("宝物:", item)' }
+        { label: '🚂 造列车 bag = [...]', code: 'bag = ["apple", "map", "key"]' },
+        { label: '🔦 取0号车厢 bag[0]', code: 'print(bag[0])' },
+        { label: '➕ 末尾加宝 .append("gem")', code: 'bag.append("gem")' },
+        { label: '📏 数总数 len(bag)', code: 'print(len(bag))' },
+        { label: '🔁 逐节巡检 for x in bag:', code: 'for item in bag:\n    print("🎒", item)' }
       ],
-      remixStarter: 'bag = ["apple", "map", "key"]\nprint("0号车厢:", bag[0])\nbag.append("gem")\nprint("总车厢数:", len(bag))\nfor item in bag:\n    print("🎒", item)',
+      remixStarter: '# 🚂 列表就像一列火车，车厢从 0 号开始编号！\nbag = ["apple", "map", "key"]\nprint("0号车厢:", bag[0])\nbag.append("gem")\nprint("现在共有几节车厢:", len(bag))',
       remixIdeas: [
-        '把 bag[0] 改成 bag[2] 或 bag[-1]（最后一节车厢）看看！',
-        '用 bag.append("sword") 再加一节宝剑车厢！',
-        '把背包里的单词换成你最喜欢的 3 种零食！'
+        '把 bag[0] 改成 bag[1] 或 bag[2]，看看取出什么宝物！',
+        '再多写一行 bag.append("sword")，看车厢总数变成几！',
+        '把列车里的单词换成你最喜欢的 3 种水果吧！'
       ],
-      stories: [
-        { id: 'train', label: '🚂 剧场1：车厢编号 & append 加车厢' },
-        { id: 'scan', label: '🔦 剧场2：for 探照灯巡检全列车' }
-      ],
-      paramOptions: [
-        { label: '取 bag[0]', val: 0 },
-        { label: '取 bag[1]', val: 1 },
-        { label: '取 bag[2]', val: 2 }
-      ],
-      defaultParam: 1,
-      buildSteps(storyId, paramVal) {
-        const pickIdx = Number(paramVal == null ? 1 : paramVal);
-        const initCars = [
+      buildSteps(paramVal) {
+        const pick = paramVal == null ? 1 : Number(paramVal);
+        const cars = [
           { icon: '🍎', val: '"apple"' },
           { icon: '🗺️', val: '"map"' },
-          { icon: '🔑', val: '"key"' }
+          { icon: '🔑', val: '"key"' },
+          { icon: '💎', val: '"gem"', fresh: true }
         ];
-        if (storyId === 'scan') {
-          const code = ['bag = ["apple", "map", "key"]', 'for item in bag:', '    print("找到", item)'];
-          return [
-            { line: 0, code, cars: initCars, spot: -1, showLen: false, screen: [], caption: '🚂 装好 3 节车厢的探险背包列车，准备用 for 循环逐节巡检！' },
-            { line: 2, code, cars: initCars, spot: 0, showLen: false, screen: ['找到 apple'], caption: '🔦 探照灯扫到 0 号车厢，item = "apple"，打印「找到 apple」！' },
-            { line: 2, code, cars: initCars, spot: 1, showLen: false, screen: ['找到 apple', '找到 map'], caption: '🔦 滑到 1 号车厢，item = "map"，打印「找到 map」！' },
-            { line: 2, code, cars: initCars, spot: 2, showLen: false, screen: ['找到 apple', '找到 map', '找到 key'], caption: '🔦 滑到 2 号车厢，item = "key"，整列背包巡检完毕！' }
-          ];
-        }
-        const pickedVal = initCars[pickIdx] ? initCars[pickIdx].val.replace(/"/g, '') : 'map';
-        const code = [
-          'bag = ["apple", "map", "key"]',
-          `print(bag[${pickIdx}])`,
-          'bag.append("gem")',
-          'print(len(bag))'
-        ];
-        const fourCars = initCars.concat([{ icon: '💎', val: '"gem"', fresh: true }]);
+        const chosen = cars[pick] ? cars[pick].val.replace(/"/g, '') : 'map';
         return [
           {
-            line: 0, code, cars: initCars, spot: -1, showLen: false, screen: [],
-            caption: '🚂 方括号 [ ] 造出一列探险背包列车！记住：车厢序号一定从 0 开始数（0, 1, 2）！'
+            id: 'c4_s0', kind: 'story', mood: 'wave',
+            title: '宝物太多装不下？请出列表小火车！',
+            voice: '探险路上捡到了苹果、地图、钥匙、宝石，要是每个都单独拿一个变量盒子，口袋很快就会乱成一团！在 Python 里，我们用一对方括号，把所有宝物串成一列整整齐齐的小火车，这就叫列表，英文是 list！',
+            caption: '宝物太多不再建一堆零散盒子！用方括号 [ ] 串成一列整整齐齐的列表小火车！',
+            storyCards: [
+              { icon: '🚂', title: '列表 list', desc: '一对方括号 [ ] 把多个宝物按顺序排好队，逗号隔开！' },
+              { icon: '0️⃣', title: '0 号起跳编号', desc: '记住铁律：第一节车厢永远叫 0 号，第二节叫 1 号！' },
+              { icon: '➕', title: '随时加挂车厢', desc: '想加新宝物？喊一声 .append() 立刻挂在车尾！' }
+            ],
+            screen: []
           },
           {
-            line: 1, code, cars: initCars, spot: pickIdx, showLen: false, screen: [pickedVal],
-            caption: `🔦 bag[${pickIdx}] 精准锁定 ${pickIdx} 号车厢（第 ${pickIdx + 1} 节），取出 "${pickedVal}" 打印出来！`
+            id: 'c4_s1', kind: 'anatomy', mood: 'teach',
+            title: '放大镜拆解：列表、.append() 与 len()',
+            voice: '拿放大镜认识列表的三个秘密武器！方括号用来把宝物装进列车，中间用英文逗号隔开；点 append 的英文意思是“追加”，能把新宝物挂到最后一节车厢；而 len 是英文长度 length 的缩写，用来数一数列车现在一共有几节车厢！',
+            caption: '🔍 逐词拆解列表 3 大核心魔法（点击任意卡片看白话解释）：',
+            codeLine: 'bag = ["apple", "map", "key"]\nbag.append("gem")\nprint(len(bag))',
+            tokens: [
+              { tok: '[ ... ]', color: 'cyan', icon: '🚂', label: '列表方括号', tip: '看到英文方括号 [ ] 就知道这是列表列车，宝物之间用英文逗号隔开！' },
+              { tok: 'bag[0]', color: 'amber', icon: '0️⃣', label: '0号车厢下标', tip: '取第 1 个宝物写 bag[0]，取第 2 个写 bag[1]，一定从 0 开始数！' },
+              { tok: '.append()', color: 'green', icon: '➕', label: '末尾追加', tip: '英文 append = 追加。bag.append("gem") 会把宝石挂到列车最后面！' },
+              { tok: 'len()', color: 'purple', icon: '📏', label: '测量长度', tip: '英文 length（长度）的缩写！len(bag) 会返回列车里宝物的总个数！' }
+            ],
+            screen: ['4']
           },
           {
-            line: 2, code, cars: fourCars, spot: 3, showLen: false, screen: [pickedVal],
-            caption: '➕ .append("gem") 挂上一节崭新的 3 号钻石车厢，排在列车最后面！'
+            id: 'c4_s2', kind: 'interact', mood: 'ask',
+            title: '👆 探照灯找宠物：pets[1] 是哪一只？',
+            voice: '快拿起探照灯！现在有一列宠物列车：0 号车厢是小猫 cat，1 号车厢是小狗 dog，2 号车厢是小狐狸 fox。请问写代码 pets 方括号 1，会召唤出哪只小宠物呢？直接点选吧！',
+            caption: '👆 亲手点一点：pets = ["cat", "dog", "fox"]，pets[1] 会召唤出哪只宠物？',
+            prompt: '记住车厢从 0 开始编号！点出 pets[1] 对应的宠物：',
+            options: [
+              {
+                id: 'c4_i1_w1', code: '🐱 "cat"（0号车厢）', tag: '第 1 节', ok: false,
+                fb: '哈哈被人类数数习惯骗到啦！小猫 cat 住在最前面的 0 号车厢，要写 pets[0] 才能叫到它，再找找 1 号车厢吧！'
+              },
+              {
+                id: 'c4_i1_ok', code: '🐶 "dog"（1号车厢）', tag: '第 2 节', ok: true,
+                fb: '汪汪！召唤成功！0 号是小猫，1 号就是可爱的小狗 dog！你牢牢记住了计算机从 0 开始数的黄金规律！'
+              },
+              {
+                id: 'c4_i1_w2', code: '🦊 "fox"（2号车厢）', tag: '第 3 节', ok: false,
+                fb: '小狐狸 fox 住在最后面的 2 号车厢哦（pets[2]），1 号车厢在它前面一节！'
+              }
+            ],
+            okScreen: ['dog'],
+            okVisual: '🔦 探照灯稳稳照亮 [1] 号车厢：🐶 "dog" 跳出来啦！'
           },
           {
-            line: 3, code, cars: fourCars, spot: -1, showLen: true, screen: [pickedVal, '4'],
-            caption: '🔢 len(bag) 从头数到尾一共 4 节车厢，把总数 4 打印到屏幕！'
+            id: 'c4_s3', kind: 'interact', mood: 'ask',
+            title: '👆 给列车挂上宝石新车厢！',
+            voice: '我们在路上又捡到一颗闪亮的宝石 gem，想把它挂到 bag 列表的最后面。下面哪一句魔法咒语是正确的呢？点一点试试看！',
+            caption: '👆 亲手点一点：用哪句咒语把 "gem" 挂到 bag 列表的末尾？',
+            prompt: '选出向列表末尾添加 "gem" 的正确 Python 方法：',
+            options: [
+              {
+                id: 'c4_i2_w1', code: 'bag.add("gem")', tag: '.add', ok: false,
+                fb: '在 Python 列表里可不叫 add 哦！再想想刚才放大镜里学过的“追加”英文词是哪个？'
+              },
+              {
+                id: 'c4_i2_ok', code: 'bag.append("gem")', tag: '.append', ok: true,
+                fb: '咔嚓一声挂接成功！bag 点 append 括号 gem，闪亮的 3 号钻石车厢稳稳接在列车末尾，总数变成 4 节啦！'
+              },
+              {
+                id: 'c4_i2_w2', code: 'bag[0] = "gem"', tag: '改写 0 号车厢', ok: false,
+                fb: '注意哦！bag[0] = "gem" 会把 0 号车厢原来的苹果替换掉，并不是在末尾新增车厢，追加要用 .append()！'
+              }
+            ],
+            okScreen: ['4'],
+            okVisual: '💎 3 号钻石车厢咔嚓挂接成功！len(bag) 变成了 4！'
+          },
+          {
+            id: 'c4_s4', kind: 'demo', mood: 'cheer',
+            title: '列车探照灯实验台：点哪节取哪节！',
+            voice: '太棒啦！点一点上面不同的车厢编号，看看探照灯怎么一秒锁定对应的宝物，玩开心之后就去右边亲手操作你的列表背包吧！',
+            caption: `🎉 探照灯锁定 bag[${pick}] → 取出 "${chosen}"；挂完宝石后共有 len(bag) = 4 节车厢！`,
+            paramLabel: '🎛️ 用探照灯照一照车厢：',
+            paramOptions: [
+              { label: '看 bag[0]', val: 0 },
+              { label: '看 bag[1]', val: 1 },
+              { label: '看 bag[2]', val: 2 },
+              { label: '看 bag[3]', val: 3 }
+            ],
+            code: ['bag = ["apple", "map", "key"]', 'bag.append("gem")', `print(bag[${pick}])`, 'print(len(bag))'],
+            activeLine: 2,
+            trainStage: { cars, spot: pick, showLen: true },
+            screen: [chosen, '4']
           }
         ];
       },
@@ -2205,8 +2576,8 @@
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
             if (!/pets\s*\[/.test(code)) return { ok: false, msg: '要用方括号下标 pets[...] 来取宠物，不要直接写 print("dog") 哦！' };
-            if (!res.outputs.some(o => o.trim() === 'dog')) return { ok: false, msg: '输出还不是 dog 哦！记住计算机从 0 开始数：0 是 cat，1 是 dog！' };
-            return { ok: true, msg: '🐶 召唤成功！你已经牢牢记住了“列表下标从 0 开始”的黄金规则！' };
+            if (!res.outputs.some(o => o.trim() === 'dog')) return { ok: false, msg: '输出还不是 dog 哦！0 是 cat，1 才是 dog！' };
+            return { ok: true, msg: '🐶 召唤成功！你牢牢记住了“列表下标从 0 开始”！' };
           }
         },
         {
@@ -2218,16 +2589,16 @@
           solution: 'bag = ["apple", "map"]\nbag.append("gem")\nprint(len(bag))',
           verify(code, res) {
             if (!res.ok) return { ok: false, msg: res.error.msg };
-            if (!/\.append\s*\(/.test(code)) return { ok: false, msg: '记得使用 .append("gem") 方法向列表末尾添加宝石哦！' };
+            if (!/\.append\s*\(/.test(code)) return { ok: false, msg: '记得使用 .append("gem") 向列表末尾加宝石哦！' };
             const bv = res.vars.find(v => v.name === 'bag' && v.type === 'list');
-            if (!bv || !bv.value.includes('gem') || bv.value.length !== 3) return { ok: false, msg: 'bag 应该有 3 个元素，且包含 "gem"！' };
-            if (!res.outputs.some(o => o.trim() === '3')) return { ok: false, msg: '别忘了最后用 print(len(bag)) 打印总数 3！' };
-            return { ok: true, msg: '💎 新车厢挂接成功！.append() 加元素 + len() 数总数，太丝滑了！' };
+            if (!bv || !bv.value.includes('gem') || bv.value.length !== 3) return { ok: false, msg: 'bag 应该有 3 个元素且包含 "gem"！' };
+            if (!res.outputs.some(o => o.trim() === '3')) return { ok: false, msg: '别忘了用 print(len(bag)) 打印总数 3！' };
+            return { ok: true, msg: '💎 新车厢挂接成功！.append() 和 len() 用得真溜！' };
           }
         },
         {
           id: 'c4_3', level: '⭐⭐⭐ 创意挑战', title: '用 for 循环点名全部宝物',
-          task: '创建一个至少有 3 个元素的列表（比如水果或游戏道具），再用 for item in ...: 循环逐行打印列表里的每一项！',
+          task: '创建一个至少有 3 个元素的列表，再用 for item in ...: 循环逐行打印列表里的每一项！',
           expectHint: '至少 3 行输出，每一行对应列表里的元素',
           hint: '先写 items = ["木剑", "盾牌", "药水"]，再写 for x in items: 下一行缩进 print(x)！',
           template: 'items = ["木剑", "盾牌", "药水"]\nfor x in items:\n    print(___)',
@@ -2238,7 +2609,7 @@
             if (!lv) return { ok: false, msg: '请先创建一个至少包含 3 个元素的列表哦！' };
             if (!/\bfor\b/.test(code)) return { ok: false, msg: '请使用 for 循环来遍历打印列表里的每一项！' };
             if (res.outputs.length < lv.value.length) return { ok: false, msg: '打印的行数少于列表长度，检查一下循环里的 print！' };
-            return { ok: true, msg: '🎒 全员点名完毕！列表 + for 循环是处理大批数据的超级组合！' };
+            return { ok: true, msg: '🎒 全员点名完毕！列表 + for 循环太强啦！' };
           }
         }
       ],
@@ -2251,73 +2622,124 @@
 
     c5: {
       id: 'c5', num: 5, icon: '⚡', name: '函数超能力', type: 'syntax',
-      title: '第 5 关：def 超能力魔法加工厂剧场',
-      subtitle: '把数字丢进魔法漏斗，看齿轮运转再从 return 滑梯吐出答案，彻底理解 def 与 return！',
+      title: '第 5 关：派派猫教你造 def 超能力加工厂',
+      subtitle: '把常用招式封装成一台魔法加工机！拆懂 def、参数漏斗和 return 吐答案滑梯！',
+      glossary: [
+        { tok: 'def 名字(参数):', cn: 'define 定义：亲手造一台魔法加工机' },
+        { tok: '(参数)', cn: '输入漏斗：往机器里丢进原材料' },
+        { tok: 'return 结果', cn: '返回滑梯：把算好的答案吐出来' }
+      ],
       snippets: [
-        { label: 'def double(n):', code: 'def double(n):\n    return n * 2' },
-        { label: 'return ...', code: '    return n * 2' },
-        { label: '调用函数', code: 'print(double(7))' },
-        { label: '双参数函数', code: 'def area(w, h):\n    return w * h' }
+        { label: '⚙️ 造双倍机 def double(n):', code: 'def double(n):\n    return n * 2' },
+        { label: '🎁 吐出答案 return ...', code: '    return n * 2' },
+        { label: '▶️ 开机调用 print(double(7))', code: 'print(double(7))' },
+        { label: '📐 双参数机器 def area(w, h):', code: 'def area(w, h):\n    return w * h' }
       ],
-      remixStarter: 'def power_up(n):\n    return n * 2 + 10\n\nprint("7 变身:", power_up(7))\nprint("15 变身:", power_up(15))',
+      remixStarter: '# ⚙️ 先用 def 造好一台双倍魔法机：\ndef double(n):\n    return n * 2\n\n# ▶️ 再随时丢进不同数字开机使用！\nprint("7 翻倍:", double(7))\nprint("15 翻倍:", double(15))',
       remixIdeas: [
-        '把 n * 2 + 10 改成 n * 10，造一台“十倍放大机”！',
-        '试着多写一行 print(power_up(100)) 重复使用这台机器！',
-        '试试写一个带两个参数的加法机 def add(a, b): return a + b'
+        '把 return n * 2 改成 return n * 10，造一台“十倍超级机”！',
+        '再加一行 print(double(100))，体验一次造机无限复用！',
+        '试着造一台问候机：def hi(name): return "你好 " + name'
       ],
-      stories: [
-        { id: 'factory', label: '⚙️ 剧场1：数字变身加工厂' },
-        { id: 'greet', label: '📣 剧场2：自动打招呼广播机' }
-      ],
-      paramOptions: [
-        { label: '丢进数字 5', val: 5 },
-        { label: '丢进数字 7', val: 7 },
-        { label: '丢进数字 12', val: 12 }
-      ],
-      defaultParam: 7,
-      buildSteps(storyId, paramVal) {
-        const inp = Number(paramVal == null ? 7 : paramVal);
-        if (storyId === 'greet') {
-          const code = ['def greet(who):', '    return "Hello, " + who + "!"', 'print(greet("Milo"))', 'print(greet("Luna"))'];
-          return [
-            { line: 0, code, phase: 'build', fnName: 'greet(who)', rule: '"Hello, " + who + "!"', inVal: '', outVal: '', screen: [], caption: '🛠️ def 造好一台「欢迎广播机」，造好时先待命，不会自己打印哦！' },
-            { line: 2, code, phase: 'run', fnName: 'greet(who)', rule: '"Hello, " + "Milo" + "!"', inVal: '"Milo"', outVal: '"Hello, Milo!"', screen: ['Hello, Milo!'], caption: '📣 放入 "Milo" → 加工出 "Hello, Milo!" 从 return 滑梯送到屏幕！' },
-            { line: 3, code, phase: 'run', fnName: 'greet(who)', rule: '"Hello, " + "Luna" + "!"', inVal: '"Luna"', outVal: '"Hello, Luna!"', screen: ['Hello, Milo!', 'Hello, Luna!'], caption: '♻️ 同一台机器再放入 "Luna" → 秒出 "Hello, Luna!"，一次造机、无限复用！' }
-          ];
-        }
-        const out1 = inp * 2 + 10;
-        const inp2 = inp + 8;
-        const out2 = inp2 * 2 + 10;
-        const code = [
-          'def power_up(n):',
-          '    return n * 2 + 10',
-          `ans = power_up(${inp})`,
-          'print(ans)',
-          `print(power_up(${inp2}))`
-        ];
+      buildSteps(paramVal) {
+        const inp = paramVal == null ? 7 : Number(paramVal);
+        const out = inp * 2;
         return [
           {
-            line: 0, code, phase: 'build', fnName: 'power_up(n)', rule: 'n × 2 + 10', inVal: '', outVal: '', screen: [],
-            caption: '🛠️ 第 1–2 行用 def 造好魔法加工厂 power_up(n)（注意：定义函数只是造机器，此时还没开机运行！）'
+            id: 'c5_s0', kind: 'story', mood: 'wave',
+            title: '把复杂招式打包成一台“魔法加工机”！',
+            voice: '想象你有一台神奇的榨汁机：放进苹果就吐出苹果汁，放进橙子就吐出橙汁，不用每次都手工切水果！在 Python 里，函数就是你亲手打造的魔法加工机，造好一次，以后随时丢进数字，它就秒吐答案！',
+            caption: '函数就像你亲手造的“榨汁加工机”：造好一次，随时丢进原料就秒吐答案！',
+            storyCards: [
+              { icon: '🛠️', title: 'def（造机器）', desc: '英文 define（定义）的缩写！告诉电脑：我要造一台新机器！' },
+              { icon: '📥', title: '参数（输入漏斗）', desc: '括号里的字母就像漏斗口，接住你丢进去的数字或文字！' },
+              { icon: '🎁', title: 'return（输出滑梯）', desc: '英文 return = 返回！把机器算好的结果顺着滑梯吐给你！' }
+            ],
+            screen: []
           },
           {
-            line: 2, code, phase: 'feed', fnName: 'power_up(n)', rule: `${inp} × 2 + 10`, inVal: String(inp), outVal: '', screen: [],
-            caption: `📥 第 3 行开机调用 power_up(${inp})！把数字 ${inp} 丢进输入漏斗，参数 n 变成了 ${inp}！`
+            id: 'c5_s1', kind: 'anatomy', mood: 'teach',
+            title: '放大镜拆解：def double(n): return n * 2',
+            voice: '用放大镜看看这台“双倍魔法机”的图纸！最前面 def 表示定义一台机器；double 是机器名字；括号里的 n 是输入漏斗；冒号后面缩进的 return n 乘以 2，意思是把丢进来的数字乘以 2，再从滑梯吐出来！',
+            caption: '🔍 逐词拆解函数定义（点击任意卡片查看每个词的含义）：',
+            codeLine: 'def double(n):\n    return n * 2',
+            tokens: [
+              { tok: 'def', color: 'purple', icon: '🛠️', label: '英文 define', tip: 'define（定义）的前 3 个字母！Python 造函数机器必须以 def 开头！' },
+              { tok: 'double', color: 'cyan', icon: '🏷️', label: '机器的名字', tip: '给超能力起个好记的英文名，以后喊 double(7) 就能开机！' },
+              { tok: '(n)', color: 'amber', icon: '📥', label: '输入漏斗参数', tip: '呼叫 double(7) 时，数字 7 会顺着漏斗掉进 n 盒子里！' },
+              { tok: 'return', color: 'green', icon: '🎁', label: '吐出答案', tip: '英文 return = 返回。把算好的结果送回到你调用机器的地方！' }
+            ],
+            screen: []
           },
           {
-            line: 1, code, phase: 'run', fnName: 'power_up(n)', rule: `${inp} × 2 + 10 = ${out1}`, inVal: String(inp), outVal: String(out1), screen: [String(out1)],
-            caption: `⚙️ 齿轮飞转算出 ${out1}，通过 return 滑梯吐进 ans 盒子并打印 ${out1}！`
+            id: 'c5_s2', kind: 'interact', mood: 'ask',
+            title: '👆 小测试：造好机器后，怎么让它开机干活？',
+            voice: '考考小工程师！我们刚用 def 造好了 double 这台双倍魔法机，但屏幕上还是黑漆漆的什么都没有！因为“造好机器”不会自动运行，必须喊它的名字开机！下面哪一句能把 7 丢进机器并把结果打印出来呢？',
+            caption: '👆 亲手点一点：怎样把数字 7 丢进 double 机器，并把答案喊到屏幕上？',
+            prompt: '选出正确调用 double(n) 并打印结果的咒语：',
+            options: [
+              {
+                id: 'c5_i1_w1', code: 'def double(7):', tag: '又用了一次 def', ok: false,
+                fb: 'def 只是第一次造机器时用的哦！机器已经造好啦，开机使用时直接喊名字 double(7)，不用再写 def 和冒号！'
+              },
+              {
+                id: 'c5_i1_ok', code: 'print(double(7))', tag: '开机调用 + 大喇叭', ok: true,
+                fb: '太聪明啦！double 括号 7 会把 7 丢进机器算出 14，外面的大喇叭 print 再把 14 响亮地打印到屏幕上！'
+              },
+              {
+                id: 'c5_i1_w2', code: 'print("double(7)")', tag: '套上了双引号', ok: false,
+                fb: '哎呀套上双引号后，电脑会把它当成普通文字原样喊出 double(7)，根本不会开机算数哦！'
+              }
+            ],
+            okScreen: ['14'],
+            okVisual: '⚙️ 7 掉进漏斗 → 齿轮算出 7×2 → 🎁 吐出 14 打印到屏幕！'
           },
           {
-            line: 4, code, phase: 'run', fnName: 'power_up(n)', rule: `${inp2} × 2 + 10 = ${out2}`, inVal: String(inp2), outVal: String(out2), screen: [String(out1), String(out2)],
-            caption: `♻️ 第 5 行复用同一台机器！丢进 ${inp2} 立刻吐出 ${out2}，省心又整洁！`
+            id: 'c5_s3', kind: 'interact', mood: 'ask',
+            title: '👆 亲手往双倍机丢进 12，会吐出几？',
+            voice: '同一台 double 机器不用重造，还能反复用！如果现在往它的漏斗里丢进数字 12，经过 n 乘以 2 的齿轮加工，滑梯会吐出哪一个数字呢？快算一算点出来！',
+            caption: '👆 算一算：往 double(n)（规则 n * 2）丢进 12，return 滑梯会吐出几？',
+            prompt: '调用 print(double(12))，屏幕会打印出什么？',
+            options: [
+              {
+                id: 'c5_i2_w1', code: '14', tag: '12 + 2', ok: false,
+                fb: '看仔细机器里的齿轮规则哦：是乘号 *（n * 2），12 乘以 2 可不是 12 加 2 呀，再算算！'
+              },
+              {
+                id: 'c5_i2_ok', code: '24', tag: '12 × 2 = 24', ok: true,
+                fb: '神算子！12 乘以 2 等于 24，齿轮飞转瞬间从 return 滑梯吐出 24！一次造好函数，想算多少次都行！'
+              },
+              {
+                id: 'c5_i2_w2', code: '12', tag: '原样吐出', ok: false,
+                fb: '机器里可是有 n * 2 的翻倍齿轮哦，12 进去会翻一倍出来！'
+              }
+            ],
+            okScreen: ['24'],
+            okVisual: '♻️ 同一台机器丢进 12 → 齿轮飞转 → 🎁 秒吐 24！'
+          },
+          {
+            id: 'c5_s4', kind: 'demo', mood: 'cheer',
+            title: '超能力加工厂实验台：丢不同数字球进去！',
+            voice: '恭喜你成为小小函数工程师！点上面不同的数字球丢进漏斗，亲眼看加工厂怎么秒吐双倍答案！玩完就去右边亲手打造属于你的函数机器吧！',
+            caption: `🎉 丢进数字球 ${inp} → 齿轮加工 ${inp} × 2 → 🎁 return 滑梯吐出 ${out}！`,
+            paramLabel: '🎛️ 往漏斗丢个数字球：',
+            paramOptions: [
+              { label: '丢进 5', val: 5 },
+              { label: '丢进 7', val: 7 },
+              { label: '丢进 12', val: 12 },
+              { label: '丢进 50', val: 50 }
+            ],
+            code: ['def double(n):', '    return n * 2', `print(double(${inp}))`],
+            activeLine: 1,
+            factoryStage: { fnName: 'double(n)', rule: `${inp} × 2 = ${out}`, inVal: String(inp), outVal: String(out), spinning: true },
+            screen: [String(out)]
           }
         ];
       },
       challenges: [
         {
           id: 'c5_1', level: '⭐ 入门模仿', title: '打造“双倍魔法机”',
-          task: '用 def double(n): 定义一个函数，使用 return n * 2 返回两倍值，再调用 print(double(7)) 输出 14（系统还会偷偷丢进 10 测一下是不是输出 20 哦！）。',
+          task: '用 def double(n): 定义函数并用 return n * 2 返回两倍值，再调用 print(double(7)) 输出 14（系统还会偷偷丢进 10 测一下是不是输出 20 哦！）。',
           expectHint: '输出 14，且 double(10) 返回 20',
           hint: '第 1 行 def double(n): ，第 2 行缩进写 return n * 2 ，第 3 行顶格写 print(double(7))！',
           template: 'def double(n):\n    return ___\n\nprint(double(7))',
@@ -2335,9 +2757,9 @@
         },
         {
           id: 'c5_2', level: '⭐⭐ 变式进阶', title: '自动问好广播机',
-          task: '定义函数 def greet(name):（可以 print 或 return "Hello " + name），并在下面至少调用 2 次向两位不同朋友打招呼！',
+          task: '定义函数 def greet(name): 打印 "Hello " + name，并在下面至少调用 2 次向两位不同朋友打招呼！',
           expectHint: '至少输出 2 行包含 Hello 的问候语',
-          hint: '在函数里写 print("Hello " + name)，然后在下面调用 greet("Milo") 和 greet("Amy")！',
+          hint: '函数里写 print("Hello " + name)，下面调用 greet("Milo") 和 greet("Amy")！',
           template: 'def greet(name):\n    print("Hello " + name)\n\ngreet("Milo")\ngreet("___")',
           solution: 'def greet(name):\n    print("Hello " + name)\n\ngreet("Milo")\ngreet("Amy")',
           verify(code, res) {
@@ -2346,13 +2768,13 @@
             if (!res.functions.some(f => f.name === 'greet')) return { ok: false, msg: '还没定义 def greet(name): 函数哦！' };
             const calls = (code.match(/\bgreet\s*\(/g) || []).length;
             if (calls < 3) return { ok: false, msg: '除了定义的那一行，下面记得至少调用 2 次 greet(...) 向两位朋友打招呼！' };
-            if (res.outputs.length < 2) return { ok: false, msg: '屏幕至少要打印出 2 条问候语哦（如果函数用了 return，记得外面套上 print()）！' };
+            if (res.outputs.length < 2) return { ok: false, msg: '屏幕至少要打印出 2 条问候语哦！' };
             return { ok: true, msg: '📣 太棒了！写一次 greet()，就能给全班同学打招呼！' };
           }
         },
         {
           id: 'c5_3', level: '⭐⭐⭐ 创意挑战', title: '长方形面积计算器',
-          task: '定义双参数函数 def area(w, h): 返回 w * h，然后调用 print(area(6, 4)) 输出 24（系统还会验算 area(5, 3) == 15！）。',
+          task: '定义双参数函数 def area(w, h): 返回 w * h，调用 print(area(6, 4)) 输出 24（系统还会验算 area(5, 3) == 15！）。',
           expectHint: '输出 24，且 area(5, 3) 返回 15',
           hint: '两个参数用英文逗号隔开：def area(w, h): 里面缩进写 return w * h！',
           template: 'def area(w, h):\n    return ___\n\nprint(area(6, 4))',
@@ -2363,7 +2785,7 @@
             if (!res.functions.some(f => f.name === 'area')) return { ok: false, msg: '请定义名为 area(w, h) 的函数！' };
             if (!res.extraChecks[0].ok || !res.extraChecks[1].ok) return { ok: false, msg: '检查一下函数里有没有写 return w * h！' };
             if (!res.outputs.some(o => o.trim() === '24')) return { ok: false, msg: '最后别忘了调用 print(area(6, 4)) 输出 24！' };
-            return { ok: true, msg: '🏆 数学+编程双满级！你的面积函数可以瞬间算出任何长方形的面积！' };
+            return { ok: true, msg: '🏆 数学+编程双满级！你的面积函数瞬间算出任何长方形面积！' };
           }
         }
       ],
@@ -2375,159 +2797,250 @@
     }
   };
 
-  // ---------- Visual Stage Renderers (Cartoon SVG/HTML Animated Scenes) ----------
-  function renderVisualStage(chapId, step) {
-    const screenHtml = `
+  // Helper for audio generator script to enumerate every voiceover clip deterministically
+  function collectAllVoiceClips() {
+    const list = [];
+    const seen = new Set();
+    const push = (id, text) => {
+      if (!id || !text || seen.has(id)) return;
+      seen.add(id);
+      list.push({ id, text });
+    };
+    Object.values(SYNTAX_CHAPTERS).forEach(ch => {
+      const steps = ch.buildSteps(null);
+      steps.forEach(s => {
+        push(s.id, s.voice);
+        if (s.kind === 'interact' && Array.isArray(s.options)) {
+          s.options.forEach(opt => push(opt.id, opt.fb));
+        }
+      });
+    });
+    return list;
+  }
+
+  // ---------- Render Animated Stage for Each Scene Kind ----------
+  function renderVisualStage(chapId, step, ctx) {
+    const selectedTok = ctx && ctx.selectedTok != null ? ctx.selectedTok : 0;
+    const interPick = ctx && ctx.interPick ? ctx.interPick : null; // { optIdx, ok, fb }
+
+    const renderScreen = (lines) => `
       <div class="an-screen">
         <div class="an-screen-bar">🖥️ 魔法输出屏幕</div>
         <div class="an-screen-body">
-          ${step.screen && step.screen.length
-            ? step.screen.map((l, idx) => `<div class="an-screen-line ${idx === step.screen.length - 1 ? 'pop' : ''}">&gt; ${esc(l)}</div>`).join('')
-            : '<div style="color:#64748B;font-size:12px;">（等待 print() 输出...）</div>'}
+          ${lines && lines.length
+            ? lines.map((l, idx) => `<div class="an-screen-line ${idx === lines.length - 1 ? 'pop' : ''}">&gt; ${esc(l)}</div>`).join('')
+            : '<div style="color:#64748B;font-size:12px;">（等待魔法咒语启动...）</div>'}
         </div>
       </div>
     `;
 
-    if (chapId === 'c1') {
+    // 1. STORY INTRO SCENE (Zero-code playful metaphor cards)
+    if (step.kind === 'story') {
       return `
-        <div class="an-canvas c1-scene">
+        <div class="an-canvas story-scene">
+          <div class="story-badge">🎬 零基础动画故事 · 先听懂原理，再看代码！</div>
+          <div class="story-grid">
+            ${(step.storyCards || []).map((c, idx) => `
+              <div class="story-card pop" style="animation-delay:${idx * 0.08}s;">
+                <div class="story-ico">${c.icon}</div>
+                <div class="story-t">${esc(c.title)}</div>
+                <div class="story-d">${esc(c.desc)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. ANATOMY SCENE (Magnifying-glass word-by-word breakdown)
+    if (step.kind === 'anatomy') {
+      const toks = step.tokens || [];
+      const curTok = toks[selectedTok] || toks[0];
+      return `
+        <div class="an-canvas anatomy-scene">
+          <div class="anat-code-big">${esc(step.codeLine)}</div>
+          <div class="anat-row" role="list" aria-label="魔法咒语逐词拆解">
+            ${toks.map((t, idx) => `
+              <button type="button" class="anat-chip c-${t.color} ${idx === selectedTok ? 'sel pop' : ''}" data-anat-tok="${idx}">
+                <span class="anat-ico">${t.icon}</span>
+                <span class="anat-tok">${esc(t.tok)}</span>
+                <span class="anat-lbl">${esc(t.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${curTok ? `
+            <div class="anat-tip pop">
+              <b>${curTok.icon}「${esc(curTok.tok)}」是什么意思？</b> ${esc(curTok.tip)}
+            </div>
+          ` : ''}
+          ${step.boxes ? `
+            <div class="an-boxes-row">
+              ${step.boxes.map(b => `
+                <div class="an-varbox pop">
+                  <div class="an-var-tag">🏷️ ${esc(b.name)}</div>
+                  <div class="an-var-val ${b.kind}">${esc(b.val)}</div>
+                  <div class="an-var-type">${b.kind === 'str' ? '文字 str' : '数字 int'}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${step.screen && step.screen.length ? renderScreen(step.screen) : ''}
+        </div>
+      `;
+    }
+
+    // 3. INTERACT CHECKPOINT SCENE (Codemao-style pause-and-tap interaction!)
+    if (step.kind === 'interact') {
+      const solved = !!(interPick && interPick.ok);
+      return `
+        <div class="an-canvas interact-scene">
+          <div class="inter-prompt">👆 ${esc(step.prompt)}</div>
+          <div class="inter-opts">
+            ${(step.options || []).map((o, idx) => {
+              let cls = 'inter-opt';
+              if (interPick && interPick.optIdx === idx) cls += o.ok ? ' ok pop' : ' bad shake';
+              else if (solved && o.ok) cls += ' ok';
+              return `
+                <button type="button" class="${cls}" data-inter-opt="${idx}">
+                  <span class="inter-code">${esc(o.code)}</span>
+                  <span class="inter-tag">${esc(o.tag)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${interPick ? `
+            <div class="inter-fb ${interPick.ok ? 'ok pop' : 'bad shake'}">
+              <div><b>${interPick.ok ? '🎉 答对啦！派派猫给你点赞！' : '🐱 派派猫小提醒（再试一次哦）：'}</b> ${esc(interPick.fb)}</div>
+            </div>
+          ` : '<div style="font-size:12px;color:#BAE6FD;text-align:center;font-weight:800;">💡 点选上面任意一张卡片，派派猫老师会立刻语音告诉你对不对！</div>'}
+          ${solved && step.okVisual ? `<div class="inter-win-banner pop">${esc(step.okVisual)}</div>` : ''}
+          ${solved && step.okBoxes ? `
+            <div class="an-boxes-row">
+              ${step.okBoxes.map(b => `
+                <div class="an-varbox glow pop">
+                  <div class="an-var-tag">🏷️ ${esc(b.name)}</div>
+                  <div class="an-var-val ${b.kind}">${esc(b.val)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${solved && step.okScreen && step.okScreen.length ? renderScreen(step.okScreen) : ''}
+        </div>
+      `;
+    }
+
+    // 4. INTERACTIVE DEMO SCENE (Tweak params live & watch visuals react)
+    if (step.kind === 'demo') {
+      let inner = '';
+      if (step.boxes) {
+        inner = `
           <div class="an-boxes-row">
-            ${(step.boxes || []).map(b => `
-              <div class="an-varbox ${b.fresh ? 'pop' : ''} ${b.updated ? 'shake' : ''} ${b.glow ? 'glow' : ''}">
+            ${step.boxes.map(b => `
+              <div class="an-varbox ${b.updated ? 'shake' : ''} ${b.glow ? 'glow' : ''}">
                 <div class="an-var-tag">🏷️ ${esc(b.name)}</div>
                 <div class="an-var-val ${b.kind}">${b.old ? `<span class="an-old">${esc(b.old)} → </span>` : ''}${esc(b.val)}</div>
                 <div class="an-var-type">${b.kind === 'str' ? '文字 str' : '数字 int'}</div>
               </div>
             `).join('')}
           </div>
-          ${step.calc ? `
-            <div class="an-calc-bubble pop">
-              <span>🧮 ${esc(step.calc.expr)} = <b>${esc(step.calc.res)}</b></span>
-              <span class="an-calc-note">${esc(step.calc.note)}</span>
-            </div>
-          ` : ''}
-          ${screenHtml}
-        </div>
-      `;
-    }
-
-    if (chapId === 'c2') {
-      const gates = step.gateMode === 'eqeq'
-        ? [
-            { title: '🔍 key == 7 ?', out: '打印「宝箱打开！」', st: step.gateStates[0] },
-            { title: '🛣️ else 否则', out: '打印「密码不对」', st: step.gateStates[1] }
-          ]
-        : [
-            { title: '🚦 if score >= 90', out: '🏆 金星星', st: step.gateStates[0] },
-            { title: '🚦 elif score >= 60', out: '👍 合格', st: step.gateStates[1] },
-            { title: '🛣️ else 兜底轨道', out: '💪 加油', st: step.gateStates[2] }
-          ];
-      return `
-        <div class="an-canvas c2-scene">
-          <div class="an-train-bar pop">
-            <span>🚂 探险火车出发：</span>
-            <span class="an-train-badge">${step.gateMode === 'eqeq' ? 'key = 7' : `score = ${step.score}`}</span>
-          </div>
+          ${step.calc ? `<div class="an-calc-bubble pop"><span>🧮 ${esc(step.calc.expr)} = <b>${esc(step.calc.res)}</b></span><span class="an-calc-note">${esc(step.calc.note)}</span></div>` : ''}
+        `;
+      } else if (step.gateStage) {
+        const gs = step.gateStage;
+        const gates = [
+          { title: '🚦 if score >= 90:', out: '🏆 金星星', st: gs.gateStates[0] },
+          { title: '🚦 elif score >= 60:', out: '👍 合格', st: gs.gateStates[1] },
+          { title: '🛣️ else:', out: '💪 加油', st: gs.gateStates[2] }
+        ];
+        inner = `
+          <div class="an-train-bar pop"><span>🚂 探险火车：</span><span class="an-train-badge">score = ${gs.score}</span></div>
           <div class="an-gates">
             ${gates.map((g, idx) => `
               <div class="an-gate st-${g.st}">
-                <div class="an-light">${g.st === 'pass' || g.st === 'win' ? '🟢' : g.st === 'fail' ? '🔴' : g.st === 'skip' ? '⚪' : '🟡'}</div>
+                <div class="an-light">${g.st === 'win' ? '🟢' : g.st === 'fail' ? '🔴' : '⚪'}</div>
                 <div class="an-gate-info">
                   <div class="an-gate-title">${esc(g.title)}</div>
-                  <div class="an-gate-out">${g.st === 'win' ? '🚂 ✅ ' : g.st === 'skip' ? '⏭️ 跳过 · ' : ''}${esc(g.out)}</div>
+                  <div class="an-gate-out">${g.st === 'win' ? '🚂 ✅ ' : '⏭️ '}${esc(g.out)}</div>
                 </div>
-                ${step.activeGate === idx + 1 ? '<span class="an-train-here pop">🚂</span>' : ''}
+                ${gs.activeGate === idx + 1 ? '<span class="an-train-here pop">🚂</span>' : ''}
               </div>
             `).join('')}
           </div>
-          ${screenHtml}
-        </div>
-      `;
-    }
-
-    if (chapId === 'c7') {
-      return `
-        <div class="an-canvas c7-scene">
+        `;
+      } else if (step.loopStage) {
+        const ls = step.loopStage;
+        inner = `
           <div class="an-loop-hud">
-            <div class="an-dial pop">
-              <div style="font-size:11px;color:#CBD5E1;">${step.mode === 'while' ? '🔋 当前体力 t' : '🎯 计数器 i'}</div>
-              <div style="font-size:24px;font-weight:900;color:#FDE047;">${esc(step.curI)}</div>
-            </div>
-            <div class="an-dial">
-              <div style="font-size:11px;color:#CBD5E1;">${step.mode === 'while' ? '🚦 条件 t > 0' : '🐷 存钱罐 total'}</div>
-              <div style="font-size:20px;font-weight:900;color:#34D399;">${step.mode === 'while' ? (step.curI > 0 ? '🟢 True' : '🔴 False') : step.total}</div>
-            </div>
+            <div class="an-dial pop"><div style="font-size:11px;color:#CBD5E1;">🎯 最后一圈 i</div><div style="font-size:22px;font-weight:900;color:#FDE047;">${ls.curI}</div></div>
+            <div class="an-dial pop"><div style="font-size:11px;color:#CBD5E1;">🐷 存钱罐 total</div><div style="font-size:22px;font-weight:900;color:#34D399;">${ls.total}</div></div>
           </div>
           <div class="an-belt">
-            ${(step.belt || []).map((val, idx) => `
-              <div class="an-belt-slot ${idx === step.doneIdx ? 'active pop' : idx < step.doneIdx ? 'done' : ''}">
-                <div style="font-size:11px;">${step.mode === 'while' ? `倒数` : `第${idx + 1}圈`}</div>
-                <div style="font-size:17px;font-weight:900;">${step.mode === 'while' ? val : `i=${val}`}</div>
-                <div>${idx <= step.doneIdx ? '⭐' : '⬜'}</div>
+            ${ls.belt.map((val, idx) => `
+              <div class="an-belt-slot ${idx === ls.doneIdx ? 'active pop' : 'done'}">
+                <div style="font-size:11px;">第${idx + 1}圈</div>
+                <div style="font-size:16px;font-weight:900;">i=${val}</div>
+                <div>⭐</div>
               </div>
             `).join('')}
           </div>
-          ${screenHtml}
-        </div>
-      `;
-    }
-
-    if (chapId === 'c4') {
-      return `
-        <div class="an-canvas c4-scene">
-          <div style="font-size:12px;font-weight:900;color:#BAE6FD;margin-bottom:6px;">🚂 列表列车 bag（看车厢底部的 0 号起始下标！）</div>
+        `;
+      } else if (step.trainStage) {
+        const ts = step.trainStage;
+        inner = `
           <div class="an-train-cars">
-            ${(step.cars || []).map((c, idx) => `
-              <div class="an-car ${step.spot === idx ? 'spot pop' : ''} ${c.fresh ? 'fresh pop' : ''}">
-                <div style="font-size:24px;">${c.icon}</div>
+            ${ts.cars.map((c, idx) => `
+              <div class="an-car ${ts.spot === idx ? 'spot pop' : ''} ${c.fresh ? 'fresh' : ''}">
+                <div style="font-size:23px;">${c.icon}</div>
                 <div class="an-car-val">${esc(c.val)}</div>
                 <div class="an-car-idx">下标 [${idx}]</div>
               </div>
             `).join('')}
           </div>
-          ${step.showLen ? `<div class="an-calc-bubble pop">📏 len(bag) = <b>${step.cars.length}</b> 节车厢！</div>` : ''}
-          ${screenHtml}
+          <div class="an-calc-bubble pop">📏 len(bag) = <b>${ts.cars.length}</b> 节车厢！</div>
+        `;
+      } else if (step.factoryStage) {
+        const fs = step.factoryStage;
+        inner = `
+          <div class="an-factory">
+            <div class="an-pipe in"><div style="font-size:11px;color:#BAE6FD;">📥 输入漏斗</div><div class="an-ball pop">${esc(fs.inVal)}</div></div>
+            <div class="an-machine active"><div class="an-gear spin">⚙️</div><div style="font-size:12px;font-weight:900;color:#FDE047;">def ${esc(fs.fnName)}</div><div style="font-size:12px;color:#E2E8F0;margin-top:2px;">${esc(fs.rule)}</div></div>
+            <div class="an-pipe out"><div style="font-size:11px;color:#A7F3D0;">🎁 return 滑梯</div><div class="an-ball out pop">${esc(fs.outVal)}</div></div>
+          </div>
+        `;
+      }
+      return `
+        <div class="an-canvas demo-scene">
+          ${inner}
+          ${step.code ? `
+            <div class="an-code-strip" style="margin-top:2px;">
+              ${step.code.map((ln, idx) => `
+                <div class="an-code-line ${step.activeLine === idx ? 'cur' : ''}">
+                  <span class="an-code-arrow">${step.activeLine === idx ? '👉' : String(idx + 1)}</span>
+                  <span>${esc(ln)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${renderScreen(step.screen)}
         </div>
       `;
     }
 
-    if (chapId === 'c5') {
-      const spinning = step.phase === 'run' || step.phase === 'feed';
-      return `
-        <div class="an-canvas c5-scene">
-          <div class="an-factory">
-            <div class="an-pipe in">
-              <div style="font-size:11px;color:#BAE6FD;">📥 输入漏斗</div>
-              <div class="an-ball ${step.inVal ? 'pop' : ''}">${step.inVal ? esc(step.inVal) : '等待输入'}</div>
-            </div>
-            <div class="an-machine ${spinning ? 'active' : ''}">
-              <div class="an-gear ${spinning ? 'spin' : ''}">⚙️</div>
-              <div style="font-size:12px;font-weight:900;color:#FDE047;">def ${esc(step.fnName)}</div>
-              <div style="font-size:12px;color:#E2E8F0;margin-top:2px;">${esc(step.rule)}</div>
-            </div>
-            <div class="an-pipe out">
-              <div style="font-size:11px;color:#A7F3D0;">🎁 return 滑梯</div>
-              <div class="an-ball out ${step.outVal ? 'pop' : ''}">${step.outVal ? esc(step.outVal) : (step.phase === 'build' ? '已建好' : '...')}</div>
-            </div>
-          </div>
-          ${screenHtml}
-        </div>
-      `;
-    }
-    return screenHtml;
+    return renderScreen(step.screen || []);
   }
 
   global.SyntaxTheater = {
     SYNTAX_CHAPTERS,
+    collectAllVoiceClips,
     renderVisualStage,
     Sfx,
-    speakCn
+    Voice
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
   </script>
   <script>
-/* Interactive Syntax Theater & Side-by-Side Live Python Sandbox + 3-Tier Challenge Controller */
+/* 编程猫式零基础互动配音动画课堂 + 旁侧真 Python 双语工作台控制器 */
 (function (global) {
   'use strict';
 
@@ -2537,45 +3050,46 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  let animTimer = null;
+  let autoTimer = null;
   let aiSeq = 0;
 
-  // Per-chapter UI state preserved while switching tabs/chapters
   const sState = {
-    storyByChap: {},
-    paramByChap: {},
     stepIdx: 0,
-    playing: false,
-    slowMode: false,
+    paramByChap: {},
+    selectedTok: 0,
+    interPickByStep: {}, // step.id -> { optIdx, ok, fb }
+    autoPlay: false,
+    voiceOn: true,
+    slowVoice: false,
     sfxOn: true,
-    voiceOn: false,
+    speaking: false,
     rightTab: 'sandbox', // 'sandbox' | 'challenge' | 'quiz'
     chalIdxByChap: {},
     sandboxCode: {},
     chalCode: {},
-    runResult: {},     // key: `${chapId}:${mode}:${chalIdx}` -> { res, verify }
+    runResult: {},
     showHint: {},
     explainByKey: {},
     aiLoading: false
   };
 
+  function clearAuto() {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+
   function stopAnim() {
-    if (animTimer) { clearTimeout(animTimer); animTimer = null; }
-    sState.playing = false;
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
+    clearAuto();
+    sState.autoPlay = false;
+    if (global.SyntaxTheater && global.SyntaxTheater.Voice) {
+      global.SyntaxTheater.Voice.stop();
     }
   }
 
-  function getStoryId(ch) {
-    return sState.storyByChap[ch.id] || ch.stories[0].id;
-  }
   function getParamVal(ch) {
-    if (sState.paramByChap[ch.id] !== undefined) return sState.paramByChap[ch.id];
-    return ch.defaultParam !== undefined ? ch.defaultParam : null;
+    return sState.paramByChap[ch.id] !== undefined ? sState.paramByChap[ch.id] : null;
   }
   function getSteps(ch) {
-    return ch.buildSteps(getStoryId(ch), getParamVal(ch));
+    return ch.buildSteps(getParamVal(ch));
   }
   function getChalIdx(ch) {
     return sState.chalIdxByChap[ch.id] || 0;
@@ -2590,7 +3104,7 @@
       const idx = getChalIdx(ch);
       const key = `${ch.id}_${idx}`;
       if (sState.chalCode[key] === undefined) {
-        sState.chalCode[key] = `# 在这里写下你的代码，写不出来可以点上方「📝 填入填空框架」哦！\n`;
+        sState.chalCode[key] = `# 在这里写你的代码；如果一时没思路，点上方「📝 不会写？填入填空框架」哦！\n`;
       }
       return sState.chalCode[key];
     }
@@ -2605,6 +3119,50 @@
     } else {
       sState.sandboxCode[ch.id] = val;
     }
+  }
+
+  // Animated PaiPai Cat SVG Mentor (expressive cartoon face + speaking sound wave!)
+  function renderMentorAvatar(mood, speaking) {
+    const badge = mood === 'ask' ? '🤔' : mood === 'cheer' ? '🌟' : mood === 'teach' ? '🔍' : '👋';
+    return `
+      <div class="pp-avatar-wrap ${speaking ? 'talking' : ''}">
+        <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
+          <defs>
+            <linearGradient id="catBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <!-- Cat ears -->
+          <polygon points="16,30 12,10 32,20" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="64,30 68,10 48,20" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="18,26 16,15 27,21" fill="#FDE68A"/>
+          <polygon points="62,26 64,15 53,21" fill="#FDE68A"/>
+          <!-- Head -->
+          <circle cx="40" cy="44" r="27" fill="url(#catBody)" stroke="#78350F" stroke-width="2.6"/>
+          <!-- Cheek blush -->
+          <ellipse cx="22" cy="49" rx="5" ry="3" fill="#FB7185" opacity="0.55"/>
+          <ellipse cx="58" cy="49" rx="5" ry="3" fill="#FB7185" opacity="0.55"/>
+          <!-- Glasses for teach mode -->
+          ${mood === 'teach' ? `
+            <circle cx="30" cy="40" r="7.5" fill="rgba(255,255,255,0.45)" stroke="#0369A1" stroke-width="2.2"/>
+            <circle cx="50" cy="40" r="7.5" fill="rgba(255,255,255,0.45)" stroke="#0369A1" stroke-width="2.2"/>
+            <line x1="37.5" y1="40" x2="42.5" y2="40" stroke="#0369A1" stroke-width="2.2"/>
+          ` : ''}
+          <!-- Eyes -->
+          <circle cx="30" cy="40" r="3.8" fill="#1E293B"/>
+          <circle cx="50" cy="40" r="3.8" fill="#1E293B"/>
+          <circle cx="31.3" cy="38.6" r="1.3" fill="#FFF"/>
+          <circle cx="51.3" cy="38.6" r="1.3" fill="#FFF"/>
+          <!-- Nose & Mouth -->
+          <polygon points="37,47 43,47 40,50" fill="#BE123C"/>
+          ${speaking
+            ? '<ellipse cx="40" cy="55" rx="5" ry="4" fill="#BE123C" class="pp-mouth-talk"/>'
+            : '<path d="M 33 53 Q 40 59 47 53" fill="none" stroke="#78350F" stroke-width="2.4" stroke-linecap="round"/>'}
+        </svg>
+        <span class="pp-mood-tag">${badge}</span>
+      </div>
+    `;
   }
 
   function renderLintHtml(code) {
@@ -2634,22 +3192,10 @@
   function applyLintFix(code, d) {
     const ls = String(code || '').split('\n');
     if (d.fixType === 'punct') return global.PyRuntime.fixChinesePunct(code);
-    if (d.fixType === 'colon' && ls[d.lineIdx] != null) {
-      ls[d.lineIdx] = ls[d.lineIdx].replace(/\s*$/, ':');
-      return ls.join('\n');
-    }
-    if (d.fixType === 'dedent' && ls[d.lineIdx] != null) {
-      ls[d.lineIdx] = ls[d.lineIdx].replace(/^\s+/, '');
-      return ls.join('\n');
-    }
-    if (d.fixType === 'typo' && ls[d.lineIdx] != null && d.goodWord) {
-      ls[d.lineIdx] = ls[d.lineIdx].replace(d.badWord, d.goodWord);
-      return ls.join('\n');
-    }
-    if (d.fixType === 'eqeq' && ls[d.lineIdx] != null) {
-      ls[d.lineIdx] = ls[d.lineIdx].replace(/([^=!<>])=(?!=)/, '$1==');
-      return ls.join('\n');
-    }
+    if (d.fixType === 'colon' && ls[d.lineIdx] != null) { ls[d.lineIdx] = ls[d.lineIdx].replace(/\s*$/, ':'); return ls.join('\n'); }
+    if (d.fixType === 'dedent' && ls[d.lineIdx] != null) { ls[d.lineIdx] = ls[d.lineIdx].replace(/^\s+/, ''); return ls.join('\n'); }
+    if (d.fixType === 'typo' && ls[d.lineIdx] != null && d.goodWord) { ls[d.lineIdx] = ls[d.lineIdx].replace(d.badWord, d.goodWord); return ls.join('\n'); }
+    if (d.fixType === 'eqeq' && ls[d.lineIdx] != null) { ls[d.lineIdx] = ls[d.lineIdx].replace(/([^=!<>])=(?!=)/, '$1=='); return ls.join('\n'); }
     return code;
   }
 
@@ -2659,7 +3205,7 @@
     if (!pack) {
       return `
         <div class="syn-output-idle">
-          🖥️ 点击上方 <b>${sState.rightTab === 'challenge' ? '「▶ 运行并验题」' : '「▶ 运行我的代码」'}</b>，这里会立刻亮出运行结果和你的变量魔法盒！
+          🖥️ 点击上方 <b>${sState.rightTab === 'challenge' ? '「▶ 运行并验题 ✅」' : '「▶ 运行我的代码」'}</b>，这里会立刻亮出屏幕输出和你的变量魔法盒！
         </div>
       `;
     }
@@ -2671,7 +3217,7 @@
     return `
       ${isChal && verify ? `
         <div class="chal-verdict ${verify.ok ? 'pass' : 'nudge'}">
-          <div style="font-weight:900;font-size:14.5px;">${verify.ok ? '🏆 挑战通过！太厉害啦！' : '💡 差一点点就成功啦！'}</div>
+          <div style="font-weight:900;font-size:14.5px;">${verify.ok ? '🏆 挑战通过！派派猫为你鼓掌！' : '💡 差一点点就成功啦！'}</div>
           <div style="margin-top:4px;font-size:13.5px;">${esc(verify.msg)}</div>
           ${verify.ok && hasNext ? `<div style="margin-top:8px;"><button type="button" class="btn sm amber" id="syn-next-chal">👉 挑战下一题（${esc(ch.challenges[nextIdx].level)}）</button></div>` : ''}
         </div>
@@ -2684,7 +3230,7 @@
         <div class="syn-console-body">
           ${res.outputs.length ? res.outputs.map(line => `<div class="syn-out-line">&gt; ${esc(line)}</div>`).join('') : ''}
           ${!res.ok && res.error ? `<div class="syn-err-line">🐞 ${esc(res.error.msg)}</div>` : ''}
-          ${res.ok && !res.outputs.length ? `<div style="color:#94A3B8;font-size:12.5px;">（程序顺利跑完啦！试试加一行 print(...) 让它把结果显示在屏幕上吧！）</div>` : ''}
+          ${res.ok && !res.outputs.length ? `<div style="color:#94A3B8;font-size:12.5px;">（程序顺利跑完啦！试试加一行 print(...) 让大喇叭把结果喊到屏幕上吧！）</div>` : ''}
         </div>
       </div>
       ${res.ok && (res.vars.length || res.functions.length) ? `
@@ -2731,62 +3277,73 @@
     const steps = getSteps(ch);
     if (sState.stepIdx >= steps.length) sState.stepIdx = 0;
     const step = steps[sState.stepIdx];
-    const storyId = getStoryId(ch);
     const paramVal = getParamVal(ch);
+    const interPick = sState.interPickByStep[step.id] || null;
     const solvedMap = appState.solvedChal || {};
     const solvedInChap = ch.challenges.filter(c => solvedMap[c.id]).length;
+    const kindBadge = step.kind === 'story' ? '🎬 动画故事'
+      : step.kind === 'anatomy' ? '🔍 咒语拆解'
+      : step.kind === 'interact' ? '👆 互动闯关'
+      : '🎛️ 交互实验';
+    const isLastStep = sState.stepIdx >= steps.length - 1;
+    const interactDone = step.kind !== 'interact' || !!(interPick && interPick.ok);
 
     const leftHtml = `
       <div class="box syn-theater-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <div style="font-weight:900;font-size:15.5px;color:#0F172A;">🎬 语法互动动画剧场</div>
-          <span style="font-size:12px;font-weight:900;color:#0369A1;background:#E0F2FE;padding:3px 10px;border-radius:999px;">第 ${sState.stepIdx + 1} / ${steps.length} 幕</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-weight:900;font-size:15.5px;color:#0F172A;">🐱 派派猫零基础互动课 · ${esc(step.title)}</div>
+          <span style="font-size:12px;font-weight:900;color:#0369A1;background:#E0F2FE;padding:3px 10px;border-radius:999px;">${kindBadge} · 第 ${sState.stepIdx + 1}/${steps.length} 幕</span>
         </div>
 
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          ${ch.stories.map(st => `
-            <button type="button" class="btn sm ${storyId === st.id ? 'blue' : 'ghost'}" data-syn-story="${st.id}">${esc(st.label)}</button>
-          `).join('')}
+        <!-- PaiPai Cat Talking Mentor Banner -->
+        <div class="pp-mentor-bar">
+          ${renderMentorAvatar(step.mood, sState.speaking)}
+          <div class="pp-bubble">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:900;color:#B45309;">🐱 派派猫老师正在讲：</span>
+              <span class="pp-wave-pill ${sState.speaking ? 'on' : ''}">${sState.speaking ? '🔊 语音讲解中...' : '🎧 点下方按钮听老师讲'}</span>
+            </div>
+            <div class="pp-speech-text">${esc(step.caption)}</div>
+          </div>
         </div>
 
-        ${ch.paramOptions && storyId === ch.stories[0].id ? `
+        ${step.paramOptions ? `
           <div class="an-param-bar">
-            <span style="font-size:12px;font-weight:900;color:#92400E;">🎛️ 换个数据看动画：</span>
-            ${ch.paramOptions.map(p => `
-              <button type="button" class="an-param-btn ${Number(paramVal) === Number(p.val) ? 'active' : ''}" data-syn-param="${p.val}">${esc(p.label)}</button>
-            `).join('')}
+            <span style="font-size:12px;font-weight:900;color:#92400E;">${esc(step.paramLabel || '🎛️ 换个数据试试看：')}</span>
+            ${step.paramOptions.map(p => {
+              const curP = paramVal == null ? step.paramOptions[0].val : paramVal;
+              return `<button type="button" class="an-param-btn ${Number(curP) === Number(p.val) ? 'active' : ''}" data-syn-param="${p.val}">${esc(p.label)}</button>`;
+            }).join('')}
           </div>
         ` : ''}
 
-        ${global.SyntaxTheater.renderVisualStage(ch.id, step)}
+        ${global.SyntaxTheater.renderVisualStage(ch.id, step, { selectedTok: sState.selectedTok, interPick })}
 
-        <div class="an-code-strip" aria-label="动画同步高亮代码">
-          ${step.code.map((ln, idx) => `
-            <div class="an-code-line ${step.line === idx ? 'cur' : ''}">
-              <span class="an-code-arrow">${step.line === idx ? '👉' : String(idx + 1)}</span>
-              <span>${esc(ln)}</span>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="an-caption">💬 ${esc(step.caption)}</div>
-
+        <!-- Step navigation dots -->
         <div class="an-step-dots">
-          ${steps.map((_, idx) => `<button type="button" class="an-dot ${idx === sState.stepIdx ? 'cur' : idx < sState.stepIdx ? 'done' : ''}" data-syn-step="${idx}" aria-label="跳到第 ${idx + 1} 步">${idx + 1}</button>`).join('')}
+          ${steps.map((st, idx) => {
+            const stDone = idx < sState.stepIdx || (st.kind === 'interact' && sState.interPickByStep[st.id] && sState.interPickByStep[st.id].ok);
+            const ico = st.kind === 'story' ? '🎬' : st.kind === 'anatomy' ? '🔍' : st.kind === 'interact' ? '👆' : '🎛️';
+            return `<button type="button" class="an-dot-pill ${idx === sState.stepIdx ? 'cur' : stDone ? 'done' : ''}" data-syn-step="${idx}">${ico} ${idx + 1}</button>`;
+          }).join('')}
         </div>
 
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn sm ${sState.playing ? 'rose' : 'amber'}" id="syn-play">${sState.playing ? '⏸ 暂停动画' : '▶ 播放动画'}</button>
-          <button type="button" class="btn sm blue" id="syn-next">⏭ 下一步</button>
-          <button type="button" class="btn sm ghost" id="syn-replay">🔄 重播</button>
-          <button type="button" class="btn sm ghost" id="syn-speed">${sState.slowMode ? '🐢 慢放' : '🚀 正常'}</button>
-          <button type="button" class="btn sm ghost" id="syn-sfx">${sState.sfxOn ? '🔊 音效' : '🔇 静音'}</button>
-          <button type="button" class="btn sm ghost" id="syn-voice">${sState.voiceOn ? '🗣️ 语音开' : '🗣️ 语音关'}</button>
+        <!-- Primary Voiced Lesson Controls -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+          <button type="button" class="btn sm ${sState.autoPlay ? 'rose' : 'amber'}" id="syn-play">
+            ${sState.autoPlay ? '⏸ 暂停上课' : (sState.stepIdx === 0 ? '▶ 开始语音互动课 🔊' : '▶ 继续语音上课 🔊')}
+          </button>
+          <button type="button" class="btn sm blue" id="syn-speak-cur">🔊 重听派派猫讲这幕</button>
+          <button type="button" class="btn sm ${interactDone && !isLastStep ? '' : 'ghost'}" id="syn-next">
+            ${isLastStep ? '🔄 重看本课' : (step.kind === 'interact' && !interactDone ? '⏭ 先跳过互动' : '⏭ 下一幕 →')}
+          </button>
+          <button type="button" class="btn sm ghost" id="syn-voice-tog">${sState.voiceOn ? '🔊 配音开' : '🔇 配音关'}</button>
+          <button type="button" class="btn sm ghost" id="syn-speed">${sState.slowVoice ? '🐢 慢速讲' : '🚀 正常语速'}</button>
         </div>
 
-        <div style="margin-top:10px;padding-top:10px;border-top:1.5px dashed #CBD5E1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:12.5px;font-weight:800;color:var(--sub);">看懂了吗？马上在右边亲手写一写！</span>
-          <button type="button" class="btn sm" id="syn-try-right">✍️ 照着动画去右边写 →</button>
+        <div style="margin-top:8px;padding-top:8px;border-top:1.5px dashed #CBD5E1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:800;color:var(--sub);">听懂了派派猫的讲解？现在就去右边亲手试一试！</span>
+          <button type="button" class="btn sm" id="syn-try-right">✍️ 去右边亲手写代码 →</button>
         </div>
       </div>
     `;
@@ -2828,6 +3385,16 @@
       const lint = renderLintHtml(code);
 
       rightBody = `
+        <!-- Zero-Basis Bilingual Glossary Cheat Sheet -->
+        ${ch.glossary ? `
+          <div class="gloss-strip">
+            <div style="font-size:11.5px;font-weight:900;color:#0369A1;margin-bottom:4px;">📖 零基础单词小词典（忘词随时瞄一眼）：</div>
+            <div class="gloss-pills">
+              ${ch.glossary.map(g => `<span class="gloss-pill"><code>${esc(g.tok)}</code> = ${esc(g.cn)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         ${isChal ? `
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             ${ch.challenges.map((c, idx) => `
@@ -2862,9 +3429,9 @@
           </div>
         `}
 
-        <div class="ide-snip-row" aria-label="快捷语法插入">
-          <span style="font-size:12px;font-weight:900;color:var(--sub);">💡 点一下插入：</span>
-          ${ch.snippets.map((sn, i) => `<button type="button" class="snip-btn" data-syn-snip="${i}">${esc(sn.label)}</button>`).join('')}
+        <div class="ide-snip-row" aria-label="双语零基础一键插入积木">
+          <span style="font-size:12px;font-weight:900;color:var(--sub);">🧩 零基础中文积木（点一下插入）：</span>
+          ${ch.snippets.map((sn, i) => `<button type="button" class="snip-btn bilingual" data-syn-snip="${i}">${esc(sn.label)}</button>`).join('')}
           ${!isChal ? `<button type="button" class="snip-btn" id="syn-reset-remix">🔄 还原范例</button>` : ''}
         </div>
 
@@ -2899,89 +3466,159 @@
 
   function bindChapter(ch, appState, ui, hooks) {
     const steps = getSteps(ch);
+    const curStep = steps[sState.stepIdx];
 
-    function playStepEffect(idx) {
-      const s = steps[idx];
-      if (!s) return;
-      if (sState.sfxOn) {
-        if (idx === steps.length - 1) global.SyntaxTheater.Sfx.coin();
-        else global.SyntaxTheater.Sfx.pop();
+    // Live talking-wave UI hook without full re-render flicker
+    global.SyntaxTheater.Voice.onState(isSpk => {
+      sState.speaking = isSpk;
+      const av = document.querySelector('.pp-avatar-wrap');
+      if (av) av.classList.toggle('talking', isSpk);
+      const pill = document.querySelector('.pp-wave-pill');
+      if (pill) {
+        pill.classList.toggle('on', isSpk);
+        pill.textContent = isSpk ? '🔊 语音讲解中...' : '🎧 点下方按钮听老师讲';
       }
-      if (sState.voiceOn) global.SyntaxTheater.speakCn(s.caption);
-    }
+    });
 
-    function startPlayback() {
-      stopAnim();
-      if (sState.stepIdx >= steps.length - 1) sState.stepIdx = 0;
-      sState.playing = true;
-      playStepEffect(sState.stepIdx);
-      hooks.render();
-      function tick() {
-        if (!sState.playing) return;
-        const curSteps = getSteps(ch);
-        if (sState.stepIdx + 1 < curSteps.length) {
-          sState.stepIdx++;
-          playStepEffect(sState.stepIdx);
-          hooks.render();
-          animTimer = setTimeout(tick, sState.slowMode ? 2800 : 1850);
+    function playStepVoice(stepObj, shouldContinueAuto) {
+      clearAuto();
+      if (!stepObj) return;
+      if (!sState.voiceOn) {
+        if (shouldContinueAuto && stepObj.kind !== 'interact') {
+          autoTimer = setTimeout(() => advanceAuto(), sState.slowVoice ? 4200 : 2800);
         } else {
-          sState.playing = false;
+          sState.autoPlay = false;
           hooks.render();
         }
+        return;
       }
-      animTimer = setTimeout(tick, sState.slowMode ? 2800 : 1850);
+      global.SyntaxTheater.Voice.play(stepObj.id, stepObj.voice, {
+        slow: sState.slowVoice,
+        onEnd: () => {
+          if (!sState.autoPlay || !shouldContinueAuto) return;
+          // Codemao-style: PAUSE automatically on interactive checkpoint so child taps to interact!
+          if (stepObj.kind === 'interact') {
+            sState.autoPlay = false;
+            hooks.render();
+            return;
+          }
+          autoTimer = setTimeout(() => advanceAuto(), 750);
+        }
+      });
     }
 
-    // Story & param buttons
-    document.querySelectorAll('[data-syn-story]').forEach(b => b.addEventListener('click', () => {
-      stopAnim();
-      sState.storyByChap[ch.id] = b.dataset.synStory;
-      sState.stepIdx = 0;
-      hooks.render();
-    }));
-    document.querySelectorAll('[data-syn-param]').forEach(b => b.addEventListener('click', () => {
-      stopAnim();
-      sState.paramByChap[ch.id] = Number(b.dataset.synParam);
-      sState.stepIdx = 0;
-      startPlayback();
-    }));
-    document.querySelectorAll('[data-syn-step]').forEach(b => b.addEventListener('click', () => {
-      stopAnim();
-      sState.stepIdx = Number(b.dataset.synStep);
-      playStepEffect(sState.stepIdx);
-      hooks.render();
-    }));
+    function advanceAuto() {
+      if (!sState.autoPlay) return;
+      const curSteps = getSteps(ch);
+      if (sState.stepIdx + 1 < curSteps.length) {
+        sState.stepIdx++;
+        sState.selectedTok = 0;
+        if (sState.sfxOn) global.SyntaxTheater.Sfx.pop();
+        hooks.render();
+        playStepVoice(curSteps[sState.stepIdx], true);
+      } else {
+        sState.autoPlay = false;
+        if (sState.sfxOn) global.SyntaxTheater.Sfx.coin();
+        hooks.render();
+      }
+    }
 
+    // Play / Pause Voiced Interactive Lesson
     const playBtn = document.getElementById('syn-play');
     if (playBtn) playBtn.addEventListener('click', () => {
-      if (sState.playing) { stopAnim(); hooks.render(); }
-      else startPlayback();
+      if (sState.autoPlay) {
+        stopAnim();
+        hooks.render();
+      } else {
+        sState.autoPlay = true;
+        if (sState.sfxOn) global.SyntaxTheater.Sfx.pop();
+        hooks.render();
+        playStepVoice(getSteps(ch)[sState.stepIdx], true);
+      }
     });
+
+    const speakCur = document.getElementById('syn-speak-cur');
+    if (speakCur) speakCur.addEventListener('click', () => {
+      sState.voiceOn = true;
+      sState.autoPlay = false;
+      playStepVoice(curStep, false);
+    });
+
     const nextBtn = document.getElementById('syn-next');
     if (nextBtn) nextBtn.addEventListener('click', () => {
       stopAnim();
       sState.stepIdx = (sState.stepIdx + 1) % steps.length;
-      playStepEffect(sState.stepIdx);
+      sState.selectedTok = 0;
+      if (sState.sfxOn) global.SyntaxTheater.Sfx.pop();
       hooks.render();
+      if (sState.voiceOn) playStepVoice(getSteps(ch)[sState.stepIdx], false);
     });
-    const repBtn = document.getElementById('syn-replay');
-    if (repBtn) repBtn.addEventListener('click', () => { sState.stepIdx = 0; startPlayback(); });
-    const spdBtn = document.getElementById('syn-speed');
-    if (spdBtn) spdBtn.addEventListener('click', () => { sState.slowMode = !sState.slowMode; hooks.render(); });
-    const sfxBtn = document.getElementById('syn-sfx');
-    if (sfxBtn) sfxBtn.addEventListener('click', () => { sState.sfxOn = !sState.sfxOn; hooks.render(); });
-    const voiBtn = document.getElementById('syn-voice');
-    if (voiBtn) voiBtn.addEventListener('click', () => {
+
+    document.querySelectorAll('[data-syn-step]').forEach(b => b.addEventListener('click', () => {
+      stopAnim();
+      sState.stepIdx = Number(b.dataset.synStep);
+      sState.selectedTok = 0;
+      if (sState.sfxOn) global.SyntaxTheater.Sfx.pop();
+      hooks.render();
+      if (sState.voiceOn) playStepVoice(getSteps(ch)[sState.stepIdx], false);
+    }));
+
+    const vTog = document.getElementById('syn-voice-tog');
+    if (vTog) vTog.addEventListener('click', () => {
       sState.voiceOn = !sState.voiceOn;
-      if (sState.voiceOn) global.SyntaxTheater.speakCn(steps[sState.stepIdx].caption);
-      else if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      if (!sState.voiceOn) global.SyntaxTheater.Voice.stop();
       hooks.render();
     });
+
+    const spdBtn = document.getElementById('syn-speed');
+    if (spdBtn) spdBtn.addEventListener('click', () => { sState.slowVoice = !sState.slowVoice; hooks.render(); });
+
+    // Anatomy clickable word-by-word cards
+    document.querySelectorAll('[data-anat-tok]').forEach(b => b.addEventListener('click', () => {
+      sState.selectedTok = Number(b.dataset.anatTok);
+      if (sState.sfxOn) global.SyntaxTheater.Sfx.pop();
+      hooks.render();
+    }));
+
+    // Codemao-style Interactive Checkpoint options!
+    document.querySelectorAll('[data-inter-opt]').forEach(b => b.addEventListener('click', () => {
+      if (!curStep || curStep.kind !== 'interact') return;
+      const idx = Number(b.dataset.interOpt);
+      const opt = curStep.options[idx];
+      if (!opt) return;
+      clearAuto();
+      sState.autoPlay = false;
+      sState.interPickByStep[curStep.id] = { optIdx: idx, ok: opt.ok, fb: opt.fb };
+      if (sState.sfxOn) {
+        if (opt.ok) global.SyntaxTheater.Sfx.win();
+        else global.SyntaxTheater.Sfx.buzz();
+      }
+      if (opt.ok) {
+        if (!appState.interDone) appState.interDone = {};
+        if (!appState.interDone[curStep.id]) {
+          appState.interDone[curStep.id] = true;
+          appState.xp += 10;
+          hooks.save();
+        }
+      }
+      hooks.render();
+      if (sState.voiceOn) {
+        global.SyntaxTheater.Voice.play(opt.id, opt.fb, { slow: sState.slowVoice });
+      }
+    }));
+
+    // Interactive demo parameter buttons
+    document.querySelectorAll('[data-syn-param]').forEach(b => b.addEventListener('click', () => {
+      sState.paramByChap[ch.id] = Number(b.dataset.synParam);
+      if (sState.sfxOn) global.SyntaxTheater.Sfx.coin();
+      hooks.render();
+    }));
+
     const tryRight = document.getElementById('syn-try-right');
     if (tryRight) tryRight.addEventListener('click', () => {
       stopAnim();
       sState.rightTab = 'sandbox';
-      sState.sandboxCode[ch.id] = steps[0].code.join('\n');
+      if (curStep.code && curStep.code.length) sState.sandboxCode[ch.id] = curStep.code.join('\n');
       hooks.render();
       const ed = document.getElementById('syn-code-ed');
       if (ed) { ed.focus(); ed.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -3013,17 +3650,14 @@
       if (ed) ed.focus();
     });
     const solBtn = document.getElementById('syn-chal-sol');
-    if (solBtn) solBtn.addEventListener('click', () => {
-      setEditorCode(ch, chal.solution);
-      hooks.render();
-    });
+    if (solBtn) solBtn.addEventListener('click', () => { setEditorCode(ch, chal.solution); hooks.render(); });
     const nextChalBtn = document.getElementById('syn-next-chal');
     if (nextChalBtn) nextChalBtn.addEventListener('click', () => {
       sState.chalIdxByChap[ch.id] = Math.min(ch.challenges.length - 1, getChalIdx(ch) + 1);
       hooks.render();
     });
 
-    // Editor + live linting + Tab/Enter auto-indent
+    // Editor + live lint + Tab/Enter indent
     const ed = document.getElementById('syn-code-ed');
     function refreshLintDom() {
       const slot = document.getElementById('syn-lint-slot');
@@ -3068,7 +3702,6 @@
       });
     }
 
-    // Snippet insert & reset
     document.querySelectorAll('[data-syn-snip]').forEach(b => b.addEventListener('click', () => {
       if (!ed) return;
       const sn = ch.snippets[Number(b.dataset.synSnip)];
@@ -3083,12 +3716,8 @@
       ed.dispatchEvent(new Event('input'));
     }));
     const resetRemix = document.getElementById('syn-reset-remix');
-    if (resetRemix) resetRemix.addEventListener('click', () => {
-      sState.sandboxCode[ch.id] = ch.remixStarter;
-      hooks.render();
-    });
+    if (resetRemix) resetRemix.addEventListener('click', () => { sState.sandboxCode[ch.id] = ch.remixStarter; hooks.render(); });
 
-    // Run button (free sandbox OR challenge auto-grader!)
     const runBtn = document.getElementById('syn-run');
     if (runBtn && ed) runBtn.addEventListener('click', () => {
       const code = ed.value;
@@ -3126,7 +3755,6 @@
       hooks.render();
     });
 
-    // Local & Cloud AI Explain
     const expLocal = document.getElementById('syn-exp-local');
     if (expLocal && ed) expLocal.addEventListener('click', () => {
       const txt = global.PyRuntime.explainGeneralPython(ed.value, ch.title);
@@ -3159,8 +3787,7 @@
         if (data && data.mode === 'ai' && data.text) {
           sState.explainByKey[key] = { source: data.provider || '云端免费 AI 导师', text: data.text };
         } else {
-          const localTxt = global.PyRuntime.explainGeneralPython(code, ch.title);
-          sState.explainByKey[key] = { source: '本地少儿代码解析引擎（离线 0 延迟）', text: localTxt };
+          sState.explainByKey[key] = { source: '本地少儿代码解析引擎（离线 0 延迟）', text: global.PyRuntime.explainGeneralPython(code, ch.title) };
         }
       } catch (_) {
         if (mySeq !== aiSeq) return;
@@ -3179,6 +3806,7 @@
   function onSwitchChapter() {
     stopAnim();
     sState.stepIdx = 0;
+    sState.selectedTok = 0;
   }
 
   global.SyntaxUI = {
@@ -3301,7 +3929,7 @@
 
     // Strict localStorage sanitizer (zero crash on corrupt/malicious JSON)
     function loadState() {
-      const def = { stars: {}, xp: 0, mazeCleared: {}, mazePar: {}, turtleRuns: 0, solvedQ: {}, solvedChal: {}, sandboxTried: {} };
+      const def = { stars: {}, xp: 0, mazeCleared: {}, mazePar: {}, turtleRuns: 0, solvedQ: {}, solvedChal: {}, sandboxTried: {}, interDone: {} };
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return def;
@@ -3337,6 +3965,10 @@
         if (isPlainObj(p.sandboxTried)) {
           Object.keys(p.sandboxTried).forEach(k => { if (p.sandboxTried[k]) cleanSandbox[String(k).slice(0, 20)] = true; });
         }
+        const cleanInter = {};
+        if (isPlainObj(p.interDone)) {
+          Object.keys(p.interDone).forEach(k => { if (p.interDone[k]) cleanInter[String(k).slice(0, 20)] = true; });
+        }
         return {
           stars: cleanStars,
           xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0,
@@ -3345,7 +3977,8 @@
           turtleRuns: Number.isFinite(Number(p.turtleRuns)) ? Math.max(0, Math.floor(Number(p.turtleRuns))) : 0,
           solvedQ: cleanSolved,
           solvedChal: cleanChal,
-          sandboxTried: cleanSandbox
+          sandboxTried: cleanSandbox,
+          interDone: cleanInter
         };
       } catch (_) { return def; }
     }
