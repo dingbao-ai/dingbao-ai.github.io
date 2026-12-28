@@ -1746,6 +1746,51 @@ body.eye-care .er-ai-box { background: #EFE6CF; border-color: #B9A372; color: #2
     cursor: pointer;
     white-space: nowrap;
   }
+  .sh-pomo-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid #059669;
+    background: linear-gradient(135deg, #ECFDF5, #FEF3C7);
+    color: #064E3B !important;
+    font-size: 12.5px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+  }
+  .sh-pomo-pill.show { display: inline-flex; }
+  .sh-pomo-toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    max-width: min(94vw, 540px);
+    width: max-content;
+    background: linear-gradient(135deg, #ECFDF5, #FEF3C7);
+    border: 2.5px solid #059669;
+    border-radius: 18px;
+    padding: 13px 16px;
+    color: #064E3B;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sh-pomo-toast-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sh-pt-btn {
+    border: none; border-radius: 10px; padding: 7px 12px; min-height: 38px;
+    font-size: 12.5px; font-weight: 900; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; font-family: inherit;
+    background: #047857; color: #FFF !important;
+  }
+  .sh-pt-btn.sec { background: #FFF; color: #0F172A !important; border: 1.5px solid #CBD5E1; }
   body.eye-care .sh-eye-btn {
     background: #14532D;
     border-color: #14532D;
@@ -1780,6 +1825,7 @@ body.eye-care .er-ai-box { background: #EFE6CF; border-color: #B9A372; color: #2
       </nav>
     </div>
     <div class="sh-right">
+      <a class="sh-pomo-pill" id="sh-top-pomo" href="/methods/" title="正在跨页种树专注中，点击查看森林">🌱 00:00</a>
       <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink" href="/methods/">🧠 方法</a></nav>
       <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
     </div>
@@ -1788,6 +1834,10 @@ body.eye-care .er-ai-box { background: #EFE6CF; border-color: #B9A372; color: #2
 <script>
 (function(){
   var KEY = 'study_hub_eye_care_v1';
+  var POMO_KEY = 'study_hub_active_pomo_v1';
+  var METHODS_KEY = 'methods_lab_v1';
+  var HIST_KEY = 'study_hub_history_v1';
+  var IS_METHODS = false;
   var btn = document.getElementById('sh-top-eye');
   function applyEye() {
     var on = false;
@@ -1810,6 +1860,129 @@ body.eye-care .er-ai-box { background: #EFE6CF; border-color: #B9A372; color: #2
   window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
   window.addEventListener('pageshow', applyEye);
   window.addEventListener('studyhub-eye-change', applyEye);
+
+  // Cross-site active Pomodoro tree tracker (runs seamlessly across all subject apps!)
+  var pill = document.getElementById('sh-top-pomo');
+  function ymd() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function mmss(s) {
+    s = Math.max(0, Math.floor(s));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + idx * 0.12;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.32);
+      });
+    } catch(_) {}
+  }
+  function showCrossFinishBanner(p) {
+    var old = document.getElementById('sh-pomo-finish-toast');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'sh-pomo-finish-toast';
+    box.className = 'sh-pomo-toast';
+    box.setAttribute('role', 'status');
+    var mins = Math.max(1, Math.round((p.totalSec || 60) / 60));
+    var msg = p.isReal
+      ? ('🎉 太棒啦！' + mins + ' 分钟「' + (p.subj || '专注') + '」完成，成功种下 1 棵 ' + (p.treeIco || '🌲') + (p.treeName || '大树') + '（+25 XP）！')
+      : (p.presetId === 'eye' ? '👁️ 5 分钟护眼放松完成！(+5 XP)' : '⚡ 30 秒种树体验完成！');
+    box.innerHTML =
+      '<div style="font-size:14.5px;font-weight:900;">' + msg + '</div>' +
+      '<div style="font-size:12.5px;font-weight:700;">🌿 记得遵守 20-20-20 护眼法：看 6 米外远处 20 秒让眼睛休息一下！</div>' +
+      '<div class="sh-pomo-toast-btns">' +
+        '<button type="button" class="sh-pt-btn" id="sh-pt-eye20">👁️ 开启 20 秒远眺护眼 (+5 XP)</button>' +
+        '<a class="sh-pt-btn sec" href="/methods/">🌲 去看看我的森林</a>' +
+        '<button type="button" class="sh-pt-btn sec" id="sh-pt-close">✕ 知道了</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    var closeBtn = document.getElementById('sh-pt-close');
+    var eyeBtn = document.getElementById('sh-pt-eye20');
+    var eyeH = null;
+    if (closeBtn) closeBtn.addEventListener('click', function() { if (eyeH) clearInterval(eyeH); box.remove(); });
+    if (eyeBtn) eyeBtn.addEventListener('click', function() {
+      if (eyeH) return;
+      var left = 20;
+      eyeBtn.disabled = true;
+      eyeBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...';
+      eyeH = setInterval(function() {
+        left--;
+        if (left > 0) { eyeBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...'; return; }
+        clearInterval(eyeH); eyeH = null; chime();
+        try {
+          var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+          if (m && typeof m === 'object') { m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1; m.xp = (Number(m.xp) || 0) + 5; localStorage.setItem(METHODS_KEY, JSON.stringify(m)); }
+        } catch(_) {}
+        eyeBtn.textContent = '✅ 护眼打卡完成 (+5 XP)！';
+      }, 1000);
+    });
+  }
+  function settleCrossPomo(p) {
+    try { localStorage.removeItem(POMO_KEY); } catch(_) {}
+    try {
+      var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+      if (!m || typeof m !== 'object' || Array.isArray(m)) m = {};
+      if (p.id && m.lastSettledPomoId === p.id) return;
+      m.lastSettledPomoId = p.id || ('p_' + Date.now());
+      var today = ymd();
+      if (p.isReal) {
+        var mins = Math.max(1, Math.round((p.totalSec || 60) / 60));
+        m.pomosDone = (Number(m.pomosDone) || 0) + 1;
+        m.focusMinutes = (Number(m.focusMinutes) || 0) + mins;
+        m.xp = (Number(m.xp) || 0) + 25;
+        m.lastActivityDate = today;
+        if (!Array.isArray(m.forestLog)) m.forestLog = [];
+        m.forestLog.unshift({ id: 'tr_' + Date.now(), date: today, min: mins, ico: p.treeIco || '🌲', name: p.treeName || '青松', subj: p.subj || '专注', alive: true });
+        m.forestLog = m.forestLog.slice(0, 60);
+        try {
+          var h = JSON.parse(localStorage.getItem(HIST_KEY) || '{}');
+          if (!h || typeof h !== 'object') h = {};
+          if (!h[today] || typeof h[today] !== 'object') h[today] = { focusMin: 0, acts: 0 };
+          h[today].focusMin = (Number(h[today].focusMin) || 0) + mins;
+          h[today].acts = (Number(h[today].acts) || 0) + 1;
+          localStorage.setItem(HIST_KEY, JSON.stringify(h));
+        } catch(_) {}
+      } else if (p.presetId === 'eye') {
+        m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1;
+        m.xp = (Number(m.xp) || 0) + 5;
+        m.lastActivityDate = today;
+      }
+      localStorage.setItem(METHODS_KEY, JSON.stringify(m));
+    } catch(_) {}
+    chime();
+    showCrossFinishBanner(p);
+  }
+  function tickCrossPomo() {
+    if (!pill) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(POMO_KEY) || 'null'); } catch(_) {}
+    if (!p || typeof p !== 'object' || !p.running || !p.endAt) {
+      pill.classList.remove('show');
+      return;
+    }
+    var rem = Math.ceil((p.endAt - Date.now()) / 1000);
+    if (rem <= 0) {
+      pill.classList.remove('show');
+      if (!IS_METHODS) settleCrossPomo(p);
+      return;
+    }
+    if (IS_METHODS) { pill.classList.remove('show'); return; }
+    var pct = p.totalSec > 0 ? (p.totalSec - rem) / p.totalSec : 0;
+    var ico = pct >= 0.85 ? (p.treeIco || '🌲') : pct >= 0.5 ? '🌿' : pct >= 0.2 ? '🌱' : '🌰';
+    pill.textContent = ico + ' ' + mmss(rem) + ' · ' + (p.subj || '专注');
+    pill.classList.add('show');
+  }
+  tickCrossPomo();
+  setInterval(tickCrossPomo, 1000);
+  window.addEventListener('storage', function(e) { if (!e || e.key === POMO_KEY) tickCrossPomo(); });
 })();
 </script>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>超级学霸方法实验室（专注森林 · FSRS 闪卡 · 费曼黑板 · 热力图） · Study Hub</title>
+  <title>超级学霸方法实验室（带着小树去学习 · 错题记忆卡 · 小老师讲题 · 打卡墙） · Study Hub</title>
   <style>
     :root {
       --bg: linear-gradient(160deg, #ECFDF5 0%, #FFFDF7 48%, #EFF6FF 100%);
@@ -25,7 +25,7 @@
     }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 96px; }
     .hero {
-      border-radius: 26px; padding: 20px 24px; color: #FFF; margin-bottom: 16px;
+      border-radius: 26px; padding: 20px 24px; color: #FFF; margin-bottom: 14px;
       background: linear-gradient(128deg, #0F766E 0%, #0369A1 52%, #3730A3 100%);
       box-shadow: 0 18px 40px -14px rgba(15, 118, 110, 0.42);
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -43,7 +43,7 @@
     .eye-toggle {
       border: 1.5px solid rgba(255, 255, 255, 0.42); background: rgba(15, 23, 42, 0.34);
       color: #FFF; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 800;
-      cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
     }
     .mini-pomo-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; min-height: 44px;
@@ -51,12 +51,26 @@
       font-size: 13px; font-weight: 900; cursor: pointer; font-variant-numeric: tabular-nums;
     }
 
+    /* 3-Step Plain-Chinese Quickstart Guide */
+    .guide-banner {
+      background: linear-gradient(135deg, #FFFBEB 0%, #ECFDF5 100%);
+      border: 2px solid #F59E0B; border-radius: 20px; padding: 14px 18px; margin-bottom: 14px;
+    }
+    body.eye-care .guide-banner { background: #F3E8CE; border-color: #C49746; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .guide-step {
+      background: rgba(255,255,255,0.86); border: 1.5px solid #FDE68A; border-radius: 14px; padding: 10px 12px;
+    }
+    body.eye-care .guide-step { background: #FCF8EE; border-color: #DFD4B8; }
+    .guide-step b { display: block; font-size: 13.5px; color: #0F172A; margin-bottom: 3px; }
+    .guide-step span { font-size: 12.5px; color: var(--sub); font-weight: 700; display: block; line-height: 1.48; }
+
     .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .tab-btn {
       border: 2px solid var(--border); background: var(--card); color: var(--sub);
       border-radius: 18px; padding: 12px 10px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
-      font-size: 14px; font-weight: 900; transition: all 0.15s ease; min-height: 54px;
+      font-size: 14px; font-weight: 900; transition: all 0.15s ease; min-height: 54px; font-family: inherit;
     }
     .tab-btn.active { background: linear-gradient(135deg, #0F766E, #0369A1); border-color: transparent; color: #FFF; }
     .due-badge { padding: 2px 8px; border-radius: 999px; background: #BE123C; color: #FFF; font-size: 12px; font-weight: 900; }
@@ -74,10 +88,11 @@
     .btn {
       border: none; border-radius: 14px; padding: 10px 18px; font-size: 14px; font-weight: 900;
       color: #FFF; background: linear-gradient(180deg, #0F766E, #115E59);
-      box-shadow: 0 4px 0 #134E4A; cursor: pointer; min-height: 44px;
+      box-shadow: 0 4px 0 #134E4A; cursor: pointer; min-height: 44px; font-family: inherit;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
     }
     .btn.blue { background: linear-gradient(180deg, #0369A1, #1D4ED8); box-shadow: 0 4px 0 #1E3A8A; }
+    .btn.purple { background: linear-gradient(180deg, #6D28D9, #5B21B6); box-shadow: 0 4px 0 #4C1D95; }
     .btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
     .btn.rose { background: linear-gradient(180deg, #BE123C, #9F1239); box-shadow: 0 4px 0 #881337; }
     .btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
@@ -88,7 +103,7 @@
 
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .chip {
-      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink); font-family: inherit;
       border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 800;
       cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 5px;
     }
@@ -107,16 +122,85 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13.5px; font-weight: 900; color: var(--sub); margin-bottom: 5px; }
 
-    /* Forest Pomodoro Ring */
-    .pomo-stage { display: flex; flex-direction: column; align-items: center; padding: 8px 6px; }
-    .ring-box { position: relative; width: 244px; height: 244px; margin: 8px auto 14px; }
-    .ring-box svg.ring-svg { transform: rotate(-90deg); width: 244px; height: 244px; }
+    /* Living Tree Ring + Watering Goals + Cross-App Launchpad */
+    .pomo-stage { display: flex; flex-direction: column; align-items: center; padding: 6px; }
+    .ring-box {
+      position: relative; width: 256px; height: 256px; margin: 6px auto 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 42%, #ECFDF5 0%, #D1FAE5 68%, #A7F3D0 100%);
+      box-shadow: inset 0 0 24px rgba(4, 120, 87, 0.12);
+    }
+    body.eye-care .ring-box { background: radial-gradient(circle at 50% 42%, #F5EEDB 0%, #E3EDD7 100%); }
+    .ring-box svg.ring-svg { transform: rotate(-90deg); width: 256px; height: 256px; }
     .ring-center {
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
     }
-    .pomo-time { font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; }
-    .pomo-label { font-size: 12.5px; font-weight: 800; color: var(--sub); margin-top: 2px; }
+    .pomo-tree-live { font-size: 56px; line-height: 1; margin-bottom: 4px; display: inline-block; }
+    .pomo-tree-live.sway { animation: treeSway 3.2s ease-in-out infinite; }
+    .pomo-tree-live.watered { animation: waterPop 0.55s ease-out; }
+    @keyframes treeSway { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2.5deg) scale(1.04); } }
+    @keyframes waterPop { 0% { transform: scale(0.88); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+    .pomo-time { font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; color: #064E3B; }
+    .pomo-label { font-size: 12.5px; font-weight: 800; color: #047857; margin-top: 3px; }
+
+    /* Cross-Site Study Launch Cards */
+    .launch-box {
+      width: 100%; margin-top: 14px; background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 2px solid #0284C7; border-radius: 18px; padding: 13px 14px;
+    }
+    body.eye-care .launch-box { background: #F0EAD6; border-color: #0F766E; }
+    .launch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .launch-btn {
+      border: 2px solid #BAE6FD; background: #FFF; color: #0C4A6E !important; border-radius: 13px;
+      padding: 9px 10px; min-height: 48px; cursor: pointer; text-align: left; font-family: inherit;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 900;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .launch-btn:hover { transform: translateY(-1px); border-color: #0284C7; background: #F0F9FF; }
+    body.eye-care .launch-btn { background: #FCF8EE; border-color: #CBB991; color: #2C2416; }
+
+    /* Mini-Goal Watering Panel */
+    .goal-box {
+      background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 18px; padding: 13px 14px; margin-bottom: 14px;
+    }
+    body.eye-care .goal-box { background: #F5ECD2; border-color: #C49746; }
+    .goal-row { display: flex; gap: 8px; margin-top: 8px; }
+    .goal-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .goal-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #FFF; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 8px 11px; min-height: 46px;
+    }
+    .goal-item.done { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .goal-item label { display: flex; align-items: center; gap: 9px; flex: 1; cursor: pointer; font-size: 14px; font-weight: 800; }
+    .goal-item.done label span { text-decoration: line-through; opacity: 0.78; }
+    .goal-item input { width: 20px; height: 20px; accent-color: #059669; }
+
+    /* Fullscreen Calm Desk Companion Overlay */
+    .desk-overlay {
+      position: fixed; inset: 0; z-index: 9500; overflow-y: auto;
+      background: linear-gradient(155deg, #062C2B 0%, #0F172A 52%, #1E1B4B 100%);
+      color: #F8FAFC; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 18px;
+    }
+    .desk-card {
+      width: 100%; max-width: 620px; background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(52, 211, 153, 0.45); border-radius: 28px; padding: 26px 24px;
+      text-align: center; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+    }
+    .desk-clock { font-size: clamp(54px, 11vw, 76px); font-weight: 900; font-variant-numeric: tabular-nums; color: #FDE047; line-height: 1.05; margin: 6px 0; }
+    .desk-goals {
+      margin: 16px auto; text-align: left; background: rgba(30, 41, 59, 0.75);
+      border: 1.5px solid rgba(148, 163, 184, 0.3); border-radius: 16px; padding: 12px 14px;
+    }
+    .desk-goal-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 6px; min-height: 44px;
+      cursor: pointer; font-size: 15.5px; font-weight: 800; color: #F8FAFC;
+    }
+    .desk-goal-item.done span { text-decoration: line-through; color: #6EE7B7; }
+    .desk-goal-item input { width: 22px; height: 22px; accent-color: #34D399; }
+
     .forest-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
       background: linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%);
@@ -139,7 +223,7 @@
       color: #064E3B; width: 100%; text-align: center;
     }
 
-    /* FSRS Flashcard & SRS Calendar */
+    /* Flashcards & 5-Step Review Schedule */
     .fsrs-card {
       border: 2.5px solid #0369A1; border-radius: 20px; padding: 20px;
       background: linear-gradient(180deg, #F0F9FF 0%, var(--card) 100%);
@@ -156,14 +240,14 @@
     .srs-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .srs-node {
       border: 2px solid #CBD5E1; background: #FFF; border-radius: 14px; padding: 10px 8px;
-      text-align: center; cursor: pointer; min-height: 76px;
+      text-align: center; cursor: pointer; min-height: 76px; font-family: inherit;
     }
     body.eye-care .srs-node:not(.done):not(.due):not(.overdue) { background: #FCF8EE; border-color: #CBB991; }
     .srs-node.done { background: #DCFCE7; border-color: #047857; color: #064E3B; }
     .srs-node.due { background: #FEF3C7; border-color: #D97706; color: #78350F; }
     .srs-node.overdue { background: #FFE4E6; border-color: #BE123C; color: #881337; }
 
-    /* Feynman & Heatmap */
+    /* Little Teacher Board & 90-Day Heatmap */
     .oral-panel { border: 2px solid #F59E0B; border-radius: 18px; padding: 14px 16px; background: #FFFBEB; margin-bottom: 14px; }
     body.eye-care .oral-panel { background: #F5ECD2; }
     .cert-card {
@@ -189,15 +273,16 @@
     body.eye-care .stage-card { background: #FCF8EE; }
     .stage-pill { display: inline-block; font-size: 12.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px; color: #FFF; margin-bottom: 8px; }
     .toast {
-      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120;
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 9800;
       background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px;
       font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
     }
-    @media (max-width: 780px) { .tab-bar { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3, .fsrs-btns { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .pomo-tree-live.sway, .pomo-tree-live.watered { animation: none !important; } }
+    @media (max-width: 780px) { .tab-bar { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3, .guide-grid, .fsrs-btns, .launch-grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; } }
     @media (max-width: 600px) { .srs-steps { grid-template-columns: repeat(2, 1fr); } .srs-node:last-child { grid-column: 1 / -1; } }
     @media print {
-      .hero, .hero-stats, .tab-bar, .no-print, .feynman-form-col, #study-hub-topnav { display: none !important; }
+      .hero, .hero-stats, .guide-banner, .tab-bar, .no-print, .feynman-form-col, #study-hub-topnav { display: none !important; }
       body { background: #FFF !important; }
       .grid-2 { grid-template-columns: 1fr !important; }
       .card, .cert-card { box-shadow: none; break-inside: avoid; }
@@ -356,6 +441,51 @@
     cursor: pointer;
     white-space: nowrap;
   }
+  .sh-pomo-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid #059669;
+    background: linear-gradient(135deg, #ECFDF5, #FEF3C7);
+    color: #064E3B !important;
+    font-size: 12.5px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+  }
+  .sh-pomo-pill.show { display: inline-flex; }
+  .sh-pomo-toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    max-width: min(94vw, 540px);
+    width: max-content;
+    background: linear-gradient(135deg, #ECFDF5, #FEF3C7);
+    border: 2.5px solid #059669;
+    border-radius: 18px;
+    padding: 13px 16px;
+    color: #064E3B;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sh-pomo-toast-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sh-pt-btn {
+    border: none; border-radius: 10px; padding: 7px 12px; min-height: 38px;
+    font-size: 12.5px; font-weight: 900; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; font-family: inherit;
+    background: #047857; color: #FFF !important;
+  }
+  .sh-pt-btn.sec { background: #FFF; color: #0F172A !important; border: 1.5px solid #CBD5E1; }
   body.eye-care .sh-eye-btn {
     background: #14532D;
     border-color: #14532D;
@@ -385,6 +515,7 @@
       </nav>
     </div>
     <div class="sh-right">
+      <a class="sh-pomo-pill" id="sh-top-pomo" href="/methods/" title="正在跨页种树专注中，点击查看森林">🌱 00:00</a>
       <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink sh-active" href="/methods/" aria-current="page">🧠 方法</a></nav>
       <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
     </div>
@@ -393,6 +524,10 @@
 <script>
 (function(){
   var KEY = 'study_hub_eye_care_v1';
+  var POMO_KEY = 'study_hub_active_pomo_v1';
+  var METHODS_KEY = 'methods_lab_v1';
+  var HIST_KEY = 'study_hub_history_v1';
+  var IS_METHODS = true;
   var btn = document.getElementById('sh-top-eye');
   function applyEye() {
     var on = false;
@@ -415,25 +550,163 @@
   window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
   window.addEventListener('pageshow', applyEye);
   window.addEventListener('studyhub-eye-change', applyEye);
+
+  // Cross-site active Pomodoro tree tracker (runs seamlessly across all subject apps!)
+  var pill = document.getElementById('sh-top-pomo');
+  function ymd() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function mmss(s) {
+    s = Math.max(0, Math.floor(s));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + idx * 0.12;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.32);
+      });
+    } catch(_) {}
+  }
+  function showCrossFinishBanner(p) {
+    var old = document.getElementById('sh-pomo-finish-toast');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'sh-pomo-finish-toast';
+    box.className = 'sh-pomo-toast';
+    box.setAttribute('role', 'status');
+    var mins = Math.max(1, Math.round((p.totalSec || 60) / 60));
+    var msg = p.isReal
+      ? ('🎉 太棒啦！' + mins + ' 分钟「' + (p.subj || '专注') + '」完成，成功种下 1 棵 ' + (p.treeIco || '🌲') + (p.treeName || '大树') + '（+25 XP）！')
+      : (p.presetId === 'eye' ? '👁️ 5 分钟护眼放松完成！(+5 XP)' : '⚡ 30 秒种树体验完成！');
+    box.innerHTML =
+      '<div style="font-size:14.5px;font-weight:900;">' + msg + '</div>' +
+      '<div style="font-size:12.5px;font-weight:700;">🌿 记得遵守 20-20-20 护眼法：看 6 米外远处 20 秒让眼睛休息一下！</div>' +
+      '<div class="sh-pomo-toast-btns">' +
+        '<button type="button" class="sh-pt-btn" id="sh-pt-eye20">👁️ 开启 20 秒远眺护眼 (+5 XP)</button>' +
+        '<a class="sh-pt-btn sec" href="/methods/">🌲 去看看我的森林</a>' +
+        '<button type="button" class="sh-pt-btn sec" id="sh-pt-close">✕ 知道了</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    var closeBtn = document.getElementById('sh-pt-close');
+    var eyeBtn = document.getElementById('sh-pt-eye20');
+    var eyeH = null;
+    if (closeBtn) closeBtn.addEventListener('click', function() { if (eyeH) clearInterval(eyeH); box.remove(); });
+    if (eyeBtn) eyeBtn.addEventListener('click', function() {
+      if (eyeH) return;
+      var left = 20;
+      eyeBtn.disabled = true;
+      eyeBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...';
+      eyeH = setInterval(function() {
+        left--;
+        if (left > 0) { eyeBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...'; return; }
+        clearInterval(eyeH); eyeH = null; chime();
+        try {
+          var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+          if (m && typeof m === 'object') { m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1; m.xp = (Number(m.xp) || 0) + 5; localStorage.setItem(METHODS_KEY, JSON.stringify(m)); }
+        } catch(_) {}
+        eyeBtn.textContent = '✅ 护眼打卡完成 (+5 XP)！';
+      }, 1000);
+    });
+  }
+  function settleCrossPomo(p) {
+    try { localStorage.removeItem(POMO_KEY); } catch(_) {}
+    try {
+      var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+      if (!m || typeof m !== 'object' || Array.isArray(m)) m = {};
+      if (p.id && m.lastSettledPomoId === p.id) return;
+      m.lastSettledPomoId = p.id || ('p_' + Date.now());
+      var today = ymd();
+      if (p.isReal) {
+        var mins = Math.max(1, Math.round((p.totalSec || 60) / 60));
+        m.pomosDone = (Number(m.pomosDone) || 0) + 1;
+        m.focusMinutes = (Number(m.focusMinutes) || 0) + mins;
+        m.xp = (Number(m.xp) || 0) + 25;
+        m.lastActivityDate = today;
+        if (!Array.isArray(m.forestLog)) m.forestLog = [];
+        m.forestLog.unshift({ id: 'tr_' + Date.now(), date: today, min: mins, ico: p.treeIco || '🌲', name: p.treeName || '青松', subj: p.subj || '专注', alive: true });
+        m.forestLog = m.forestLog.slice(0, 60);
+        try {
+          var h = JSON.parse(localStorage.getItem(HIST_KEY) || '{}');
+          if (!h || typeof h !== 'object') h = {};
+          if (!h[today] || typeof h[today] !== 'object') h[today] = { focusMin: 0, acts: 0 };
+          h[today].focusMin = (Number(h[today].focusMin) || 0) + mins;
+          h[today].acts = (Number(h[today].acts) || 0) + 1;
+          localStorage.setItem(HIST_KEY, JSON.stringify(h));
+        } catch(_) {}
+      } else if (p.presetId === 'eye') {
+        m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1;
+        m.xp = (Number(m.xp) || 0) + 5;
+        m.lastActivityDate = today;
+      }
+      localStorage.setItem(METHODS_KEY, JSON.stringify(m));
+    } catch(_) {}
+    chime();
+    showCrossFinishBanner(p);
+  }
+  function tickCrossPomo() {
+    if (!pill) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(POMO_KEY) || 'null'); } catch(_) {}
+    if (!p || typeof p !== 'object' || !p.running || !p.endAt) {
+      pill.classList.remove('show');
+      return;
+    }
+    var rem = Math.ceil((p.endAt - Date.now()) / 1000);
+    if (rem <= 0) {
+      pill.classList.remove('show');
+      if (!IS_METHODS) settleCrossPomo(p);
+      return;
+    }
+    if (IS_METHODS) { pill.classList.remove('show'); return; }
+    var pct = p.totalSec > 0 ? (p.totalSec - rem) / p.totalSec : 0;
+    var ico = pct >= 0.85 ? (p.treeIco || '🌲') : pct >= 0.5 ? '🌿' : pct >= 0.2 ? '🌱' : '🌰';
+    pill.textContent = ico + ' ' + mmss(rem) + ' · ' + (p.subj || '专注');
+    pill.classList.add('show');
+  }
+  tickCrossPomo();
+  setInterval(tickCrossPomo, 1000);
+  window.addEventListener('storage', function(e) { if (!e || e.key === POMO_KEY) tickCrossPomo(); });
 })();
 </script>
 
   <div class="wrap" id="app"></div>
   <script>
     const STORAGE_KEY = 'methods_lab_v1';
+    const ACTIVE_POMO_KEY = 'study_hub_active_pomo_v1';
     const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
     const SHARED_LAST_KEY = 'study_hub_last_played_v1';
     const DAILY_KEY = 'study_hub_daily_v1';
     const HISTORY_KEY = 'study_hub_history_v1';
     const GRADES_KEY = 'grades16_quest_v1';
     const EXTRA_WRONG_APPS = [
-      { key: 'oxford_quest_5a_v2', label: '五上英语探险岛', href: '/english5a/' },
+      { key: 'oxford_quest_5a_v2', label: '英语奇幻探险岛', href: '/english5a/' },
       { key: 'yuwen5a_2026_adventure_v1', label: '五上语文墨韵城', href: '/yuwen5a/' },
       { key: 'nce1_star_island_v1', label: '新概念一册星际岛', href: '/nce1/' }
     ];
+    const STUDY_DESTS = [
+      { subj: '英语', icon: '🎧', title: '带着小树去学英语', sub: '1-6年级熏听/拼读/听写', href: '/english-lab/' },
+      { subj: '英语', icon: '🏝️', title: '带着小树去探险岛', sub: '听力特训 + 作文智能批改', href: '/english5a/' },
+      { subj: '数学', icon: '🧮', title: '带着小树去练数学', sub: '可视化教具 + 口算 PK', href: '/math-lab/' },
+      { subj: '语文', icon: '✍️', title: '带着小树去学语文', sub: '拼音 + 描红 + 古诗飞花令', href: '/chinese-lab/' },
+      { subj: '编程', icon: '🐍', title: '带着小树去学 Python', sub: '派派猫语音互动编程课', href: '/coding/' },
+      { subj: '综合', icon: '🎒', title: '带着小树去全科闯关', sub: '1-6年级全科打怪集卡', href: '/grades/' }
+    ];
+    const QUICK_GOALS = [
+      '✏️ 写完 1 页数学计算',
+      '🎧 听写 10 个英语单词',
+      '✍️ 练完 1 页语文生字',
+      '📖 安静阅读课外书 15 页'
+    ];
     const SRS_OFFSETS = [
-      { days: 1, label: '次日巩固' }, { days: 2, label: '2天锚定' },
-      { days: 4, label: '4天拦截' }, { days: 7, label: '周末闭环' }, { days: 15, label: '长期固化' }
+      { days: 1, label: '明天复习' }, { days: 2, label: '第2天巩固' },
+      { days: 4, label: '第4天防忘' }, { days: 7, label: '周末回炉' }, { days: 15, label: '半月牢记' }
     ];
     const TREE_SPECIES = [
       { id: 'pine',    ico: '🌲', name: '青松',     cost: 0 },
@@ -446,11 +719,11 @@
       { id: 'star',    ico: '✨', name: '星空魔树', cost: 80 }
     ];
     const POMO_PRESETS = [
-      { id: 'g12', label: '🌱 1–2年级 · 15分钟', sec: 15 * 60, isReal: true,  note: '低年级黄金专注长度，种下一棵小树并开启 20-20-20 护眼远眺！' },
-      { id: 'g34', label: '🌳 3–4年级 · 20分钟', sec: 20 * 60, isReal: true,  note: '中年级爬坡节奏，刚好种 1 棵树 + 完成 1 个微课与错题回炉！' },
-      { id: 'g56', label: '🚀 5–6年级 · 25分钟', sec: 25 * 60, isReal: true,  note: '标准高年级番茄工作法，攻克整块阅读/方程/作文！' },
-      { id: 'eye', label: '👁️ 护眼远眺操 · 5分钟', sec: 5 * 60, isReal: false, note: '20-20-20 护眼放松，远眺 6 米外绿植缓慢眨眼。' },
-      { id: 'demo', label: '⚡ 30秒快速体验', sec: 30, isReal: false, note: '体验小树生长与完成音效（体验模式不计入正式番茄统计）。' }
+      { id: 'g12', label: '🌱 1–2年级 · 15分钟', sec: 15 * 60, isReal: true,  note: '低年级刚好坐得住的专注长度，完成种 1 棵树 + 20 秒护眼！' },
+      { id: 'g34', label: '🌳 3–4年级 · 20分钟', sec: 20 * 60, isReal: true,  note: '中年级黄金节奏，一轮搞定一科作业或站内 1 关练习！' },
+      { id: 'g56', label: '🚀 5–6年级 · 25分钟', sec: 25 * 60, isReal: true,  note: '高年级深度专注，适合攻克阅读、应用题、作文或编程！' },
+      { id: 'eye', label: '👁️ 护眼远眺操 · 5分钟', sec: 5 * 60, isReal: false, note: '让眼睛休息 5 分钟，远眺 6 米外绿植缓慢眨眼。' },
+      { id: 'demo', label: '⚡ 30秒快速体验', sec: 30, isReal: false, note: '30 秒试玩小树长大和跨页提醒（体验模式不计入正式树数）。' }
     ];
     const FEYNMAN_SAMPLES = [
       { grade: '一年级', subject: '数学', topic: '凑十法怎么秒算 8 + 7？' },
@@ -462,23 +735,23 @@
     ];
     const ORAL_AUDIENCES = ['👨‍👩‍👧 爸爸妈妈', '🧸 毛绒玩偶', '🪞 镜子里的自己', '🐶 家里小宠物'];
     const ORAL_STEPS = [
-      { id: 's1', text: '我用自己的大白话把题目/知识点讲了一遍（不照着念）' },
+      { id: 's1', text: '我用自己的大白话把这道题讲了一遍（不照着书念）' },
       { id: 's2', text: '我举了一个生活中的小例子，或者画了小图帮助听懂' },
-      { id: 's3', text: '听众听懂点点头啦（或自己复述 1 句避坑口诀）' }
+      { id: 's3', text: '听众听懂点点头啦（或我自己总结了 1 句避坑口诀）' }
     ];
     const HABITS = [
-      { id: 'h1', band: '每日启动', text: '开始学习前清空桌面，只留当前学科用品与水杯' },
-      { id: 'h2', band: '每日启动', text: '按年级开 15/20/25 分钟专注森林种树，结束立刻远眺护眼' },
-      { id: 'h3', band: '英语方法', text: '每天 10 分钟磨耳朵 + 用「自动报听写机」核对核心词' },
-      { id: 'h4', band: '语文方法', text: '阅读先圈画原文依据再答题，古诗先讲画面意思再飞花令' },
-      { id: 'h5', band: '数学方法', text: '难题先画线段图/玩可视化教具，写完必做单位与验算双检查' },
-      { id: 'h6', band: '编程思维', text: '先用中文说清步骤和循环规律，再动手写代码单步调试' },
-      { id: 'h7', band: '错题闭环', text: '当天错题不抄题海，用 FSRS 闪卡主动回忆直到秒懂' },
-      { id: 'h8', band: '错题闭环', text: '按艾宾浩斯节奏在 1/2/4/7/15 天复盘到期计划' },
-      { id: 'h9', band: '费曼输出', text: '每天挑 1 道难题当小老师讲给爸妈或玩偶听' },
-      { id: 'h10', band: '费曼输出', text: '讲完总结 1 句避坑口诀记进荣誉墙' },
-      { id: 'h11', band: '作息护眼', text: '严格执行 20-20-20 护眼法，保持一拳一尺一寸坐姿' },
-      { id: 'h12', band: '作息护眼', text: '睡前 15 分钟复盘今日 3 个收获，早睡养脑！' }
+      { id: 'h1', band: '开始写作业', text: '先清空桌面，只留要写的书本、文具和水杯' },
+      { id: 'h2', band: '专心不走神', text: '开一轮 15/20/25 分钟种树专注，结束立刻看远处护眼' },
+      { id: 'h3', band: '英语好方法', text: '每天听 10 分钟英语 + 用「自动报听写」检查拼写' },
+      { id: 'h4', band: '语文好方法', text: '阅读先在原文圈出依据再答题，古诗先讲画面再背诵' },
+      { id: 'h5', band: '数学好方法', text: '难题先画图再列式，写完检查单位和验算' },
+      { id: 'h6', band: '编程好方法', text: '先用中文说清步骤规律，再写代码一步步调试' },
+      { id: 'h7', band: '消灭错题', text: '当天错题放进「翻翻记忆卡」，不盲目抄题海' },
+      { id: 'h8', band: '防遗忘复习', text: '按 1/2/4/7/15 天提醒回来打卡复习到期内容' },
+      { id: 'h9', band: '当小老师', text: '每天挑 1 道难题用大白话讲给爸妈或玩偶听' },
+      { id: 'h10', band: '总结口诀', text: '讲完记下 1 句防错小口诀收进奖状墙' },
+      { id: 'h11', band: '保护视力', text: '做到一拳一尺一寸坐姿，每隔 20 分钟远眺 20 秒' },
+      { id: 'h12', band: '睡前复盘', text: '睡前说说今天最有成就感的 3 件小事，早睡长个子！' }
     ];
 
     function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
@@ -506,7 +779,6 @@
       el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2700);
     }
 
-    // Shared Coins bridge with Portal
     function getPortalCoins() {
       try {
         const d = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
@@ -537,7 +809,6 @@
         if (!isPlainObj(h[today])) h[today] = { focusMin: 0, acts: 0 };
         h[today].focusMin = (Number(h[today].focusMin) || 0) + (deltaFocusMin || 0);
         h[today].acts = (Number(h[today].acts) || 0) + (deltaActivity || 0);
-        // Keep compact 180-day history (not 7-day!)
         const cut = addDaysLocal(today, -180);
         Object.keys(h).forEach(k => { if (!isValidYmd(k) || k < cut) delete h[k]; });
         localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
@@ -546,7 +817,6 @@
     function readHistory() {
       try { const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return isPlainObj(h) ? h : {}; } catch (_) { return {}; }
     }
-
     function readSharedEyeCare(fb) {
       try { const v = localStorage.getItem(SHARED_EYE_KEY); if (v === '1') return true; if (v === '0') return false; } catch (_) {}
       return !!fb;
@@ -572,9 +842,7 @@
 
     function normalizeFsrsCard(c) {
       if (!isPlainObj(c)) return null;
-      const stab = Number(c.stability);
-      const diff = Number(c.difficulty);
-      const reps = Number(c.reps);
+      const stab = Number(c.stability), diff = Number(c.difficulty), reps = Number(c.reps);
       return {
         id: String(c.id || ('fc_' + Math.random().toString(36).slice(2, 8))),
         subject: String(c.subject || '综合').slice(0, 30),
@@ -590,7 +858,9 @@
 
     function defaultStore() {
       return {
-        pomosDone: 0, focusMinutes: 0, eyeBreaksDone: 0, xp: 0, lastActivityDate: '',
+        pomosDone: 0, focusMinutes: 0, eyeBreaksDone: 0, xp: 0, lastActivityDate: '', lastSettledPomoId: '',
+        hideGuide: false,
+        activeGoals: [{ id: 'g_init_1', text: '✏️ 完成今天 1 项作业或站内闯关', done: false }],
         unlockedTrees: ['pine'], activeTree: 'pine', forestLog: [],
         fsrsCards: [
           { id: 'fc_demo_1', subject: '英语', front: '表示“下周五将会有一场音乐会”，用 There will be 还是 There will have？', back: '必须用 There will be（或 There is going to be），绝不能用 have！', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() },
@@ -630,15 +900,19 @@
           subj: String(t.subj || '专注').slice(0, 20),
           alive: !!t.alive
         })) : [];
+        const cleanGoals = Array.isArray(p.activeGoals)
+          ? p.activeGoals.filter(isPlainObj).slice(0, 6).map(g => ({ id: String(g.id || ('g_' + Math.random().toString(36).slice(2, 7))), text: String(g.text || '').slice(0, 60), done: !!g.done })).filter(g => g.text)
+          : def.activeGoals;
         return {
           pomosDone: Number.isFinite(Number(p.pomosDone)) ? Math.max(0, Math.floor(Number(p.pomosDone))) : 0,
           focusMinutes: Number.isFinite(Number(p.focusMinutes)) ? Math.max(0, Math.floor(Number(p.focusMinutes))) : 0,
           eyeBreaksDone: Number.isFinite(Number(p.eyeBreaksDone)) ? Math.max(0, Math.floor(Number(p.eyeBreaksDone))) : 0,
           xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0,
           lastActivityDate: isValidYmd(p.lastActivityDate) ? p.lastActivityDate : '',
-          unlockedTrees: unlocked,
-          activeTree,
-          forestLog: cleanForest,
+          lastSettledPomoId: typeof p.lastSettledPomoId === 'string' ? p.lastSettledPomoId : '',
+          hideGuide: !!p.hideGuide,
+          activeGoals: cleanGoals,
+          unlockedTrees: unlocked, activeTree, forestLog: cleanForest,
           fsrsCards: Array.isArray(p.fsrsCards) ? p.fsrsCards.map(normalizeFsrsCard).filter(Boolean) : def.fsrsCards,
           srsPlans: Array.isArray(p.srsPlans) ? p.srsPlans.map(normalizePlan).filter(Boolean) : def.srsPlans,
           feynmanLogs: Array.isArray(p.feynmanLogs) ? p.feynmanLogs.filter(isPlainObj) : [],
@@ -667,8 +941,9 @@
 
     const ui = {
       tab: ['pomo', 'srs', 'feynman', 'roadmap'].includes(paramTab) ? paramTab : 'pomo',
-      presetId: initialPreset.id, totalSec: initialPreset.sec, remainSec: initialPreset.sec, endAt: 0,
+      presetId: initialPreset.id, totalSec: initialPreset.sec, remainSec: initialPreset.sec, endAt: 0, pomoId: '',
       focusSubj: '数学', running: false, timerHandle: null,
+      deskMode: false, goalInput: '', wateredPulse: false,
       showEyeBreakPrompt: false, eye20Sec: 20, eye20Running: false, eye20Handle: null, noiseOn: false,
       fsrsFlipped: false, fsrsFrontIn: '', fsrsBackIn: '', fsrsSubjIn: '语文', showAllCards: false,
       oralMode: (paramG === 1 || paramG === 2), oralAudience: ORAL_AUDIENCES[0], oralChecks: {},
@@ -676,6 +951,29 @@
       feynmanForm: { grade: (paramG >= 1 && paramG <= 6) ? GRADE_NAMES[paramG] : '五年级', subject: Object.prototype.hasOwnProperty.call(SUBJ_MAP, paramS) ? SUBJ_MAP[paramS] : '英语', topic: paramTopic.slice(0, 60), explain: '', gap: '', mnemonic: '' },
       srsForm: { subject: '数学', topic: '', startDate: localTodayStr() }
     };
+
+    function syncActivePomoStorage(running) {
+      if (!running) {
+        try { localStorage.removeItem(ACTIVE_POMO_KEY); } catch (_) {}
+        return;
+      }
+      const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[1];
+      const sp = TREE_SPECIES.find(t => t.id === store.activeTree) || TREE_SPECIES[0];
+      const payload = {
+        id: ui.pomoId || ('pomo_' + Date.now()),
+        running: true,
+        endAt: ui.endAt,
+        totalSec: ui.totalSec,
+        presetId: preset.id,
+        isReal: !!preset.isReal,
+        subj: ui.focusSubj,
+        treeId: sp.id,
+        treeIco: sp.ico,
+        treeName: sp.name
+      };
+      ui.pomoId = payload.id;
+      try { localStorage.setItem(ACTIVE_POMO_KEY, JSON.stringify(payload)); } catch (_) {}
+    }
 
     function syncEyeLive() {
       store.eyeCare = readSharedEyeCare(store.eyeCare);
@@ -707,6 +1005,17 @@
         });
       } catch (_) {}
     }
+    function playWaterSound() {
+      try {
+        const ctx = ensureAudioCtx(); if (!ctx) return;
+        [587.3, 880].forEach((f, idx) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + idx * 0.09;
+          osc.type = 'sine'; osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.2);
+        });
+      } catch (_) {}
+    }
     function stopNoise() {
       ui.noiseOn = false;
       if (noiseNode) { try { noiseNode.stop(); } catch (_) {} try { noiseNode.disconnect(); } catch (_) {} noiseNode = null; }
@@ -726,7 +1035,7 @@
         const gain = ctx.createGain(); gain.gain.value = 0.08;
         src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start();
         noiseNode = src; noiseFilter = filter; noiseGain = gain; ui.noiseOn = true;
-        showToast('🌧️ 已开启轻柔森林微雨白噪音！'); render();
+        showToast('🌧️ 已开启轻柔森林微雨声！'); render();
       } catch (_) { stopNoise(); }
     }
 
@@ -753,18 +1062,53 @@
 
     function updateTimerDomOnly() {
       const txt = formatMMSS(ui.remainSec);
+      const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
+      const ico = treeStageIcon(pct);
       const timeEl = document.getElementById('pomo-time-val');
       const miniEl = document.getElementById('mini-pomo-time');
+      const deskTimeEl = document.getElementById('desk-clock-val');
+      const deskTreeEl = document.getElementById('desk-tree-ico');
       const ringEl = document.getElementById('pomo-ring-fg');
       const treeEl = document.getElementById('pomo-tree-ico');
-      const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
       if (timeEl) timeEl.textContent = txt;
       if (miniEl) miniEl.textContent = txt;
-      if (treeEl) treeEl.textContent = treeStageIcon(pct);
+      if (deskTimeEl) deskTimeEl.textContent = txt;
+      if (deskTreeEl) deskTreeEl.textContent = ico;
+      if (treeEl) treeEl.textContent = ico;
       if (ringEl) {
-        const circ = 2 * Math.PI * 106;
+        const circ = 2 * Math.PI * 112;
         ringEl.setAttribute('stroke-dashoffset', String(circ * (1 - pct)));
       }
+    }
+
+    function completeActivePomo(meta) {
+      syncActivePomoStorage(false);
+      clearPomoTimer(); stopNoise(); playChime();
+      const pid = meta.id || ui.pomoId || ('pomo_' + Date.now());
+      if (store.lastSettledPomoId === pid) { render(); return; }
+      store.lastSettledPomoId = pid;
+      if (meta.isReal) {
+        const mins = Math.max(1, Math.round((meta.totalSec || 60) / 60));
+        store.pomosDone += 1; store.focusMinutes += mins; store.xp += 25;
+        store.lastActivityDate = localTodayStr();
+        store.forestLog.unshift({ id: 'tr_' + Date.now(), date: localTodayStr(), min: mins, ico: meta.treeIco || '🌲', name: meta.treeName || '青松', subj: meta.subj || ui.focusSubj, alive: true });
+        store.forestLog = store.forestLog.slice(0, 60);
+        recordHistory(mins, 1);
+        touchLastPlayed();
+        ui.deskMode = false;
+        ui.showEyeBreakPrompt = true; ui.eye20Sec = 20;
+        saveStore();
+        showToast(`🌳 成功种下 1 棵「${meta.treeName || '青松'}」！+25 XP！快开启 20 秒远眺护眼！`);
+      } else if (meta.presetId === 'eye') {
+        store.eyeBreaksDone += 1; store.xp += 5; store.lastActivityDate = localTodayStr();
+        ui.deskMode = false;
+        saveStore(); showToast('👁️ 5 分钟护眼放松完成！+5 XP！');
+      } else {
+        ui.deskMode = false;
+        saveStore();
+        showToast('⚡ 30 秒种树体验完成！正式学习选 15/20/25 分钟就能收进森林哦！');
+      }
+      render();
     }
 
     function abandonIfElapsed() {
@@ -774,49 +1118,54 @@
         store.forestLog.unshift({ id: 'dead_' + Date.now(), date: localTodayStr(), min: Math.max(1, Math.round((ui.totalSec - ui.remainSec) / 60)), ico: '🪵', name: '枯枝', subj: ui.focusSubj, alive: false });
         store.forestLog = store.forestLog.slice(0, 60);
         saveStore();
-        showToast('🪵 中途放弃留下了一根小枯枝，下次一定要坚持到小树长大哦！');
+        showToast('🪵 中途放弃留下了一根小枯枝，下次坚持到底就能种成大树哦！');
       }
-      clearPomoTimer(); clearEye20Timer(); stopNoise();
-      ui.showEyeBreakPrompt = false;
+      clearPomoTimer(); clearEye20Timer(); stopNoise(); syncActivePomoStorage(false);
+      ui.showEyeBreakPrompt = false; ui.pomoId = '';
     }
 
-    function startPomo() {
+    function startPomo(resumeExisting) {
       if (ui.running) return;
       ui.showEyeBreakPrompt = false; clearEye20Timer();
-      if (ui.remainSec <= 0) ui.remainSec = ui.totalSec;
-      ui.endAt = Date.now() + ui.remainSec * 1000;
+      if (!resumeExisting) {
+        if (ui.remainSec <= 0) ui.remainSec = ui.totalSec;
+        ui.endAt = Date.now() + ui.remainSec * 1000;
+        if (!ui.pomoId) ui.pomoId = 'pomo_' + Date.now();
+        syncActivePomoStorage(true);
+      }
       ui.running = true;
       ui.timerHandle = setInterval(() => {
         ui.remainSec = Math.max(0, Math.ceil((ui.endAt - Date.now()) / 1000));
         updateTimerDomOnly();
         if (ui.remainSec <= 0) {
-          clearPomoTimer(); stopNoise(); playChime();
-          const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[0];
+          const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[1];
           const sp = TREE_SPECIES.find(t => t.id === store.activeTree) || TREE_SPECIES[0];
-          if (preset.isReal) {
-            const mins = Math.round(preset.sec / 60);
-            store.pomosDone += 1; store.focusMinutes += mins; store.xp += 25;
-            store.lastActivityDate = localTodayStr();
-            store.forestLog.unshift({ id: 'tr_' + Date.now(), date: localTodayStr(), min: mins, ico: sp.ico, name: sp.name, subj: ui.focusSubj, alive: true });
-            store.forestLog = store.forestLog.slice(0, 60);
-            recordHistory(mins, 1);
-            touchLastPlayed();
-            ui.showEyeBreakPrompt = true; ui.eye20Sec = 20;
-            saveStore();
-            showToast(`🌳 成功种下 1 棵「${sp.name}」！+25 XP！快开启 20 秒护眼远眺！`);
-          } else if (preset.id === 'eye') {
-            store.eyeBreaksDone += 1; store.xp += 5; store.lastActivityDate = localTodayStr();
-            saveStore(); showToast('👁️ 5 分钟护眼放松完成！+5 XP！');
-          } else {
-            showToast('⚡ 30 秒种树体验完成！正式学习请选择 15/20/25 分钟番茄钟哦！');
-          }
-          render();
+          completeActivePomo({ id: ui.pomoId, isReal: preset.isReal, presetId: preset.id, totalSec: ui.totalSec, subj: ui.focusSubj, treeIco: sp.ico, treeName: sp.name });
         }
       }, 500);
       render();
     }
 
-    // FSRS-inspired DSR single-card scheduler (strictly bounded 1..365 days, zero overflow)
+    function restoreCrossSitePomo() {
+      try {
+        const p = JSON.parse(localStorage.getItem(ACTIVE_POMO_KEY) || 'null');
+        if (!isPlainObj(p) || !p.running || !p.endAt) return;
+        ui.presetId = POMO_PRESETS.some(x => x.id === p.presetId) ? p.presetId : 'g34';
+        ui.totalSec = Number(p.totalSec) || 1200;
+        ui.focusSubj = p.subj || '综合';
+        ui.pomoId = p.id || '';
+        const rem = Math.ceil((p.endAt - Date.now()) / 1000);
+        if (rem <= 0) {
+          ui.remainSec = 0;
+          completeActivePomo(p);
+        } else {
+          ui.remainSec = rem;
+          ui.endAt = p.endAt;
+          startPomo(true);
+        }
+      } catch (_) {}
+    }
+
     function rateFsrsCard(cardId, grade) {
       const card = store.fsrsCards.find(c => c.id === cardId);
       if (!card) return;
@@ -840,13 +1189,10 @@
       }
       card.reps += 1;
       card.dueDate = addDaysLocal(localTodayStr(), nextDays);
-      store.xp += 10;
-      store.lastActivityDate = localTodayStr();
-      recordHistory(0, 1);
-      touchLastPlayed();
-      ui.fsrsFlipped = false;
-      saveStore();
-      showToast(`🧠 FSRS 算法已排期：下次复习在 ${nextDays} 天后（${card.dueDate.slice(5)}）！+10 XP`);
+      store.xp += 10; store.lastActivityDate = localTodayStr();
+      recordHistory(0, 1); touchLastPlayed();
+      ui.fsrsFlipped = false; saveStore();
+      showToast(`🧠 记忆助手已排好：${nextDays} 天后（${card.dueDate.slice(5)}）再考你一次！+10 XP`);
       render();
     }
 
@@ -862,11 +1208,11 @@
               if (store.fsrsCards.some(c => c.id === cid)) return;
               const safeInfo = isPlainObj(info) ? info : {};
               const title = safeInfo.title ? String(safeInfo.title) : qid;
-              const gr = safeInfo.grade ? `${safeInfo.grade}年级错题` : '错题回忆';
+              const gr = safeInfo.grade ? `${safeInfo.grade}年级错题` : '错题记忆';
               store.fsrsCards.unshift({
                 id: cid, subject: gr,
-                front: `【错题回忆】${title} —— 先在脑中说出解题关键与正确答案！`,
-                back: '回到 1–6 年级错题回炉专场实战验证修复，答对可拿双倍 +20 XP！',
+                front: `【错题回忆】${title} —— 先在脑子里说出解题思路和答案！`,
+                back: '回到 1–6 年级错题本再做一遍，答对拿双倍 +20 XP！',
                 href: '/grades/?mode=wrong',
                 stability: 1, difficulty: 6, reps: 0, dueDate: localTodayStr()
               });
@@ -876,11 +1222,10 @@
         }
       } catch (_) {}
       if (added > 0) {
-        ui.fsrsFlipped = false;
-        saveStore();
-        if (!silent) { showToast(`✨ 已把 ${added} 道错题拆成单卡加入 FSRS 主动回忆队列！`); render(); }
+        ui.fsrsFlipped = false; saveStore();
+        if (!silent) { showToast(`✨ 已把 ${added} 道错题做成记忆卡啦！`); render(); }
       } else if (!silent) {
-        showToast('当前错题都已在 FSRS 闪卡队列中啦，也可以在下方自定义添加新闪卡！');
+        showToast('目前的错题都已经在记忆卡里啦，也可以在下面自己录入新卡片！');
       }
     }
 
@@ -899,7 +1244,7 @@
             const rm = isPlainObj(d.reviewMarks) ? Object.entries(d.reviewMarks) : [];
             if (rm.length > 0) {
               const titles = rm.slice(0, 3).map(([id, v]) => (isPlainObj(v) && v.title) ? v.title : id).join('；');
-              items.push({ sourceKey: `g16_review_${rm.map(([id]) => id).sort().join(',')}`, subject: '1–6年级易错标记', label: `1–6 年级待复习标记 (${rm.length} 题)`, topic: `1–6年级重点复盘：${titles}`, href: '/grades/?mode=review' });
+              items.push({ sourceKey: `g16_review_${rm.map(([id]) => id).sort().join(',')}`, subject: '1–6年级易错标记', label: `1–6 年级待复习 (${rm.length} 题)`, topic: `1–6年级重点复盘：${titles}`, href: '/grades/?mode=review' });
             }
           }
         }
@@ -925,9 +1270,44 @@
       return due;
     }
 
+    function renderDeskOverlay() {
+      const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
+      const doneGoals = store.activeGoals.filter(g => g.done).length;
+      return `
+        <div class="desk-overlay" role="dialog" aria-label="极简桌面陪学大屏">
+          <div class="desk-card">
+            <div style="font-size:13px;font-weight:900;color:#6EE7B7;letter-spacing:1px;">📺 极简桌面陪学模式 · 正在专注「${esc(ui.focusSubj)}」</div>
+            <div style="margin:14px 0 4px;">
+              <span id="desk-tree-ico" class="pomo-tree-live ${ui.wateredPulse ? 'watered' : (ui.running ? 'sway' : '')}" style="font-size:74px;">${treeStageIcon(pct)}</span>
+            </div>
+            <div class="desk-clock" id="desk-clock-val">${formatMMSS(ui.remainSec)}</div>
+            <div style="font-size:13.5px;color:#CBD5E1;font-weight:700;">${ui.running ? '🌱 专心写纸质作业，每写完一项点一下勾给小树浇水！' : '⏸ 已暂停，准备好随时继续！'}</div>
+
+            <div class="desk-goals">
+              <div style="font-size:12.5px;font-weight:900;color:#FDE047;margin-bottom:6px;">📝 本轮小目标（已完成 ${doneGoals}/${store.activeGoals.length} · 勾选即可给小树浇水 💧）：</div>
+              ${store.activeGoals.length === 0 ? '<div style="font-size:13px;color:#94A3B8;">暂未写小目标，专心完成当前作业就行啦！</div>' : store.activeGoals.map(g => `
+                <label class="desk-goal-item ${g.done ? 'done' : ''}">
+                  <input type="checkbox" data-toggle-goal="${esc(g.id)}" ${g.done ? 'checked' : ''} />
+                  <span>${esc(g.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+              ${ui.running
+                ? `<button type="button" class="btn amber" id="desk-pause">⏸ 暂停</button>`
+                : `<button type="button" class="btn" id="desk-start">▶ 继续种树</button>`}
+              <button type="button" class="btn ${ui.noiseOn ? 'blue' : 'ghost'}" id="desk-noise">${ui.noiseOn ? '🌧️ 微雨声：开' : '🎧 开微雨声'}</button>
+              <button type="button" class="btn ghost" id="desk-exit">✕ 退出大屏</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderPomoTab() {
-      const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[0];
-      const circ = 2 * Math.PI * 106;
+      const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[1];
+      const circ = 2 * Math.PI * 112;
       const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
       const isPausedMid = !ui.running && ui.remainSec < ui.totalSec && ui.remainSec > 0;
       const coins = getPortalCoins();
@@ -935,8 +1315,8 @@
       return `
         <div class="grid-2">
           <section class="card">
-            <h2>🌲 Forest 专注森林 &amp; 分龄番茄钟</h2>
-            <p class="card-sub">专注种树不走神：倒计时同步生长 4 阶段小树，提前放弃会留下枯枝哦！可用首页金币解锁稀有树种！</p>
+            <h2>🌲 种树专心写作业（支持边闯关边种树！）</h2>
+            <p class="card-sub">不再傻盯着倒计时！既可以<b>带着小树去各学科边学边种</b>，也可以开<b>极简大屏</b>立在桌边陪写纸质作业！</p>
             <div class="chip-row">
               ${POMO_PRESETS.map(p => `<button type="button" class="chip ${ui.presetId === p.id ? 'active' : ''}" aria-pressed="${ui.presetId === p.id}" data-preset="${p.id}">${esc(p.label)}</button>`).join('')}
             </div>
@@ -947,42 +1327,77 @@
 
             <div class="pomo-stage">
               <div class="ring-box">
-                <svg class="ring-svg" viewBox="0 0 244 244" aria-label="番茄钟进度环">
-                  <circle cx="122" cy="122" r="106" fill="none" stroke="#E2E8F0" stroke-width="14"></circle>
-                  <circle id="pomo-ring-fg" cx="122" cy="122" r="106" fill="none" stroke="#0F766E" stroke-width="14" stroke-linecap="round"
+                <svg class="ring-svg" viewBox="0 0 256 256" aria-label="种树专注进度环">
+                  <circle cx="128" cy="128" r="112" fill="none" stroke="rgba(15,118,110,0.16)" stroke-width="14"></circle>
+                  <circle id="pomo-ring-fg" cx="128" cy="128" r="112" fill="none" stroke="#0F766E" stroke-width="14" stroke-linecap="round"
                     stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${(circ * (1 - pct)).toFixed(2)}"></circle>
                 </svg>
                 <div class="ring-center">
-                  <div id="pomo-tree-ico" style="font-size:48px;line-height:1;margin-bottom:4px;">${treeStageIcon(pct)}</div>
+                  <div id="pomo-tree-ico" class="pomo-tree-live ${ui.wateredPulse ? 'watered' : (ui.running ? 'sway' : '')}">${treeStageIcon(pct)}</div>
                   <div class="pomo-time" id="pomo-time-val">${formatMMSS(ui.remainSec)}</div>
-                  <div class="pomo-label">${ui.running ? '🌱 小树正在茁壮成长...' : (isPausedMid ? '⏸ 已暂停' : '🌰 选棵树种起跑吧')}</div>
+                  <div class="pomo-label">${ui.running ? '🌱 小树生长中...' : (isPausedMid ? '⏸ 已暂停' : '🌰 选好时长出发吧')}</div>
                 </div>
               </div>
 
-              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
                 ${ui.running
                   ? `<button type="button" class="btn amber" id="btn-pomo-pause">⏸ 暂停</button>`
-                  : `<button type="button" class="btn" id="btn-pomo-start">${isPausedMid ? '▶ 继续专注' : '▶ 开始种树专注'}</button>`}
-                <button type="button" class="btn ghost" id="btn-pomo-reset">↺ 重置</button>
-                <button type="button" class="btn ${ui.noiseOn ? 'blue' : 'ghost'}" aria-pressed="${ui.noiseOn}" id="btn-pomo-noise">${ui.noiseOn ? '🌧️ 森林微雨：开' : '🎧 专注微雨声'}</button>
+                  : `<button type="button" class="btn" id="btn-pomo-start">${isPausedMid ? '▶ 继续种树' : '▶ 开始种树专注'}</button>`}
+                <button type="button" class="btn purple" id="btn-desk-mode">📺 极简桌面大屏</button>
+                <button type="button" class="btn ${ui.noiseOn ? 'blue' : 'ghost'}" aria-pressed="${ui.noiseOn}" id="btn-pomo-noise">${ui.noiseOn ? '🌧️ 微雨声：开' : '🎧 微雨白噪音'}</button>
+                <button type="button" class="btn ghost sm" id="btn-pomo-reset">↺ 重置</button>
               </div>
 
               ${ui.showEyeBreakPrompt ? `
                 <div class="eye-break-prompt">
-                  <div style="font-size:16px;font-weight:900;margin-bottom:6px;">🌿 树苗种成啦！立刻保护明亮双眼</div>
+                  <div style="font-size:16px;font-weight:900;margin-bottom:6px;">🌿 大树种成啦！现在保护明亮双眼</div>
                   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
                     ${ui.eye20Running
                       ? `<span class="btn sm blue">👁️ 远眺倒计时 <strong id="eye20-sec">${ui.eye20Sec}</strong> 秒...</span>`
-                      : `<button type="button" class="btn sm" id="btn-start-eye20">👁️ 开启 20 秒远眺倒计时 (+5 XP)</button>`}
+                      : `<button type="button" class="btn sm" id="btn-start-eye20">👁️ 开启 20 秒远眺护眼 (+5 XP)</button>`}
                     <button type="button" class="btn sm amber" id="btn-switch-eye5">切到 5 分钟护眼操</button>
                   </div>
                 </div>
               ` : ''}
+
+              <!-- Cross-Site Launchpad: Take the Growing Tree to Any Subject App! -->
+              <div class="launch-box">
+                <div style="font-weight:900;font-size:14px;color:#0C4A6E;">🚀 玩法一：带着小树去全站学习（顶部全程倒计时 + 到点自动护眼！）</div>
+                <div style="font-size:12px;font-weight:700;color:var(--sub);margin-top:2px;">点任意学科直接开跑并跳过去做题，小树会在顶部导航栏一直陪你长大！</div>
+                <div class="launch-grid">
+                  ${STUDY_DESTS.map((d, i) => `
+                    <a class="launch-btn" href="${esc(d.href)}" data-launch-study="${i}">
+                      <span style="font-size:24px;">${d.icon}</span>
+                      <span><div style="line-height:1.2;">${esc(d.title)}</div><div style="font-size:11px;color:var(--sub);font-weight:700;">${esc(d.sub)}</div></span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           </section>
 
           <section class="card">
-            <h2>🌳 我的专注森林图鉴 &amp; 树种商店（可用金币：🪙 ${coins}）</h2>
+            <!-- Mini-Goal Watering Panel for Paper Homework -->
+            <div class="goal-box">
+              <div style="font-weight:900;font-size:15px;color:#92400E;">📝 玩法二：写纸质作业小目标（写完一项打勾 = 给小树浇水 💧！）</div>
+              <div class="chip-row" style="margin:8px 0 0;">
+                ${QUICK_GOALS.map((g, i) => `<button type="button" class="chip" style="min-height:36px;padding:4px 10px;font-size:12px;" data-quick-goal="${i}">${esc(g)}</button>`).join('')}
+              </div>
+              <div class="goal-row">
+                <input id="goal-inp" class="inp" style="min-height:42px;font-size:14px;" type="text" placeholder="自己写本轮作业目标，如：背完《古诗三首》..." value="${esc(ui.goalInput)}" />
+                <button type="button" class="btn sm amber" id="btn-add-goal">➕ 添加</button>
+              </div>
+              <div class="goal-list">
+                ${store.activeGoals.length === 0 ? '<div style="font-size:12.5px;color:#92400E;font-weight:700;">点上面快捷按钮或输入 1–3 个小目标，然后点左侧「📺 极简桌面大屏」立在书桌边吧！</div>' : store.activeGoals.map(g => `
+                  <div class="goal-item ${g.done ? 'done' : ''}">
+                    <label><input type="checkbox" data-toggle-goal="${esc(g.id)}" ${g.done ? 'checked' : ''} /><span>${esc(g.text)}</span></label>
+                    <button type="button" class="btn sm ghost icon-only" style="min-width:36px;min-height:36px;padding:4px;" data-del-goal="${esc(g.id)}" aria-label="删除目标">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <h2>🌳 我的专注森林 &amp; 树种商店（可用金币：🪙 ${coins}）</h2>
             <p class="card-sub">${esc(preset.note)}</p>
             <div class="chip-row">
               ${TREE_SPECIES.map(sp => {
@@ -993,7 +1408,7 @@
             </div>
 
             <div class="forest-grid" style="margin-bottom:14px;">
-              ${store.forestLog.length === 0 ? `<div style="grid-column:1/-1;text-align:center;align-self:center;font-weight:800;color:#065F46;">🌱 完成你的第一颗正式番茄钟，种下第一棵专属大树吧！</div>` : store.forestLog.slice(0, 12).map(t => `
+              ${store.forestLog.length === 0 ? `<div style="grid-column:1/-1;text-align:center;align-self:center;font-weight:800;color:#065F46;">🌱 完成第一轮正式专注，收获你的第一棵专属大树吧！</div>` : store.forestLog.slice(0, 12).map(t => `
                 <div class="tree-slot ${t.alive ? '' : 'dead'}">
                   <div style="font-size:28px;line-height:1.1;">${t.alive ? esc(t.ico) : '🪵'}</div>
                   <div>${esc(t.subj || '专注')} ${Math.floor(Number(t.min) || 0)}m</div>
@@ -1004,8 +1419,8 @@
             ${store.forestLog.length > 12 ? `<div style="font-size:12.5px;color:var(--sub);font-weight:800;margin-bottom:10px;">🌳 森林总记录：共 ${store.forestLog.length} 株（上方展示最近 12 株）</div>` : ''}
 
             <div class="eyecare-box">
-              <strong>🌿 20-20-20 护眼 3 步操：</strong>每轮结束望向 6 米外远处 20 秒 + 缓慢眨眼 10 次 + 喝温水！<br/>
-              🏆 累计正式番茄 <b>${store.pomosDone}</b> 棵 · 高质量专注 <b>${store.focusMinutes}</b> 分钟 · 护眼打卡 <b>${store.eyeBreaksDone}</b> 次！
+              <strong>🌿 护眼 3 步小口诀：</strong>每轮结束望向 6 米外远处 20 秒 + 缓慢眨眼 10 次 + 喝口温水！<br/>
+              🏆 累计种成大树 <b>${store.pomosDone}</b> 棵 · 高质量专注 <b>${store.focusMinutes}</b> 分钟 · 护眼打卡 <b>${store.eyeBreaksDone}</b> 次！
             </div>
           </section>
         </div>
@@ -1021,59 +1436,59 @@
       return `
         <section class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <h2 style="margin:0;">🃏 Anki / FSRS 单卡主动回忆队列（今日到期 ${dueCards.length} 张 / 共 ${store.fsrsCards.length} 张）</h2>
-            <button type="button" class="btn sm amber" id="btn-sync-fsrs">🔗 从错题本一键拆入闪卡</button>
+            <h2 style="margin:0;">🃏 错题翻翻记忆卡（今天要复习 ${dueCards.length} 张 / 共 ${store.fsrsCards.length} 张）</h2>
+            <button type="button" class="btn sm amber" id="btn-sync-fsrs">🔗 从错题本一键导入</button>
           </div>
-          <p class="card-sub">比固定日程更聪明！每道错题独立成卡：先在脑中回想 → 翻看答案 → 按掌握度自评，FSRS 算法自动加密难题、放宽秒懂题！</p>
+          <p class="card-sub">专治“今天会了、过三天又忘”！先看题目自己想 → 翻看答案 → 诚实点掌握程度，系统会自动决定几天后再考你（忘了明天马上考，秒懂就很久再考）！</p>
 
           ${curCard ? `
             <div class="fsrs-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span style="font-size:12.5px;font-weight:900;color:#0369A1;">[${esc(curCard.subject)}] · 已复习 ${curCard.reps} 次 · 记忆稳定度 ${curCard.stability} 天</span>
-                <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(curCard.id)}" aria-label="删除当前闪卡">🗑️</button>
+                <span style="font-size:12.5px;font-weight:900;color:#0369A1;">[${esc(curCard.subject)}] · 已复习 ${curCard.reps} 次 · 当前记忆牢度：约 ${curCard.stability} 天</span>
+                <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(curCard.id)}" aria-label="删除当前记忆卡">🗑️</button>
               </div>
               <div style="font-size:18px;font-weight:900;margin-bottom:14px;">${esc(curCard.front)}</div>
               ${!ui.fsrsFlipped ? `
                 <button type="button" class="btn blue" id="btn-fsrs-flip">👁️ 我想好了，翻看答案！</button>
               ` : `
                 <div style="padding:12px 15px;border-radius:14px;background:#DCFCE7;border:1.5px solid #047857;color:#064E3B;font-size:15.5px;font-weight:800;margin-bottom:10px;">
-                  <div>💡 参考解析：${esc(curCard.back)}</div>
-                  ${curCard.href ? `<div style="margin-top:8px;"><a class="btn sm blue" href="${esc(curCard.href)}">🎯 去错题本实战修复 →</a></div>` : ''}
+                  <div>💡 参考答案：${esc(curCard.back)}</div>
+                  ${curCard.href ? `<div style="margin-top:8px;"><a class="btn sm blue" href="${esc(curCard.href)}">🎯 去原题再练一次 →</a></div>` : ''}
                 </div>
-                <div style="font-size:13px;font-weight:900;color:var(--sub);">刚才你想起来了吗？如实自评（FSRS 自动排期）：</div>
+                <div style="font-size:13px;font-weight:900;color:var(--sub);">刚才自己想出来了吗？点一个按钮，系统自动安排下次复习日期：</div>
                 <div class="fsrs-btns">
-                  <button type="button" class="btn rose" data-frate="1">😵 忘了 (1天后)</button>
-                  <button type="button" class="btn amber" data-frate="2">🤔 模糊 (加密)</button>
-                  <button type="button" class="btn" data-frate="3">🙂 稳了 (延长)</button>
-                  <button type="button" class="btn blue" data-frate="4">⚡ 秒懂 (长间隔)</button>
+                  <button type="button" class="btn rose" data-frate="1">😵 忘了 (明天再考)</button>
+                  <button type="button" class="btn amber" data-frate="2">🤔 模糊 (尽快复查)</button>
+                  <button type="button" class="btn" data-frate="3">🙂 稳了 (过几天考)</button>
+                  <button type="button" class="btn blue" data-frate="4">⚡ 秒懂 (很久再考)</button>
                 </div>
               `}
             </div>
           ` : `
             <div style="text-align:center;padding:20px;border-radius:18px;background:#ECFDF5;border:2px solid #047857;color:#064E3B;font-weight:900;margin-bottom:14px;">
-              🎉 太赞了！今日到期的 FSRS 主动回忆闪卡全部清空！
+              🎉 太赞了！今天到期的错题记忆卡全部清空啦！
             </div>
           `}
 
           <div class="grid-3" style="align-items:end;margin-top:8px;">
-            <div class="field" style="margin:0;"><label for="fc-subj">学科分类</label><select id="fc-subj" class="sel">${['语文','数学','英语','编程','自建闪卡'].map(s => `<option value="${s}" ${ui.fsrsSubjIn === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-            <div class="field" style="margin:0;"><label for="fc-front">自建闪卡 · 正面问题</label><input id="fc-front" class="inp" type="text" placeholder="如：三角形面积公式反求高要先做什么？" value="${esc(ui.fsrsFrontIn)}" /></div>
-            <div class="field" style="margin:0;"><label for="fc-back">自建闪卡 · 背面答案</label><input id="fc-back" class="inp" type="text" placeholder="如：先乘 2 再除以底（h = 2S ÷ a）" value="${esc(ui.fsrsBackIn)}" /></div>
+            <div class="field" style="margin:0;"><label for="fc-subj">学科分类</label><select id="fc-subj" class="sel">${['语文','数学','英语','编程','自建卡片'].map(s => `<option value="${s}" ${ui.fsrsSubjIn === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div class="field" style="margin:0;"><label for="fc-front">自己添卡片 · 正面问题</label><input id="fc-front" class="inp" type="text" placeholder="如：三角形已知面积求高要先做什么？" value="${esc(ui.fsrsFrontIn)}" /></div>
+            <div class="field" style="margin:0;"><label for="fc-back">自己添卡片 · 背面答案</label><input id="fc-back" class="inp" type="text" placeholder="如：先乘 2 再除以底（h = 2S ÷ a）" value="${esc(ui.fsrsBackIn)}" /></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            <button type="button" class="btn blue" id="btn-add-fc">➕ 加入 FSRS 闪卡</button>
-            <button type="button" class="btn sm ghost" id="btn-toggle-fclist">${ui.showAllCards ? '收起全部闪卡清单 ▲' : `🗂️ 管理全部闪卡 (${store.fsrsCards.length}张) ▼`}</button>
+            <button type="button" class="btn blue" id="btn-add-fc">➕ 加入错题记忆卡</button>
+            <button type="button" class="btn sm ghost" id="btn-toggle-fclist">${ui.showAllCards ? '收起全部卡片清单 ▲' : `🗂️ 管理全部卡片 (${store.fsrsCards.length}张) ▼`}</button>
           </div>
           ${ui.showAllCards ? `
             <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
-              ${store.fsrsCards.length === 0 ? '<div style="color:var(--sub);font-weight:700;">暂无闪卡</div>' : store.fsrsCards.map(c => `
+              ${store.fsrsCards.length === 0 ? '<div style="color:var(--sub);font-weight:700;">暂无卡片</div>' : store.fsrsCards.map(c => `
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);">
                   <div style="min-width:0;flex:1;">
                     <span style="font-size:12px;font-weight:900;color:#0369A1;">[${esc(c.subject)}]</span>
                     <strong style="font-size:13.5px;">${esc(c.front)}</strong>
-                    <div style="font-size:12px;color:var(--sub);">下次到期：${esc(c.dueDate)} · 已复习 ${c.reps} 次</div>
+                    <div style="font-size:12px;color:var(--sub);">下次提醒：${esc(c.dueDate)} · 已复习 ${c.reps} 次</div>
                   </div>
-                  <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(c.id)}" aria-label="删除闪卡">🗑️</button>
+                  <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(c.id)}" aria-label="删除卡片">🗑️</button>
                 </div>
               `).join('')}
             </div>
@@ -1081,10 +1496,11 @@
         </section>
 
         <section class="card">
-          <h2>📅 艾宾浩斯 1-2-4-7-15 天章节日程看板（共 ${store.srsPlans.length} 项）</h2>
+          <h2>📅 5 次科学防遗忘复习表（第 1、2、4、7、15 天提醒 · 共 ${store.srsPlans.length} 项）</h2>
+          <p class="card-sub">学完一个新单元或背完一课生字，填进这里就会自动排好 5 个最佳复习日，到期自动标黄提醒！</p>
           ${candidates.length > 0 ? `
             <div style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <strong style="font-size:13.5px;color:#78350F;">🔗 全站待复习一键导入：</strong>
+              <strong style="font-size:13.5px;color:#78350F;">🔗 全站错题一键导入复习表：</strong>
               ${candidates.map((c, ci) => {
                 const exists = store.srsPlans.some(p => p.sourceKey && p.sourceKey === c.sourceKey);
                 return `<button type="button" class="btn sm ${exists ? 'ghost' : 'amber'}" data-import-cand="${ci}" ${exists ? 'disabled' : ''}>${exists ? '✅ 已导入：' : '✨ '}${esc(c.label)}</button>`;
@@ -1094,10 +1510,10 @@
 
           <div class="grid-3" style="align-items:end;margin-bottom:14px;">
             <div class="field" style="margin:0;"><label for="srs-subj">学科</label><select id="srs-subj" class="sel">${['语文','数学','英语','编程','全科综合'].map(s => `<option value="${s}" ${ui.srsForm.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-            <div class="field" style="margin:0;"><label for="srs-topic">学习主题</label><input id="srs-topic" class="inp" type="text" placeholder="如：Unit 3 单词 / 乘法分配律" value="${esc(ui.srsForm.topic)}" /></div>
-            <div class="field" style="margin:0;"><label for="srs-date">起始日期</label><input id="srs-date" class="inp" type="date" value="${esc(ui.srsForm.startDate)}" /></div>
+            <div class="field" style="margin:0;"><label for="srs-topic">刚学完的内容</label><input id="srs-topic" class="inp" type="text" placeholder="如：Unit 3 单词 / 乘法分配律" value="${esc(ui.srsForm.topic)}" /></div>
+            <div class="field" style="margin:0;"><label for="srs-date">学习日期</label><input id="srs-date" class="inp" type="date" value="${esc(ui.srsForm.startDate)}" /></div>
           </div>
-          <button type="button" class="btn blue" id="btn-add-srs" style="margin-bottom:14px;">➕ 生成 5 节点艾宾浩斯计划</button>
+          <button type="button" class="btn blue" id="btn-add-srs" style="margin-bottom:14px;">➕ 生成 5 次防遗忘复习表</button>
 
           ${store.srsPlans.map(plan => `
             <div class="srs-plan">
@@ -1105,7 +1521,7 @@
                 <div>
                   <span style="padding:2px 9px;border-radius:999px;background:#E0F2FE;color:#0369A1;font-size:12px;font-weight:900;margin-right:6px;">${esc(plan.subject)}</span>
                   <strong>${esc(plan.topic)}</strong>
-                  <span style="font-size:12px;color:var(--muted);margin-left:8px;">起始 ${esc(plan.startDate)} · ${plan.checks.filter(Boolean).length}/5</span>
+                  <span style="font-size:12px;color:var(--muted);margin-left:8px;">起始 ${esc(plan.startDate)} · 已完成 ${plan.checks.filter(Boolean).length}/5</span>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   ${plan.href ? `<a class="btn sm blue" href="${esc(plan.href)}">🎯 去练习 →</a>` : ''}
@@ -1117,7 +1533,7 @@
                 ${SRS_OFFSETS.map((off, idx) => {
                   const td = addDaysLocal(plan.startDate, off.days), ck = !!plan.checks[idx];
                   const cls = ck ? 'srs-node done' : (td === today ? 'srs-node due' : (td < today ? 'srs-node overdue' : 'srs-node'));
-                  return `<button type="button" class="${cls}" aria-pressed="${ck}" data-toggle-srs="${esc(plan.id)}" data-idx="${idx}"><div style="font-size:12px;font-weight:900;">+${off.days}天</div><div style="font-size:14px;font-weight:900;">${esc(td.slice(5))}</div><div style="font-size:11.5px;font-weight:800;">${ck ? '✅ 已巩固' : td === today ? '🔥 今日必复' : td < today ? '⚡ 补复习' : '⏳ 待复习'}</div></button>`;
+                  return `<button type="button" class="${cls}" aria-pressed="${ck}" data-toggle-srs="${esc(plan.id)}" data-idx="${idx}"><div style="font-size:12px;font-weight:900;">${esc(off.label)}</div><div style="font-size:14px;font-weight:900;">${esc(td.slice(5))}</div><div style="font-size:11.5px;font-weight:800;">${ck ? '✅ 已巩固' : td === today ? '🔥 今天复习' : td < today ? '⚡ 补打卡' : '⏳ 未到期'}</div></button>`;
                 }).join('')}
               </div>
             </div>
@@ -1132,11 +1548,11 @@
       return `
         <div class="grid-2">
           <section class="card feynman-form-col">
-            <h2>🎤 费曼「我是小老师」讲题黑板</h2>
-            <p class="card-sub">以教代学：能给低年级小朋友讲清楚，才说明 100% 彻底掌握！</p>
+            <h2>🎤 「我是小老师」讲题领奖状</h2>
+            <p class="card-sub">检验孩子“真懂还是假懂”的绝招：能用自己的大白话把刚学会的题讲给爸妈或玩偶听，就发一张金色小老师奖状！</p>
             <div class="chip-row">
-              <button type="button" class="chip ${!ui.oralMode ? 'active' : ''}" id="btn-mode-write">✍️ 3–6年级 · 书面精讲</button>
-              <button type="button" class="chip ${ui.oralMode ? 'active' : ''}" id="btn-mode-oral">🗣️ 1–2年级 · 免打字口述</button>
+              <button type="button" class="chip ${!ui.oralMode ? 'active' : ''}" id="btn-mode-write">✍️ 3–6年级 · 写思路讲题</button>
+              <button type="button" class="chip ${ui.oralMode ? 'active' : ''}" id="btn-mode-oral">🗣️ 1–2年级 · 免打字大声讲</button>
             </div>
             <div class="chip-row">
               ${FEYNMAN_SAMPLES.map((s, idx) => `<button type="button" class="chip" data-fsample="${idx}">${esc(s.grade)} · ${esc(s.topic.slice(0, 12))}…</button>`).join('')}
@@ -1145,42 +1561,42 @@
               <div class="field"><label for="f-grade">年级</label><select id="f-grade" class="sel">${['一年级','二年级','三年级','四年级','五年级','六年级'].map(g => `<option value="${g}" ${f.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
               <div class="field"><label for="f-subj">学科</label><select id="f-subj" class="sel">${['语文','数学','英语','编程'].map(s => `<option value="${s}" ${f.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
             </div>
-            <div class="field"><label for="f-topic">第 1 步 · 讲题主题：</label><input id="f-topic" class="inp" type="text" placeholder="今天我要讲的知识点或错题..." value="${esc(f.topic)}" /></div>
+            <div class="field"><label for="f-topic">第 1 步 · 我今天要讲的题或知识点：</label><input id="f-topic" class="inp" type="text" placeholder="如：为什么 There will be 不能写成 have？" value="${esc(f.topic)}" /></div>
             ${ui.oralMode ? `
               <div class="oral-panel">
-                <div style="font-weight:900;font-size:15px;color:#78350F;margin-bottom:8px;">🗣️ 挑一位小听众，大声讲 30 秒即可领证！</div>
+                <div style="font-weight:900;font-size:15px;color:#78350F;margin-bottom:8px;">🗣️ 挑一位听众，大声讲 30 秒就能领金色奖状！</div>
                 <div class="chip-row">${ORAL_AUDIENCES.map(a => `<button type="button" class="chip ${ui.oralAudience === a ? 'active' : ''}" data-oral-aud="${esc(a)}">${esc(a)}</button>`).join('')}</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                  <button type="button" class="btn sm ${ui.oralRunning ? 'rose' : 'blue'}" id="btn-oral-timer">${ui.oralRunning ? `⏸ 正在开讲 (<span id="oral-sec-val">${ui.oralSec}</span>秒)` : '🎙️ 开始 30 秒开讲计时'}</button>
+                  <button type="button" class="btn sm ${ui.oralRunning ? 'rose' : 'blue'}" id="btn-oral-timer">${ui.oralRunning ? `⏸ 正在开讲 (<span id="oral-sec-val">${ui.oralSec}</span>秒)` : '🎙️ 开始 30 秒小老师开讲'}</button>
                   <button type="button" class="btn sm ghost" id="btn-oral-reset">↺ 重置</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
                   ${ORAL_STEPS.map(st => `<label class="habit-item ${ui.oralChecks[st.id] ? 'checked' : ''}"><input type="checkbox" data-oral-step="${st.id}" ${ui.oralChecks[st.id] ? 'checked' : ''} /><span>${esc(st.text)}</span></label>`).join('')}
                 </div>
-                <div class="field" style="margin:0;"><label for="f-mnemonic">可选 · 写一句口诀留念：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
+                <div class="field" style="margin:0;"><label for="f-mnemonic">可选 · 写一句防错口诀留念：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
               </div>
-              <button type="button" class="btn amber" id="btn-save-feynman">🏅 完成口述（已勾 <span id="oral-cnt-val">${oralDoneCnt}</span>/3）颁发认证卡 (+30 XP)</button>
+              <button type="button" class="btn amber" id="btn-save-feynman">🏅 讲完啦（已勾 <span id="oral-cnt-val">${oralDoneCnt}</span>/3）领取金色奖状 (+30 XP)</button>
             ` : `
-              <div class="field"><label for="f-explain">第 2 步 · 大白话讲解（至少 8 字）：</label><textarea id="f-explain" class="txt" placeholder="像讲故事一样写出思路...">${esc(f.explain)}</textarea></div>
-              <div class="field"><label for="f-gap">第 3 步 · 自查卡壳点：</label><input id="f-gap" class="inp" type="text" value="${esc(f.gap)}" /></div>
-              <div class="field"><label for="f-mnemonic">第 4 步 · 一句学霸口诀：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
-              <button type="button" class="btn amber" id="btn-save-feynman">🏅 颁发「费曼小老师认证卡」(+30 XP)</button>
+              <div class="field"><label for="f-explain">第 2 步 · 用大白话讲明白（至少 8 字）：</label><textarea id="f-explain" class="txt" placeholder="想象你在教比你小两岁的弟弟妹妹...">${esc(f.explain)}</textarea></div>
+              <div class="field"><label for="f-gap">第 3 步 · 哪里最容易卡壳/出错？</label><input id="f-gap" class="inp" type="text" value="${esc(f.gap)}" /></div>
+              <div class="field"><label for="f-mnemonic">第 4 步 · 一句防错小口诀：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
+              <button type="button" class="btn amber" id="btn-save-feynman">🏅 颁发「金牌小老师奖状」(+30 XP)</button>
             `}
           </section>
 
           <section class="card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-              <h2 style="margin:0;">🏅 我的小老师讲题荣誉墙（${store.feynmanLogs.length} 讲）</h2>
-              ${store.feynmanLogs.length > 0 ? `<button type="button" class="btn sm blue no-print" id="btn-print-certs">🖨️ 打印认证卡</button>` : ''}
+              <h2 style="margin:0;">🏅 我的金牌小老师奖状墙（${store.feynmanLogs.length} 张）</h2>
+              ${store.feynmanLogs.length > 0 ? `<button type="button" class="btn sm blue no-print" id="btn-print-certs">🖨️ 打印奖状</button>` : ''}
             </div>
-            ${store.feynmanLogs.length === 0 ? `<div style="text-align:center;padding:28px;color:var(--sub);font-weight:800;">🎓 完成左侧费曼讲题，解锁你的第一张金色认证卡！</div>` : store.feynmanLogs.map(item => `
+            ${store.feynmanLogs.length === 0 ? `<div style="text-align:center;padding:28px;color:var(--sub);font-weight:800;">🎓 在左边当一次小老师讲一道题，就能点亮你的第一张金色奖状！</div>` : store.feynmanLogs.map(item => `
               <div class="cert-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-                  <div><span class="cert-seal">🎓 费曼小老师 · ${esc(item.grade)} ${esc(item.subject)}${item.oral ? ' · 口述通关' : ''}</span><div style="font-size:16px;font-weight:900;margin-bottom:6px;">${esc(item.topic)}</div></div>
-                  <button type="button" class="btn sm ghost icon-only no-print" aria-label="删除认证卡" data-del-feynman="${esc(item.id)}">✕</button>
+                  <div><span class="cert-seal">🎓 金牌小老师 · ${esc(item.grade)} ${esc(item.subject)}${item.oral ? ' · 大声讲通关' : ''}</span><div style="font-size:16px;font-weight:900;margin-bottom:6px;">${esc(item.topic)}</div></div>
+                  <button type="button" class="btn sm ghost icon-only no-print" aria-label="删除奖状" data-del-feynman="${esc(item.id)}">✕</button>
                 </div>
-                <div style="font-size:14px;margin-bottom:6px;"><b>🗣️ 精讲记录：</b>${esc(item.explain)}</div>
-                ${item.gap ? `<div style="font-size:13.5px;color:#9A3412;"><b>🔍 卡壳自查：</b>${esc(item.gap)}</div>` : ''}
+                <div style="font-size:14px;margin-bottom:6px;"><b>🗣️ 讲题记录：</b>${esc(item.explain)}</div>
+                ${item.gap ? `<div style="font-size:13.5px;color:#9A3412;"><b>🔍 易错提醒：</b>${esc(item.gap)}</div>` : ''}
                 ${item.mnemonic ? `<div style="font-size:13.5px;font-weight:900;color:#92400E;background:rgba(255,255,255,0.75);padding:6px 10px;border-radius:10px;margin-top:6px;">💎 口诀：${esc(item.mnemonic)}</div>` : ''}
               </div>
             `).join('')}
@@ -1203,9 +1619,9 @@
 
       return `
         <section class="card">
-          <h2>🟩 90 天专注与习惯成长热力图（近 90 天活跃 ${activeDays} 天）</h2>
-          <p class="card-sub">借鉴番茄 ToDo 长期可视激励：每一次种树、FSRS 刷卡、费曼讲题与习惯打卡都会点亮一颗绿色星格，坚持的力量看得见！</p>
-          <div class="hm-grid" aria-label="近 90 天学习热力图">
+          <h2>🟩 90 天坚持打卡墙（近 90 天累计活跃 ${activeDays} 天）</h2>
+          <p class="card-sub">每天在全站种树专注、刷记忆卡、小老师讲题或做学科闯关，都会自动点亮一格绿叶，坚持越多颜色越深！</p>
+          <div class="hm-grid" aria-label="近 90 天学习坚持打卡墙">
             ${days90.map(d => {
               const hd = isPlainObj(hist[d]) ? hist[d] : {};
               const focusMin = Math.max(0, Math.floor(Number(hd.focusMin) || 0));
@@ -1213,28 +1629,28 @@
               const hbCnt = store.habitChecksByDate[d] ? Object.values(store.habitChecksByDate[d]).filter(Boolean).length : 0;
               const score = focusMin / 10 + acts + hbCnt * 0.5;
               const cls = score >= 4 ? 'hm-cell l3' : score >= 2 ? 'hm-cell l2' : score > 0 ? 'hm-cell l1' : 'hm-cell';
-              return `<div class="${cls}" title="${esc(d)}：专注 ${focusMin} 分 · 活动 ${acts} 次 · 打卡 ${hbCnt} 项"></div>`;
+              return `<div class="${cls}" title="${esc(d)}：专注 ${focusMin} 分 · 练习 ${acts} 次 · 好习惯 ${hbCnt} 项"></div>`;
             }).join('')}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--sub);font-weight:800;">
             <span>${esc(days90[0])} → ${esc(days90[days90.length - 1])}</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;">浅到深：<span class="hm-cell" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l1" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l2" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l3" style="width:12px;height:12px;display:inline-block;"></span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">坚持越多越深：<span class="hm-cell" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l1" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l2" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l3" style="width:12px;height:12px;display:inline-block;"></span></span>
           </div>
         </section>
 
         <section class="card">
-          <h2>🗺️ 小学 1–6 年级分龄成长路线图</h2>
+          <h2>🗺️ 1–6 年级分龄学习与家长陪伴指南</h2>
           <div class="grid-3">
-            <div class="stage-card" style="border-color:#047857;"><span class="stage-pill" style="background:#047857;">🌱 1–2 年级 · 启蒙期</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 15 分钟森林种树 + 护眼远眺</li><li>十格阵/时钟 + 拼音磁吸/田字格描红 + 图标积木</li><li>家长角色：<b>温柔教练</b></li></ul></div>
-            <div class="stage-card" style="border-color:#0369A1;"><span class="stage-pill" style="background:#0369A1;">🌳 3–4 年级 · 分水岭</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 20 分钟番茄钟 + FSRS 单卡错题消灭</li><li>分数披萨/线段图 + 阅读圈画 + 自动报听写</li><li>家长角色：<b>学习导航员</b></li></ul></div>
-            <div class="stage-card" style="border-color:#B45309;"><span class="stage-pill" style="background:#92400E;">🚀 5–6 年级 · 飞跃期</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 25 分钟深度攻坚 + 费曼讲题认证</li><li>SmartScore 举一反三 + AB 句盲听 + Python 调试</li><li>家长角色：<b>成长合伙人</b></li></ul></div>
+            <div class="stage-card" style="border-color:#047857;"><span class="stage-pill" style="background:#047857;">🌱 1–2 年级 · 习惯启蒙</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 15 分钟种树专注 + 护眼远眺</li><li>十格阵/时钟 + 拼音描红 + 图标积木</li><li>家长角色：<b>温柔鼓励的陪练</b></li></ul></div>
+            <div class="stage-card" style="border-color:#0369A1;"><span class="stage-pill" style="background:#0369A1;">🌳 3–4 年级 · 能力爬坡</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 20 分钟种树 + 错题翻翻记忆卡</li><li>分数披萨/线段图 + 阅读圈画 + 报听写</li><li>家长角色：<b>帮定目标的导航员</b></li></ul></div>
+            <div class="stage-card" style="border-color:#B45309;"><span class="stage-pill" style="background:#92400E;">🚀 5–6 年级 · 自主飞跃</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 25 分钟深度攻坚 + 小老师讲题</li><li>英语听力作文 + 举一反三 + Python 编程</li><li>家长角色：<b>互相尊重的合伙人</b></li></ul></div>
           </div>
         </section>
 
         <section class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <div><h2 style="margin:0;">✅ 今日超级学霸好习惯 12 条自查表（${esc(today)} 已打卡 ${checkedCount}/12）</h2></div>
-            <button type="button" class="btn sm blue no-print" id="btn-print-habits">🖨️ 打印习惯清单</button>
+            <div><h2 style="margin:0;">✅ 每日好习惯 12 条打卡表（${esc(today)} 已完成 ${checkedCount}/12）</h2></div>
+            <button type="button" class="btn sm blue no-print" id="btn-print-habits">🖨️ 打印打卡表</button>
           </div>
           <div class="grid-2">
             ${HABITS.map(h => `<label class="habit-item ${todayHabits[h.id] ? 'checked' : ''}"><input type="checkbox" data-habit="${h.id}" ${todayHabits[h.id] ? 'checked' : ''} /><span><strong style="color:#0369A1;">[${esc(h.band)}]</strong> ${esc(h.text)}</span></label>`).join('')}
@@ -1249,26 +1665,41 @@
       document.getElementById('app').innerHTML = `
         <header class="hero">
           <div>
-            <h1>🧠 超级学霸方法实验室 · Study Methods Lab</h1>
-            <p>Forest 专注种树森林 · Anki/FSRS 单卡错题记忆 · 费曼口述/精讲黑板 · 90 天成长热力图</p>
+            <h1>🧠 超级学霸方法实验室</h1>
+            <p>带着小树跨页去学各科 · 纸质作业极简陪学大屏 · 错题翻翻记忆卡 · 小老师讲题领奖状</p>
             <div class="hero-top-actions no-print">
               <button type="button" class="eye-toggle" aria-pressed="${!!store.eyeCare}" id="btn-eye">${store.eyeCare ? '☀️ 切回晴空亮白' : '🌿 开启护眼暖纸模式'}</button>
+              <button type="button" class="eye-toggle" id="btn-toggle-guide">${store.hideGuide ? '💡 查看 3 步玩法说明' : '🙈 收起玩法说明'}</button>
               ${ui.running && ui.tab !== 'pomo' ? `<button type="button" class="mini-pomo-pill" id="btn-jump-pomo">🌲 种树专注中 <span id="mini-pomo-time">${formatMMSS(ui.remainSec)}</span> →</button>` : ''}
             </div>
           </div>
           <div class="hero-stats">
             <div class="hstat"><div class="hstat-n">🌲 ${store.pomosDone}</div><div class="hstat-l">种成大树</div></div>
-            <div class="hstat"><div class="hstat-n">🃏 ${store.fsrsCards.length}</div><div class="hstat-l">FSRS 闪卡</div></div>
-            <div class="hstat"><div class="hstat-n">🎤 ${store.feynmanLogs.length}</div><div class="hstat-l">费曼讲题</div></div>
-            <div class="hstat"><div class="hstat-n">⚡ ${store.xp}</div><div class="hstat-l">方法 XP</div></div>
+            <div class="hstat"><div class="hstat-n">🃏 ${store.fsrsCards.length}</div><div class="hstat-l">错题记忆卡</div></div>
+            <div class="hstat"><div class="hstat-n">🏅 ${store.feynmanLogs.length}</div><div class="hstat-l">小老师奖状</div></div>
+            <div class="hstat"><div class="hstat-n">⚡ ${store.xp}</div><div class="hstat-l">习惯 XP</div></div>
           </div>
         </header>
 
+        ${!store.hideGuide ? `
+          <section class="guide-banner no-print">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14.5px;color:#92400E;">💡 第一次来？3 句话看懂怎么用（不是干巴巴的纯计时器哦！）</strong>
+              <button type="button" class="btn sm ghost" style="min-height:34px;padding:4px 10px;" id="btn-close-guide">我知道啦 ✕</button>
+            </div>
+            <div class="guide-grid">
+              <div class="guide-step"><b>① 边学边种树（不再干等）</b><span>点下方学科按钮，带着小树去英语/数学/编程页面边学边种；写纸质作业就写几个小目标，开「极简大屏」立桌边，写完打勾给树浇水！</span></div>
+              <div class="guide-step"><b>② 错题做成翻翻记忆卡</b><span>导入错题或手录难题，先想再翻答案。忘了明天自动再考、秒懂很久再考，告别抄题海！</span></div>
+              <div class="guide-step"><b>③ 当小老师讲题 + 打卡墙</b><span>用大白话把难题讲给爸妈或玩偶听，讲明白领金色奖状，每天的坚持自动点亮 90 天打卡墙！</span></div>
+            </div>
+          </section>
+        ` : ''}
+
         <nav class="tab-bar no-print" role="tablist" aria-label="学习方法工具">
-          <button type="button" class="tab-btn ${ui.tab === 'pomo' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'pomo'}" data-tab="pomo">🌲 专注森林番茄钟</button>
-          <button type="button" class="tab-btn ${ui.tab === 'srs' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'srs'}" data-tab="srs"><span>🃏 FSRS &amp; 艾宾浩斯</span>${dueSrs > 0 ? `<span class="due-badge">🔥 ${dueSrs}</span>` : ''}</button>
-          <button type="button" class="tab-btn ${ui.tab === 'feynman' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'feynman'}" data-tab="feynman">🎤 费曼讲题黑板</button>
-          <button type="button" class="tab-btn ${ui.tab === 'roadmap' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'roadmap'}" data-tab="roadmap">🟩 90天热力图 &amp; 路线</button>
+          <button type="button" class="tab-btn ${ui.tab === 'pomo' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'pomo'}" data-tab="pomo">🌲 种树专心写作业</button>
+          <button type="button" class="tab-btn ${ui.tab === 'srs' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'srs'}" data-tab="srs"><span>🃏 错题闪卡防遗忘</span>${dueSrs > 0 ? `<span class="due-badge">🔥 ${dueSrs}</span>` : ''}</button>
+          <button type="button" class="tab-btn ${ui.tab === 'feynman' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'feynman'}" data-tab="feynman">🎤 小老师讲题领奖状</button>
+          <button type="button" class="tab-btn ${ui.tab === 'roadmap' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'roadmap'}" data-tab="roadmap">🟩 90天坚持打卡墙</button>
         </nav>
 
         <main>
@@ -1277,6 +1708,8 @@
           ${ui.tab === 'feynman' ? renderFeynmanTab() : ''}
           ${ui.tab === 'roadmap' ? renderRoadmapTab() : ''}
         </main>
+
+        ${ui.deskMode ? renderDeskOverlay() : ''}
       `;
 
       document.getElementById('btn-eye').addEventListener('click', () => {
@@ -1286,6 +1719,11 @@
         if (btn) { btn.setAttribute('aria-pressed', String(!!store.eyeCare)); btn.textContent = store.eyeCare ? '☀️ 切回晴空亮白' : '🌿 开启护眼暖纸模式'; }
         window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: !!store.eyeCare }));
       });
+      const togG = document.getElementById('btn-toggle-guide');
+      if (togG) togG.addEventListener('click', () => { store.hideGuide = !store.hideGuide; saveStore(); render(); });
+      const clsG = document.getElementById('btn-close-guide');
+      if (clsG) clsG.addEventListener('click', () => { store.hideGuide = true; saveStore(); render(); });
+
       const jp = document.getElementById('btn-jump-pomo');
       if (jp) jp.addEventListener('click', () => { clearOralTimer(); ui.tab = 'pomo'; render(); });
       document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
@@ -1293,30 +1731,94 @@
         ui.tab = b.dataset.tab; render();
       }));
 
+      // Shared goal toggle handler (works both on normal card and inside Desk Overlay!)
+      document.querySelectorAll('[data-toggle-goal]').forEach(cb => cb.addEventListener('change', () => {
+        const g = store.activeGoals.find(x => x.id === cb.dataset.toggleGoal);
+        if (!g) return;
+        g.done = cb.checked;
+        saveStore();
+        if (g.done) {
+          playWaterSound();
+          ui.wateredPulse = true;
+          showToast('💧 完成 1 项小目标！给小树浇了一口魔法水，继续加油！');
+          setTimeout(() => { ui.wateredPulse = false; }, 650);
+        }
+        render();
+      }));
+
+      // Desk mode overlay controls
+      if (ui.deskMode) {
+        const dp = document.getElementById('desk-pause'), ds = document.getElementById('desk-start'), dn = document.getElementById('desk-noise'), de = document.getElementById('desk-exit');
+        if (dp) dp.addEventListener('click', () => { clearPomoTimer(); syncActivePomoStorage(false); render(); });
+        if (ds) ds.addEventListener('click', () => startPomo(false));
+        if (dn) dn.addEventListener('click', toggleNoise);
+        if (de) de.addEventListener('click', () => { ui.deskMode = false; render(); });
+      }
+
       if (ui.tab === 'pomo') {
         document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
           abandonIfElapsed();
           const p = POMO_PRESETS.find(x => x.id === b.dataset.preset);
           if (p) { ui.presetId = p.id; ui.totalSec = p.sec; ui.remainSec = p.sec; render(); }
         }));
-        document.querySelectorAll('[data-fsubj]').forEach(b => b.addEventListener('click', () => { ui.focusSubj = b.dataset.fsubj; render(); }));
+        document.querySelectorAll('[data-fsubj]').forEach(b => b.addEventListener('click', () => {
+          ui.focusSubj = b.dataset.fsubj;
+          if (ui.running) syncActivePomoStorage(true);
+          render();
+        }));
         document.querySelectorAll('[data-tree]').forEach(b => b.addEventListener('click', () => {
           const sp = TREE_SPECIES.find(x => x.id === b.dataset.tree);
           if (!sp) return;
-          if (store.unlockedTrees.includes(sp.id)) { store.activeTree = sp.id; saveStore(); render(); return; }
+          if (store.unlockedTrees.includes(sp.id)) { store.activeTree = sp.id; saveStore(); if (ui.running) syncActivePomoStorage(true); render(); return; }
           if (spendPortalCoins(sp.cost)) {
             store.unlockedTrees.push(sp.id); store.activeTree = sp.id; saveStore();
-            showToast(`🎉 已花费 ${sp.cost} 荣誉金币解锁稀有树种「${sp.name}」！`); render();
-          } else { showToast(`需要 ${sp.cost} 荣誉金币（去首页完成每日微任务领宝箱赚金币吧！）`); }
+            if (ui.running) syncActivePomoStorage(true);
+            showToast(`🎉 已花费 ${sp.cost} 金币解锁稀有树种「${sp.name}」！`); render();
+          } else { showToast(`需要 ${sp.cost} 金币（去首页完成每日微任务领宝箱赚金币吧！）`); }
         }));
-        const sb = document.getElementById('btn-pomo-start'), pb = document.getElementById('btn-pomo-pause'), rb = document.getElementById('btn-pomo-reset'), nb = document.getElementById('btn-pomo-noise');
-        if (sb) sb.addEventListener('click', startPomo);
-        if (pb) pb.addEventListener('click', () => { clearPomoTimer(); render(); });
-        if (rb) rb.addEventListener('click', () => {
-          abandonIfElapsed();
-          ui.remainSec = ui.totalSec; render();
-        });
+        const sb = document.getElementById('btn-pomo-start'), pb = document.getElementById('btn-pomo-pause'), rb = document.getElementById('btn-pomo-reset'), nb = document.getElementById('btn-pomo-noise'), dm = document.getElementById('btn-desk-mode');
+        if (sb) sb.addEventListener('click', () => startPomo(false));
+        if (pb) pb.addEventListener('click', () => { clearPomoTimer(); syncActivePomoStorage(false); render(); });
+        if (rb) rb.addEventListener('click', () => { abandonIfElapsed(); ui.remainSec = ui.totalSec; render(); });
         if (nb) nb.addEventListener('click', toggleNoise);
+        if (dm) dm.addEventListener('click', () => {
+          ui.deskMode = true;
+          if (!ui.running) startPomo(false);
+          else render();
+        });
+
+        // Launch into any subject app WITH the growing tree (native <a href> + synchronous localStorage save!)
+        document.querySelectorAll('[data-launch-study]').forEach(a => a.addEventListener('click', () => {
+          const d = STUDY_DESTS[Number(a.dataset.launchStudy)];
+          if (!d) return;
+          ui.focusSubj = d.subj;
+          if (!ui.running) {
+            if (ui.remainSec <= 0) ui.remainSec = ui.totalSec;
+            ui.endAt = Date.now() + ui.remainSec * 1000;
+            ui.pomoId = 'pomo_' + Date.now();
+          }
+          syncActivePomoStorage(true);
+        }));
+
+        // Mini-goals management
+        const gi = document.getElementById('goal-inp');
+        if (gi) gi.addEventListener('input', e => { ui.goalInput = e.target.value; });
+        const addGoal = (txt) => {
+          const clean = String(txt || '').trim().slice(0, 60);
+          if (!clean) { showToast('先写一个小目标再点添加哦！'); return; }
+          if (store.activeGoals.length >= 6) { showToast('一轮最多放 6 个小目标，专注完成它们吧！'); return; }
+          store.activeGoals.push({ id: 'g_' + Date.now() + Math.random().toString(36).slice(2, 5), text: clean, done: false });
+          ui.goalInput = ''; saveStore(); render();
+        };
+        const agBtn = document.getElementById('btn-add-goal');
+        if (agBtn) agBtn.addEventListener('click', () => addGoal(ui.goalInput));
+        if (gi) gi.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addGoal(ui.goalInput); } });
+        document.querySelectorAll('[data-quick-goal]').forEach(b => b.addEventListener('click', () => addGoal(QUICK_GOALS[Number(b.dataset.quickGoal)])));
+        document.querySelectorAll('[data-del-goal]').forEach(b => b.addEventListener('click', () => {
+          store.activeGoals = store.activeGoals.filter(g => g.id !== b.dataset.delGoal);
+          saveStore(); render();
+        }));
+
         const e20 = document.getElementById('btn-start-eye20');
         if (e20) e20.addEventListener('click', () => {
           clearEye20Timer(); ui.eye20Sec = 20; ui.eye20Running = true;
@@ -1328,7 +1830,7 @@
           render();
         });
         const e5 = document.getElementById('btn-switch-eye5');
-        if (e5) e5.addEventListener('click', () => { clearPomoTimer(); clearEye20Timer(); ui.showEyeBreakPrompt = false; const p = POMO_PRESETS.find(x => x.id === 'eye'); ui.presetId = p.id; ui.totalSec = p.sec; ui.remainSec = p.sec; startPomo(); });
+        if (e5) e5.addEventListener('click', () => { clearPomoTimer(); clearEye20Timer(); ui.showEyeBreakPrompt = false; const p = POMO_PRESETS.find(x => x.id === 'eye'); ui.presetId = p.id; ui.totalSec = p.sec; ui.remainSec = p.sec; startPomo(false); });
       }
 
       if (ui.tab === 'srs') {
@@ -1347,16 +1849,15 @@
         if (addFc) addFc.addEventListener('click', () => {
           const fr = ui.fsrsFrontIn.trim(), bk = ui.fsrsBackIn.trim();
           if (!fr || !bk) { showToast('请把正面问题和背面答案都填完整哦！'); return; }
-          store.fsrsCards.unshift({ id: 'fc_' + Date.now(), subject: ui.fsrsSubjIn || '自建闪卡', front: fr, back: bk, href: '', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() });
+          store.fsrsCards.unshift({ id: 'fc_' + Date.now(), subject: ui.fsrsSubjIn || '自建卡片', front: fr, back: bk, href: '', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() });
           ui.fsrsFrontIn = ''; ui.fsrsBackIn = ''; ui.fsrsFlipped = false; store.xp += 10; saveStore(); touchLastPlayed();
-          showToast('🃏 已添加新闪卡到 FSRS 主动回忆队列！+10 XP'); render();
+          showToast('🃏 已添加新错题记忆卡！+10 XP'); render();
         });
         const togFc = document.getElementById('btn-toggle-fclist');
         if (togFc) togFc.addEventListener('click', () => { ui.showAllCards = !ui.showAllCards; render(); });
         document.querySelectorAll('[data-del-fc]').forEach(b => b.addEventListener('click', () => {
           store.fsrsCards = store.fsrsCards.filter(c => c.id !== b.dataset.delFc);
-          ui.fsrsFlipped = false;
-          saveStore(); showToast('已删除该张闪卡'); render();
+          ui.fsrsFlipped = false; saveStore(); showToast('已删除该张卡片'); render();
         }));
 
         const subjEl = document.getElementById('srs-subj'), topicEl = document.getElementById('srs-topic'), dateEl = document.getElementById('srs-date');
@@ -1366,11 +1867,11 @@
         const addS = document.getElementById('btn-add-srs');
         if (addS) addS.addEventListener('click', () => {
           const topic = (ui.srsForm.topic || '').trim();
-          if (!topic) { showToast('请输入复习主题！'); return; }
+          if (!topic) { showToast('请填一下刚学完的内容！'); return; }
           const startDate = isValidYmd(ui.srsForm.startDate) ? ui.srsForm.startDate : localTodayStr();
           store.srsPlans.unshift({ id: 'srs_' + Date.now(), subject: ui.srsForm.subject, topic, startDate, checks: [false,false,false,false,false], rewarded: [false,false,false,false,false], sourceKey: '', href: '' });
           ui.srsForm.topic = ''; store.xp += 10; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); saveStore();
-          showToast('📅 已生成 5 节点艾宾浩斯计划！+10 XP'); render();
+          showToast('📅 已生成 5 次防遗忘复习表！+10 XP'); render();
         });
         const cands = readImportCandidates();
         document.querySelectorAll('[data-import-cand]').forEach(b => b.addEventListener('click', () => {
@@ -1378,7 +1879,7 @@
           if (!c || store.srsPlans.some(p => p.sourceKey === c.sourceKey)) return;
           store.srsPlans.unshift({ id: 'srs_imp_' + Date.now(), subject: c.subject, topic: c.topic, startDate: localTodayStr(), checks: [false,false,false,false,false], rewarded: [false,false,false,false,false], sourceKey: c.sourceKey, href: c.href });
           store.xp += 15; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); saveStore();
-          showToast('✨ 已导入艾宾浩斯计划！+15 XP'); render();
+          showToast('✨ 已导入 5 次防遗忘复习表！+15 XP'); render();
         }));
         document.querySelectorAll('[data-toggle-srs]').forEach(b => b.addEventListener('click', () => {
           const plan = store.srsPlans.find(p => p.id === b.dataset.toggleSrs), idx = Number(b.dataset.idx);
@@ -1386,13 +1887,13 @@
           plan.checks[idx] = !plan.checks[idx];
           if (plan.checks[idx]) {
             store.lastActivityDate = localTodayStr(); recordHistory(0, 1);
-            if (!plan.rewarded[idx]) { plan.rewarded[idx] = true; store.xp += 10; showToast('✅ 复习节点打卡成功！+10 XP'); }
+            if (!plan.rewarded[idx]) { plan.rewarded[idx] = true; store.xp += 10; showToast('✅ 复习打卡成功！+10 XP'); }
           }
           saveStore(); render();
         }));
         document.querySelectorAll('[data-reset-srs]').forEach(b => b.addEventListener('click', () => {
           const plan = store.srsPlans.find(p => p.id === b.dataset.resetSrs);
-          if (plan) { plan.startDate = localTodayStr(); plan.checks = [false,false,false,false,false]; saveStore(); showToast('🔄 已重置为从今天起重新巩固！'); render(); }
+          if (plan) { plan.startDate = localTodayStr(); plan.checks = [false,false,false,false,false]; saveStore(); showToast('🔄 已重置为从今天重新开始！'); render(); }
         }));
         document.querySelectorAll('[data-del-srs]').forEach(b => b.addEventListener('click', () => { store.srsPlans = store.srsPlans.filter(p => p.id !== b.dataset.delSrs); saveStore(); render(); }));
       }
@@ -1437,21 +1938,21 @@
         if (or) or.addEventListener('click', () => { clearOralTimer(); ui.oralSec = 30; render(); });
         document.getElementById('btn-save-feynman').addEventListener('click', () => {
           const topic = (ui.feynmanForm.topic || '').trim();
-          if (!topic) { showToast('请先写下主题！'); return; }
+          if (!topic) { showToast('请先写下今天要讲的题或知识点！'); return; }
           if (ui.oralMode) {
             const cnt = ORAL_STEPS.filter(s => ui.oralChecks[s.id]).length;
-            if (cnt < 2) { showToast('请至少勾选 2 项口述自检！'); return; }
+            if (cnt < 2) { showToast('请至少勾选 2 项讲题自查！'); return; }
             clearOralTimer();
-            store.feynmanLogs.unshift({ id: 'fey_' + Date.now(), grade: ui.feynmanForm.grade, subject: ui.feynmanForm.subject, topic, explain: `口述模式向「${ui.oralAudience}」流畅讲解完毕（${cnt}/3）。`, gap: '', mnemonic: (ui.feynmanForm.mnemonic || '').trim(), oral: true, ts: Date.now() });
+            store.feynmanLogs.unshift({ id: 'fey_' + Date.now(), grade: ui.feynmanForm.grade, subject: ui.feynmanForm.subject, topic, explain: `大声讲给「${ui.oralAudience}」听明白啦（${cnt}/3）。`, gap: '', mnemonic: (ui.feynmanForm.mnemonic || '').trim(), oral: true, ts: Date.now() });
             ui.oralChecks = {}; ui.oralSec = 30;
           } else {
             const exp = (ui.feynmanForm.explain || '').trim();
-            if (exp.length < 8) { showToast('请写至少 8 字大白话讲解（或切低龄口述模式）！'); return; }
+            if (exp.length < 8) { showToast('请写至少 8 字大白话讲解（或切低年级免打字大声讲）！'); return; }
             store.feynmanLogs.unshift({ id: 'fey_' + Date.now(), grade: ui.feynmanForm.grade, subject: ui.feynmanForm.subject, topic, explain: exp, gap: (ui.feynmanForm.gap || '').trim(), mnemonic: (ui.feynmanForm.mnemonic || '').trim(), oral: false, ts: Date.now() });
           }
           ui.feynmanForm.topic = ''; ui.feynmanForm.explain = ''; ui.feynmanForm.gap = ''; ui.feynmanForm.mnemonic = '';
           store.xp += 30; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); playChime(); saveStore();
-          showToast('🏅 颁发「费曼小老师认证卡」！+30 XP！'); render();
+          showToast('🏅 颁发「金牌小老师奖状」！+30 XP！'); render();
         });
         const pc = document.getElementById('btn-print-certs'); if (pc) pc.addEventListener('click', () => window.print());
         document.querySelectorAll('[data-del-feynman]').forEach(b => b.addEventListener('click', () => { store.feynmanLogs = store.feynmanLogs.filter(x => x.id !== b.dataset.delFeynman); saveStore(); render(); }));
@@ -1472,6 +1973,7 @@
     syncGradesWrongIntoFsrs(true);
     touchLastPlayed();
     render();
+    restoreCrossSitePomo();
   </script>
 </body>
 </html>
