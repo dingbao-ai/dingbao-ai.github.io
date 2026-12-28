@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五上数学 · 几何与计算秘境</title>
+  <style>
+    :root {
+      --ink: #0F172A; --sub: #475569; --muted: #64748B;
+      --amber: #F59E0B; --orange: #EA580C; --blue: #0284C7; --emerald: #10B981; --rose: #F43F5E;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(155deg, #FFFBEB 0%, #FFF7ED 50%, #EFF6FF 100%);
+      color: var(--ink); line-height: 1.55;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 2px solid #FDE68A; padding: 10px 16px;
+    }
+    .topbar-in {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 900;
+      background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px 64px; }
+
+    .mod-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px;
+    }
+    .mod-btn {
+      border: 2px solid #E2E8F0; background: #FFF; border-radius: 18px; padding: 12px 8px;
+      text-align: center; cursor: pointer; transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    }
+    .mod-btn:hover { border-color: #FBBF24; transform: translateY(-2px); }
+    .mod-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #EA580C); color: #FFF; border-color: #D97706;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+    }
+    .mod-btn .m-ico { font-size: 24px; }
+    .mod-btn .m-name { font-size: 13px; font-weight: 900; margin-top: 3px; }
+    .mod-btn .m-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; font-weight: 700; }
+
+    .card {
+      background: #FFF; border-radius: 24px; border: 2px solid #FDE68A;
+      box-shadow: 0 14px 36px rgba(180, 83, 9, 0.1); overflow: hidden;
+    }
+    .card-head {
+      padding: 16px 22px; color: #FFF;
+      background: linear-gradient(125deg, #EA580C, #F59E0B);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .card-body { padding: 20px 22px 26px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: start; }
+
+    .lab-box {
+      background: #FFFDF7; border: 2px solid #FDE68A; border-radius: 18px; padding: 16px;
+    }
+    .formula-pill {
+      display: inline-block; background: #FEF3C7; color: #92400E;
+      padding: 4px 11px; border-radius: 10px; font-weight: 900; font-size: 13.5px; margin: 3px 4px 3px 0;
+    }
+    .btn {
+      border: none; border-radius: 13px; padding: 9px 16px; font-size: 13.5px; font-weight: 900;
+      cursor: pointer; color: #FFF; background: linear-gradient(180deg, #10B981, #059669);
+      box-shadow: 0 3px 0 #047857; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 3px 0 #B45309; }
+    .btn.blue { background: linear-gradient(180deg, #38BDF8, #0284C7); box-shadow: 0 3px 0 #0369A1; }
+    .btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    .btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 10px; }
+
+    .q-box {
+      background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px; padding: 16px;
+    }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px;
+      border-radius: 13px; border: 2px solid #CBD5E1; background: #FFF;
+      font-size: 14.5px; font-weight: 800; color: var(--ink); cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #F59E0B; background: #FFFBEB; }
+    .opt-btn.ok { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .opt-btn.bad { background: #FFF1F2; border-color: #F43F5E; color: #9F1239; }
+    .fb { margin-top: 12px; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; }
+    .fb.ok { background: #ECFDF5; border: 2px solid #6EE7B7; color: #065F46; }
+    .fb.bad { background: #FFF1F2; border: 2px solid #FDA4AF; color: #9F1239; }
+
+    .sprint-box {
+      text-align: center; padding: 24px 16px; background: linear-gradient(135deg, #0F172A, #1E3A8A);
+      color: #FFF; border-radius: 20px;
+    }
+    .sprint-expr { font-size: 36px; font-weight: 900; color: #FDE047; margin: 14px 0; letter-spacing: 1px; }
+    .sprint-in {
+      width: 180px; padding: 11px 16px; border-radius: 14px; border: 3px solid #38BDF8;
+      font-size: 22px; font-weight: 900; text-align: center; outline: none;
+    }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; font-weight: 800; }
+    .slider-row input { flex: 1; }
+
+    @media (max-width: 820px) {
+      .mod-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Study Hub Unified Top Breadcrumb & Quick-Switch Bar -->
+<style>
+  #study-hub-topnav {
+    position: relative;
+    z-index: 45;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.eye-care #study-hub-topnav {
+    background: rgba(247, 240, 222, 0.97);
+    border-bottom-color: #D2C099;
+    color: #2C2416;
+  }
+  .sh-top-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+  .sh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sh-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #1E293B;
+    color: #FFFFFF !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .sh-home-btn:hover { background: #0F172A; transform: translateY(-1px); }
+  .sh-home-btn:focus-visible, .sh-qlink:focus-visible, .sh-eye-btn:focus-visible, .sh-crumb a:focus-visible {
+    outline: 3px solid #0369A1;
+    outline-offset: 2px;
+  }
+  .sh-crumb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  body.eye-care .sh-crumb { color: #5C4E37; }
+  .sh-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369A1;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 4px 6px;
+  }
+  .sh-crumb a:hover { text-decoration: underline; }
+  body.eye-care .sh-crumb a { color: #075985; }
+  .sh-crumb-sep { color: #64748B; font-weight: 900; }
+  body.eye-care .sh-crumb-sep { color: #5C4E37; }
+  .sh-crumb-cur {
+    color: #0F172A;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.eye-care .sh-crumb-cur { color: #2C2416; }
+  .sh-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sh-qnav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .sh-qlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .sh-qlink:hover { background: #E2E8F0; border-color: #94A3B8; }
+  body.eye-care .sh-qlink:not(.sh-active) {
+    background: #FCF8EE;
+    border-color: #CBB991;
+    color: #2C2416 !important;
+  }
+  .sh-qlink.sh-active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF !important;
+  }
+  .sh-eye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.eye-care .sh-eye-btn {
+    background: #14532D;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  @media (max-width: 760px) {
+    .sh-top-inner { padding: 6px 10px; gap: 6px; }
+    .sh-qnav { display: none; }
+    .sh-crumb { font-size: 12.5px; }
+    .sh-home-btn { padding: 8px 11px; font-size: 13px; }
+  }
+  @media print {
+    #study-hub-topnav { display: none !important; }
+  }
+  
+</style>
+<header id="study-hub-topnav" role="banner">
+  <div class="sh-top-inner">
+    <div class="sh-left">
+      <a class="sh-home-btn" href="/" aria-label="返回奇幻学习探险乐园首页">← 返回首页</a>
+      <nav aria-label="面包屑导航">
+        <ol class="sh-crumb">
+          <li><a href="/">🏠 奇幻学习乐园</a></li>
+          <li class="sh-crumb-sep" aria-hidden="true">›</li>
+          <li class="sh-crumb-cur" aria-current="page"><span>📐</span><span>五上数学 · 几何与计算秘境</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink" href="/methods/">🧠 方法</a></nav>
+      <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var KEY = 'study_hub_eye_care_v1';
+  var btn = document.getElementById('sh-top-eye');
+  function applyEye() {
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(_) {}
+    document.body.classList.toggle('eye-care', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '🌿 暖纸' : '☀️ 护眼';
+    }
+  }
+  applyEye();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = !document.body.classList.contains('eye-care');
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch(_) {}
+      applyEye();
+      window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+    });
+  }
+  window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
+  window.addEventListener('pageshow', applyEye);
+  window.addEventListener('studyhub-eye-change', applyEye);
+})();
+</script>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#F59E0B,#EA580C);display:grid;place-items:center;font-size:22px;">📐</div>
+        <div>
+          <div style="font-weight:900;font-size:15.5px;">五上数学 · 几何与计算秘境</div>
+          <div style="font-size:11.5px;color:#64748B;">小数乘除 · 方程天平 · 多边形面积动态图解 · 60秒口算竞速</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill" id="m-stars">⭐ 0 / 20</span>
+        <span class="pill" style="background:#EFF6FF;color:#1D4ED8;border-color:#93C5FD;" id="m-best">⚡ 口算最高 0 题</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="mod-strip" id="mod-strip"></nav>
+    <section class="card" id="main-card"></section>
+  </main>
+
+  <script>
+  const STORE_KEY = 'math5a_quest_v1';
+  const MODULES = [
+    {
+      id: 'dec', icon: '🔢', name: '小数乘除法', sub: '简便运算与小数点',
+      formulas: ['0.25 × 4 = 1', '1.25 × 8 = 10', '商不变：除数乘10，被除数也乘10', '四舍五入看下一位'],
+      tip: '做小数乘法先按整数乘，再数两个因数一共有几位小数，从积的右边数几位点上小数点！',
+      questions: [
+        { q: '计算 1.25 × 3.7 × 8，用乘法交换律最简便的结果是：', opts: ['37', '3.7', '370', '29.6'], ans: 0, exp: '1.25 × 8 = 10，10 × 3.7 = 37。' },
+        { q: '7.2 ÷ 0.12 与下面哪个算式的结果相等？', opts: ['72 ÷ 12', '7.2 ÷ 12', '720 ÷ 12', '7200 ÷ 12'], ans: 2, exp: '除数 0.12 扩大 100 倍变 12，被除数 7.2 也要扩大 100 倍变 720，商为 60。' },
+        { q: '0.45 × 0.6 的积化简后有几位小数？（先算 45×6=270）', opts: ['1 位（2.7）', '3 位（0.027）', '整数 27', '2 位（0.27）'], ans: 3, exp: '45 × 6 = 270，从右数 3 位点小数点是 0.270，去掉末尾 0 得 0.27（两位小数）。' },
+        { q: '妈妈买了 2.4 千克苹果，每千克 8.5 元，一共要付多少钱？', opts: ['19.4 元', '20.4 元', '21.4 元', '204 元'], ans: 1, exp: '2.4 × 8.5 = 2.4 × 8 + 2.4 × 0.5 = 19.2 + 1.2 = 20.4 元。' }
+      ]
+    },
+    {
+      id: 'eq', icon: '⚖️', name: '简易方程天平', sub: '等式性质交互演示',
+      formulas: ['等式两边同时加减同一个数，仍相等', '等式两边同时乘或除以非0数，仍相等', '解方程别忘写“解：”并检验'],
+      tip: '解方程就像玩天平：把未知数 x 留在左边，右边跟着做同样的加减乘除！',
+      questions: [
+        { q: '解方程：3x + 5 = 26，那么 x = ？', opts: ['6', '8', '7', '9'], ans: 2, exp: '两边先同时减 5：3x = 21；再同时除以 3：x = 7。' },
+        { q: '解方程：2(x - 4) = 18，那么 x = ？', opts: ['13', '11', '15', '5'], ans: 0, exp: '两边先除以 2 得 x - 4 = 9，再两边加 4 得 x = 13。' },
+        { q: '小明的书比小红的 2 倍多 3 本，小明有 25 本，设小红有 x 本，方程是：', opts: ['2x - 3 = 25', 'x + 3 = 25', '2(x + 3) = 25', '2x + 3 = 25'], ans: 3, exp: '小红的 2 倍是 2x，再多 3 本就是 2x + 3 = 25（解得 x = 11）。' },
+        { q: '解方程：5.4x - 2.4x = 12，那么 x = ？', opts: ['3', '4', '5', '6'], ans: 1, exp: '先合并同类项：(5.4 - 2.4)x = 3x = 12，所以 x = 4。' }
+      ]
+    },
+    {
+      id: 'geo', icon: '📐', name: '多边形面积', sub: '动态拉动底高图解',
+      formulas: ['平行四边形：S = a × h', '三角形：S = a × h ÷ 2', '梯形：S = (a + b) × h ÷ 2'],
+      tip: '三角形和梯形算面积千万别忘了「÷ 2」！已知面积反求底或高时，要先「× 2」！',
+      questions: [
+        { q: '一个平行四边形底是 8 cm，高是 4.5 cm，面积是多少 cm²？', opts: ['18', '12.5', '72', '36'], ans: 3, exp: 'S = a × h = 8 × 4.5 = 36 cm²。' },
+        { q: '一个三角形底是 10 m，高是 6 m，它的面积是多少 m²？', opts: ['30', '60', '16', '20'], ans: 0, exp: 'S = a × h ÷ 2 = 10 × 6 ÷ 2 = 30 m²。' },
+        { q: '一个梯形上底 5 cm、下底 9 cm、高 4 cm，面积是多少 cm²？', opts: ['56', '18', '28', '36'], ans: 2, exp: 'S = (5 + 9) × 4 ÷ 2 = 14 × 4 ÷ 2 = 28 cm²。' },
+        { q: '一个三角形面积是 24 cm²，底是 8 cm，高是多少 cm？（易错！）', opts: ['3', '6', '12', '4'], ans: 1, exp: '反求高要先乘 2：h = 2S ÷ a = 24 × 2 ÷ 8 = 6 cm！' }
+      ]
+    },
+    {
+      id: 'word', icon: '🌳', name: '趣味应用题', sub: '植树/计费/鸡兔同笼',
+      formulas: ['两端都栽：棵数 = 间隔数 + 1', '封闭圆圈栽：棵数 = 间隔数', '出租车分段计费：起步价 + 超出部分'],
+      tip: '植树问题先画图数间隔，分段计费注意“不足 1 千米按 1 千米算”（进一法）！',
+      questions: [
+        { q: '在一条长 100 米的小路一旁栽树，每隔 5 米栽一棵（两端都栽），一共栽几棵？', opts: ['20 棵', '21 棵', '19 棵', '42 棵'], ans: 1, exp: '间隔数 = 100 ÷ 5 = 20；两端都栽棵数 = 20 + 1 = 21 棵！' },
+        { q: '圆形池塘周长 60 米，每隔 6 米栽一棵柳树，一共要栽几棵？', opts: ['9 棵', '11 棵', '12 棵', '10 棵'], ans: 3, exp: '封闭图形栽树：棵数 = 间隔数 = 60 ÷ 6 = 10 棵。' },
+        { q: '出租车 3 千米内 10 元，超出每千米 2 元（不足 1 千米按 1 千米算）。坐 5.4 千米付多少元？', opts: ['14 元', '14.8 元', '16 元', '18 元'], ans: 2, exp: '5.4 千米按 6 千米算：超出 6 - 3 = 3 千米，共 10 + 3 × 2 = 16 元！' },
+        { q: '笼子里有鸡和兔共 10 只，数脚共 28 只。兔有几只？', opts: ['4 只', '3 只', '6 只', '5 只'], ans: 0, exp: '假设全是鸡有 20 只脚，少了 28 - 20 = 8 只脚；每只兔多 2 只脚，所以兔有 8 ÷ 2 = 4 只！' }
+      ]
+    },
+    { id: 'sprint', icon: '⚡', name: '60秒口算竞速', sub: '小数速算挑战' }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return Object.assign({ stars: {}, sprintBest: 0, wrong: [] }, JSON.parse(raw));
+    } catch (_) {}
+    return { stars: {}, sprintBest: 0, wrong: [] };
+  }
+  let state = loadState();
+  function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
+
+  function totalStars() {
+    let s = 0;
+    MODULES.forEach(m => { s += Math.min(4, state.stars[m.id] || 0); });
+    return s;
+  }
+
+  const ui = {
+    modIdx: 0, qIdx: 0, qAns: -1, qScore: 0, qDone: false,
+    // Interactive labs
+    eqStep: 0, // 0: 2x+4=14, 1: 2x=10, 2: x=5
+    geoShape: 'tri', geoA: 8, geoB: 5, geoH: 6,
+    // Sprint
+    spRunning: false, spTime: 60, spScore: 0, spCombo: 0, spExpr: '', spAns: 0, spTimer: null, spFb: ''
+  };
+
+  function makeSprintQ() {
+    const pick = Math.floor(Math.random() * 5);
+    if (pick === 0) { const a = [0.25, 0.5, 1.25, 2.5][Math.floor(Math.random()*4)], b = [4, 8, 2, 4][Math.floor(Math.random()*4)]; return { expr: `${a} × ${b} = ?`, ans: +(a * b).toFixed(2) }; }
+    if (pick === 1) { const a = (Math.floor(Math.random()*9)+1)/10, b = (Math.floor(Math.random()*8)+2); return { expr: `${a} × ${b} = ?`, ans: +(a * b).toFixed(2) }; }
+    if (pick === 2) { const ans = (Math.floor(Math.random()*9)+2), d = [0.2, 0.5, 0.4, 0.3][Math.floor(Math.random()*4)]; return { expr: `${+(ans * d).toFixed(2)} ÷ ${d} = ?`, ans }; }
+    if (pick === 3) { const a = (Math.floor(Math.random()*45)+12)/10, b = (Math.floor(Math.random()*35)+11)/10; return { expr: `${a} + ${b} = ?`, ans: +(a + b).toFixed(1) }; }
+    const b = (Math.floor(Math.random()*30)+10)/10, a = +(b + (Math.floor(Math.random()*40)+5)/10).toFixed(1);
+    return { expr: `${a} - ${b} = ?`, ans: +(a - b).toFixed(1) };
+  }
+
+  function stopSprint() {
+    if (ui.spTimer) { clearInterval(ui.spTimer); ui.spTimer = null; }
+    ui.spRunning = false;
+  }
+
+  function startSprint() {
+    stopSprint();
+    ui.spRunning = true; ui.spTime = 60; ui.spScore = 0; ui.spCombo = 0; ui.spFb = '';
+    const q = makeSprintQ(); ui.spExpr = q.expr; ui.spAns = q.ans;
+    ui.spTimer = setInterval(() => {
+      ui.spTime--;
+      const tEl = document.getElementById('sp-time');
+      if (tEl) tEl.textContent = String(ui.spTime);
+      if (ui.spTime <= 0) {
+        stopSprint();
+        if (ui.spScore > (state.sprintBest || 0)) state.sprintBest = ui.spScore;
+        const st = ui.spScore >= 12 ? 4 : ui.spScore >= 8 ? 3 : ui.spScore >= 4 ? 2 : ui.spScore >= 1 ? 1 : 0;
+        state.stars.sprint = Math.max(state.stars.sprint || 0, st);
+        saveState();
+        render();
+      }
+    }, 1000);
+    render();
+    const inp = document.getElementById('sp-input');
+    if (inp) inp.focus();
+  }
+
+  function renderInteractiveLab(m) {
+    if (m.id === 'eq') {
+      const steps = [
+        { eq: '2x + 4 = 14', left: '📦x 📦x + 4', right: '14', note: '初始状态：天平两边完全平衡！' },
+        { eq: '2x = 10', left: '📦x 📦x', right: '10', note: '第一步：天平两边同时减去 4，保持平衡！' },
+        { eq: 'x = 5', left: '📦x', right: '5', note: '第二步：天平两边同时除以 2，直接解出 x = 5！' }
+      ];
+      const cur = steps[ui.eqStep];
+      return `
+        <div class="lab-box">
+          <div style="font-weight:900;font-size:15px;color:#B45309;margin-bottom:6px;">⚖️ 互动方程天平实验室</div>
+          <div style="text-align:center;font-size:22px;font-weight:900;color:#0369A1;margin:6px 0;">${cur.eq}</div>
+          <svg viewBox="0 0 320 125" style="width:100%;max-width:320px;display:block;margin:0 auto;">
+            <polygon points="160,115 135,122 185,122" fill="#92400E"/>
+            <rect x="156" y="52" width="8" height="65" fill="#B45309"/>
+            <line x1="45" y1="54" x2="275" y2="54" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+            <rect x="26" y="20" width="96" height="32" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+            <text x="74" y="41" text-anchor="middle" font-size="13" font-weight="900" fill="#1E3A8A">${cur.left}</text>
+            <rect x="198" y="20" width="96" height="32" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+            <text x="246" y="41" text-anchor="middle" font-size="15" font-weight="900" fill="#065F46">${cur.right}</text>
+          </svg>
+          <div style="font-size:13px;font-weight:800;color:#0F766E;text-align:center;margin:6px 0 10px;">${cur.note}</div>
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn sm ${ui.eqStep === 0 ? 'amber' : 'ghost'}" data-eqstep="0">1. 原方程</button>
+            <button class="btn sm ${ui.eqStep === 1 ? 'amber' : 'ghost'}" data-eqstep="1">2. 两边 -4</button>
+            <button class="btn sm ${ui.eqStep === 2 ? 'amber' : 'ghost'}" data-eqstep="2">3. 两边 ÷2</button>
+          </div>
+          <div style="margin-top:12px;">${m.formulas.map(f => `<span class="formula-pill">${f}</span>`).join('')}</div>
+        </div>
+      `;
+    }
+    if (m.id === 'geo') {
+      const a = ui.geoA, b = ui.geoB, h = ui.geoH;
+      const area = ui.geoShape === 'para' ? (a * h) : ui.geoShape === 'tri' ? (a * h / 2) : ((a + b) * h / 2);
+      const scale = 16;
+      let shapeSvg = '';
+      if (ui.geoShape === 'para') {
+        const w = a * scale, hh = h * scale;
+        shapeSvg = `<polygon points="55,${145-hh} ${55+w},${145-hh} ${35+w},145 35,145" fill="#BFDBFE" stroke="#2563EB" stroke-width="3"/>
+                    <line x1="55" y1="${145-hh}" x2="55" y2="145" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>`;
+      } else if (ui.geoShape === 'tri') {
+        const w = a * scale, hh = h * scale;
+        shapeSvg = `<polygon points="50,145 ${50+w},145 ${50+w*0.35},${145-hh}" fill="#A7F3D0" stroke="#059669" stroke-width="3"/>
+                    <polygon points="${50+w},145 ${50+w*0.35},${145-hh} ${50+w*1.35},${145-hh}" fill="#A7F3D0" opacity="0.25" stroke="#059669" stroke-dasharray="4 4" stroke-width="2"/>
+                    <line x1="${50+w*0.35}" y1="${145-hh}" x2="${50+w*0.35}" y2="145" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>`;
+      } else {
+        const wb = b * scale, wa = a * scale, hh = h * scale;
+        shapeSvg = `<polygon points="55,${145-hh} ${55+wb},${145-hh} ${40+wa},145 40,145" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+                    <line x1="55" y1="${145-hh}" x2="55" y2="145" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>`;
+      }
+      return `
+        <div class="lab-box">
+          <div style="font-weight:900;font-size:15px;color:#B45309;margin-bottom:8px;">📐 动态多边形面积实验室（拖动滑块秒懂公式！）</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+            <button class="btn sm ${ui.geoShape === 'para' ? 'blue' : 'ghost'}" data-gshape="para">平行四边形</button>
+            <button class="btn sm ${ui.geoShape === 'tri' ? 'blue' : 'ghost'}" data-gshape="tri">三角形（虚线=拼成平行四边形）</button>
+            <button class="btn sm ${ui.geoShape === 'trap' ? 'blue' : 'ghost'}" data-gshape="trap">梯形</button>
+          </div>
+          <svg viewBox="0 0 320 165" style="width:100%;max-width:340px;display:block;margin:0 auto;background:#FFF;border-radius:14px;border:1.5px solid #E2E8F0;">${shapeSvg}</svg>
+          <div style="text-align:center;font-size:17px;font-weight:900;color:#059669;margin:8px 0;">
+            面积 S = ${ui.geoShape === 'para' ? `${a} × ${h}` : ui.geoShape === 'tri' ? `${a} × ${h} ÷ 2` : `(${b} + ${a}) × ${h} ÷ 2`} = ${area} cm²
+          </div>
+          <div class="slider-row"><span>底 a = ${a}cm</span><input type="range" id="geo-a" min="4" max="12" value="${a}"/></div>
+          ${ui.geoShape === 'trap' ? `<div class="slider-row"><span>上底 b = ${b}cm</span><input type="range" id="geo-b" min="2" max="10" value="${b}"/></div>` : ''}
+          <div class="slider-row"><span>高 h = ${h}cm</span><input type="range" id="geo-h" min="2" max="8" value="${h}"/></div>
+        </div>
+      `;
+    }
+    return `
+      <div class="lab-box">
+        <div style="font-weight:900;font-size:15px;color:#B45309;margin-bottom:8px;">📖 本单元核心公式 &amp; 避坑口诀</div>
+        <div style="margin-bottom:10px;">${m.formulas.map(f => `<div class="formula-pill" style="display:block;margin-bottom:6px;">✨ ${f}</div>`).join('')}</div>
+        <div style="font-size:13.5px;color:#334155;background:#FFF;padding:10px 12px;border-radius:12px;border:1.5px solid #FDE68A;">💡 ${m.tip}</div>
+      </div>
+    `;
+  }
+
+  function render() {
+    document.getElementById('m-stars').textContent = `⭐ ${totalStars()} / 20`;
+    document.getElementById('m-best').textContent = `⚡ 口算最高 ${state.sprintBest || 0} 题`;
+
+    document.getElementById('mod-strip').innerHTML = MODULES.map((m, i) => {
+      const st = Math.min(4, state.stars[m.id] || 0);
+      return `
+        <button class="mod-btn ${ui.modIdx === i ? 'active' : ''}" data-mod="${i}">
+          <div class="m-ico">${m.icon}</div>
+          <div class="m-name">${m.name}</div>
+          <div class="m-sub">${'⭐'.repeat(st)}${'☆'.repeat(4 - st)}</div>
+        </button>
+      `;
+    }).join('');
+
+    const m = MODULES[ui.modIdx];
+    let body = '';
+    if (m.id === 'sprint') {
+      body = `
+        <div class="sprint-box">
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <span class="pill">⏱ 剩余 <span id="sp-time">${ui.spTime}</span> 秒</span>
+            <span class="pill" style="background:#ECFDF5;color:#065F46;border-color:#6EE7B7;">✅ 本局答对 ${ui.spScore} 题</span>
+            <span class="pill" style="background:#EEF2FF;color:#3730A3;border-color:#A5B4FC;">🔥 连击 ${ui.spCombo}</span>
+          </div>
+          ${ui.spRunning ? `
+            <div class="sprint-expr">${ui.spExpr}</div>
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+              <input type="text" inputmode="decimal" class="sprint-in" id="sp-input" placeholder="输入答案" autocomplete="off"/>
+              <button class="btn amber" id="sp-sub">提交 (回车)</button>
+            </div>
+            <div style="margin-top:10px;min-height:22px;font-size:14px;font-weight:800;color:#FDE68A;">${ui.spFb}</div>
+          ` : `
+            <div style="font-size:48px;margin:12px 0 6px;">⚡🧮</div>
+            <h2 style="margin:0 0 8px;">${ui.spTime === 0 ? `时间到！本局答对 ${ui.spScore} 题！` : '60 秒小数口算极速挑战'}</h2>
+            <p style="color:#CBD5E1;margin:0 0 18px;font-size:14px;">随机出题覆盖 0.25×4、1.25×8、小数加减乘除！答对 12 题拿满 4 颗星！</p>
+            <button class="btn amber" id="sp-start">🚀 开始 60 秒挑战</button>
+          `}
+        </div>
+      `;
+    } else {
+      const q = m.questions[ui.qIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+      body = `
+        <div class="two-col">
+          ${renderInteractiveLab(m)}
+          <div class="q-box">
+            ${ui.qDone ? `
+              <div style="text-align:center;padding:24px 10px;">
+                <div style="font-size:48px;">🏆📐</div>
+                <h3 style="margin:8px 0;">本模块闯关完成！答对 ${ui.qScore} / ${m.questions.length} 题</h3>
+                <p style="color:#475569;">获得 ${'⭐'.repeat(ui.qScore)} 颗数学星！</p>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+                  <button class="btn ghost" id="mq-retry">🔄 再练一遍</button>
+                  ${ui.modIdx + 1 < MODULES.length ? `<button class="btn amber" id="mq-next-mod">下一关：${MODULES[ui.modIdx + 1].name} →</button>` : ''}
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="pill" style="font-size:12px;">第 ${ui.qIdx + 1} / ${m.questions.length} 题</span>
+                <span style="font-size:12px;color:#64748B;font-weight:800;">本轮命中 ${ui.qScore} 题</span>
+              </div>
+              <div style="font-size:16px;font-weight:900;line-height:1.6;margin-bottom:10px;">${q.q}</div>
+              ${q.opts.map((o, oi) => {
+                const cls = ui.qAns !== -1 ? (oi === q.ans ? 'ok' : oi === ui.qAns ? 'bad' : '') : '';
+                return `<button class="opt-btn ${cls}" data-mopt="${oi}" ${ui.qAns !== -1 ? 'disabled' : ''}>
+                  <span style="width:24px;height:24px;border-radius:8px;background:#FEF3C7;color:#92400E;display:grid;place-items:center;font-size:12px;">${letters[oi]}</span>
+                  <span>${o}</span>
+                </button>`;
+              }).join('')}
+              ${ui.qAns !== -1 ? `
+                <div class="fb ${ui.qAns === q.ans ? 'ok' : 'bad'}">
+                  <b>${ui.qAns === q.ans ? '✅ 算得又快又准！' : `💡 正确答案是 ${letters[q.ans]}（${q.opts[q.ans]}）`}</b>
+                  <div style="margin-top:4px;font-weight:600;">解析：${q.exp}</div>
+                  <div style="margin-top:10px;text-align:right;">
+                    <button class="btn sm amber" id="mq-next">${ui.qIdx + 1 < m.questions.length ? '下一题 →' : '结算星星 🏆'}</button>
+                  </div>
+                </div>
+              ` : ''}
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('main-card').innerHTML = `
+      <div class="card-head">
+        <div>
+          <div style="font-size:12px;font-weight:800;opacity:0.9;">五年级上册期末专项</div>
+          <h2 style="margin:2px 0 0;font-size:20px;">${m.icon} ${m.name} · ${m.sub}</h2>
+        </div>
+        <span class="pill">模块星级 ${'⭐'.repeat(Math.min(4, state.stars[m.id] || 0))}${'☆'.repeat(4 - Math.min(4, state.stars[m.id] || 0))}</span>
+      </div>
+      <div class="card-body">${body}</div>
+    `;
+    bindEvents(m);
+  }
+
+  function bindEvents(m) {
+    document.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => {
+      stopSprint();
+      ui.modIdx = Number(b.dataset.mod);
+      ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false;
+      render();
+    }));
+    document.querySelectorAll('[data-eqstep]').forEach(b => b.addEventListener('click', () => { ui.eqStep = Number(b.dataset.eqstep); render(); }));
+    document.querySelectorAll('[data-gshape]').forEach(b => b.addEventListener('click', () => { ui.geoShape = b.dataset.gshape; render(); }));
+    const ga = document.getElementById('geo-a'), gb = document.getElementById('geo-b'), gh = document.getElementById('geo-h');
+    if (ga) ga.addEventListener('input', e => { ui.geoA = Number(e.target.value); render(); });
+    if (gb) gb.addEventListener('input', e => { ui.geoB = Number(e.target.value); render(); });
+    if (gh) gh.addEventListener('input', e => { ui.geoH = Number(e.target.value); render(); });
+
+    document.querySelectorAll('[data-mopt]').forEach(b => b.addEventListener('click', () => {
+      ui.qAns = Number(b.dataset.mopt);
+      if (ui.qAns === m.questions[ui.qIdx].ans) ui.qScore++;
+      render();
+    }));
+    const qNext = document.getElementById('mq-next');
+    if (qNext) qNext.addEventListener('click', () => {
+      if (ui.qIdx + 1 < m.questions.length) { ui.qIdx++; ui.qAns = -1; }
+      else {
+        ui.qDone = true;
+        state.stars[m.id] = Math.max(state.stars[m.id] || 0, ui.qScore);
+        saveState();
+      }
+      render();
+    });
+    const qRetry = document.getElementById('mq-retry');
+    if (qRetry) qRetry.addEventListener('click', () => { ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render(); });
+    const qNextMod = document.getElementById('mq-next-mod');
+    if (qNextMod) qNextMod.addEventListener('click', () => { ui.modIdx++; ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render(); });
+
+    const spStart = document.getElementById('sp-start');
+    if (spStart) spStart.addEventListener('click', startSprint);
+    const spIn = document.getElementById('sp-input');
+    const spSub = document.getElementById('sp-sub');
+    const checkSprint = () => {
+      if (!spIn || !ui.spRunning) return;
+      const val = parseFloat(spIn.value.trim());
+      if (Number.isNaN(val)) return;
+      if (Math.abs(val - ui.spAns) < 0.001) {
+        ui.spScore++; ui.spCombo++;
+        ui.spFb = `✅ 太快了！连击 ×${ui.spCombo}`;
+      } else {
+        ui.spCombo = 0;
+        ui.spFb = `💡 上一题 ${ui.spExpr.replace('?', ui.spAns)}，继续下一题！`;
+      }
+      const nq = makeSprintQ(); ui.spExpr = nq.expr; ui.spAns = nq.ans;
+      render();
+      const nx = document.getElementById('sp-input');
+      if (nx) nx.focus();
+    };
+    if (spSub) spSub.addEventListener('click', checkSprint);
+    if (spIn) spIn.addEventListener('keydown', e => { if (e.key === 'Enter') checkSprint(); });
+  }
+
+  render();
+  </script>
+</body>
+</html>

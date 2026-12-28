@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1–6 年级英语全能实验室（真人外教语音 · 听拼认写四步闭环 · 2729词多版本融合） · Study Hub</title>
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #E0F2FE 0%, #FFFDF7 48%, #EDE9FE 100%);
+      --card: #FFFFFF; --ink: #0F172A; --sub: #475569; --border: #E2E8F0;
+      --blue: #0369A1; --indigo: #3730A3; --green: #047857; --rose: #BE123C; --amber: #B45309;
+      --soft: #F8FAFC;
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    body.eye-care {
+      --bg: linear-gradient(160deg, #F3EBD6 0%, #F7F1E1 52%, #EDE2C8 100%);
+      --card: #FCF8EE; --border: #DFD4B8; --sub: #4B4435; --soft: #F5EEDB;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 2px; }
+    .hero :focus-visible { outline-color: #FDE047; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+      color: var(--ink); background: var(--bg); background-attachment: fixed; line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 14px 96px; }
+    .hero {
+      border-radius: 26px; padding: 20px 22px; color: #FFF; margin-bottom: 14px;
+      background: linear-gradient(128deg, #0369A1 0%, #1D4ED8 52%, #5B21B6 100%);
+      box-shadow: 0 18px 40px -14px rgba(29, 78, 216, 0.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 27px); font-weight: 900; }
+    .hero p { margin: 0; font-size: 13.5px; color: #E0F2FE; font-weight: 600; max-width: 650px; }
+    .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hstat {
+      min-width: 86px; padding: 9px 11px; border-radius: 16px; text-align: center;
+      background: rgba(15, 23, 42, 0.32); border: 1.5px solid rgba(255,255,255,0.28);
+    }
+    .hstat-n { font-size: 19px; font-weight: 900; color: #FDE047; line-height: 1.1; }
+    .hstat-l { font-size: 11.5px; color: #E0F2FE; font-weight: 700; margin-top: 3px; }
+    .eye-pill {
+      min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.45); background: rgba(15, 23, 42, 0.32);
+      color: #FFF; font-family: inherit; font-size: 13px; font-weight: 900;
+    }
+
+    /* Global Edition + Grade + Voice Selector Bar */
+    .ctrl-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 22px;
+      padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .ctrl-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-lbl {
+      font-size: 12.5px; font-weight: 900; color: var(--sub);
+      min-width: 72px; white-space: nowrap;
+    }
+    .ed-banner {
+      padding: 9px 13px; border-radius: 14px; background: #EFF6FF; border: 1.5px solid #93C5FD;
+      color: #0C4A6E; font-size: 12.8px; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    body.eye-care .ed-banner { background: #EFE6CF; border-color: #B9A372; color: #3D311E; }
+
+    .flow-hint {
+      font-size: 12.5px; font-weight: 800; color: var(--sub);
+      margin: 0 2px 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .tab-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      border: 2px solid var(--border); background: var(--card); color: var(--sub);
+      border-radius: 16px; padding: 10px 6px; cursor: pointer; min-height: 56px;
+      font-size: 13px; font-weight: 900; transition: all 0.14s ease; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.25;
+    }
+    .tab-btn .tab-sub { font-size: 11px; font-weight: 700; opacity: 0.85; }
+    .tab-btn.active { background: linear-gradient(135deg, #0369A1, #3730A3); border-color: transparent; color: #FFF; }
+    .tab-btn.ref-tab:not(.active) { border-style: dashed; border-color: #94A3B8; background: var(--soft); }
+    .tab-btn.ref-tab.active { background: linear-gradient(135deg, #047857, #0369A1); border-color: transparent; color: #FFF; }
+
+    .card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 22px;
+      padding: 18px 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
+    .sub-txt { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-2 > * { min-width: 0; }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    .chip {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800;
+      cursor: pointer; min-height: 44px; min-width: 44px; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    body.eye-care .chip:not(.active) { background: #FCF8EE; border-color: #CBB991; }
+    .chip.active { background: #E0F2FE; border-color: #0369A1; color: #0C4A6E; }
+    .chip.ed-chip.active { background: #3730A3; border-color: #3730A3; color: #FFF; }
+    .chip.v-chip.active { background: #047857; border-color: #047857; color: #FFF; }
+    .chip:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn {
+      border: none; border-radius: 14px; padding: 9px 15px; font-size: 13.5px; font-weight: 900;
+      color: #FFF; background: linear-gradient(180deg, #0369A1, #1D4ED8);
+      box-shadow: 0 4px 0 #1E3A8A; cursor: pointer; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit;
+    }
+    .btn.green { background: linear-gradient(180deg, #047857, #065F46); box-shadow: 0 4px 0 #064E3B; }
+    .btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
+    .btn.rose { background: linear-gradient(180deg, #BE123C, #9F1239); box-shadow: 0 4px 0 #881337; }
+    .btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    body.eye-care .btn.ghost { background: #FCF8EE; border-color: #CBB991; }
+    .btn:disabled { opacity: 0.5; cursor: default; }
+
+    .inp {
+      border: 2px solid #CBD5E1; border-radius: 14px; padding: 9px 14px; font-size: 15px;
+      font-weight: 800; min-height: 46px; background: #FFF; color: var(--ink); width: 100%;
+      font-family: inherit;
+    }
+    body.eye-care .inp { background: #FCF8EE; border-color: #CBB991; }
+
+    /* Massive Word Cards Grid */
+    .word-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 11px; margin-top: 10px;
+    }
+    .w-card {
+      border: 2px solid var(--border); background: var(--soft); border-radius: 18px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
+      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+    }
+    .w-card.mastered { border-color: #34D399; background: #ECFDF5; }
+    body.eye-care .w-card.mastered { background: #E9F0DC; border-color: #65A30D; }
+    .w-card.playing { border-color: #0284C7; background: #E0F2FE; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(3,105,161,0.22); }
+    .w-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .w-word-wrap { min-width: 0; flex: 1; }
+    .w-word {
+      font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.2;
+      word-break: break-word; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .w-ipa { font-size: 12.5px; font-weight: 700; color: #0369A1; margin-top: 2px; font-family: ui-sans-serif, system-ui, sans-serif; }
+    body.eye-care .w-ipa { color: #075985; }
+    .w-cn { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .w-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ed-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: #E2E8F0; color: #1E293B;
+    }
+    .ed-tag.primary-g { background: #DBEAFE; color: #1E40AF; }
+    .ed-tag.fused-note { background: #FEF3C7; color: #92400E; }
+    body.eye-care .ed-tag { background: #E7DCC0; color: #3D311E; }
+    .w-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+    .mini-btn {
+      min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 12px;
+      border: 1.5px solid #CBD5E1; background: #FFF; color: var(--ink);
+      font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 1;
+    }
+    body.eye-care .mini-btn { background: #FCF8EE; border-color: #CBB991; }
+    .mini-btn.ok { background: #047857; border-color: #047857; color: #FFF; }
+    .mini-btn.star { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .mini-btn.spk { flex: 0 0 auto; background: #0369A1; border-color: #0369A1; color: #FFF; }
+
+    /* Sentence Cards */
+    .s-card {
+      border: 2px solid var(--border); background: var(--soft); border-radius: 18px;
+      padding: 14px 16px; margin-bottom: 10px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .s-card.playing { border-color: #0284C7; background: #E0F2FE; }
+    .s-en { font-size: 16.5px; font-weight: 900; color: var(--ink); margin-bottom: 4px; line-height: 1.45; }
+    .s-cn { font-size: 13.5px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
+    .s-blank {
+      display: inline-block; padding: 1px 10px; border-radius: 8px;
+      background: #FEF3C7; border: 2px dashed #D97706; color: #92400E;
+      cursor: pointer; font-weight: 900; min-height: 30px; font-family: inherit; font-size: 15px;
+    }
+    .s-blank.rev { background: #DCFCE7; border-style: solid; border-color: #047857; color: #065F46; }
+
+    /* Pagination */
+    .pager {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin: 12px 0; padding: 10px 12px; border-radius: 16px;
+      background: var(--soft); border: 1.5px solid var(--border);
+    }
+
+    /* Phonics Tiles */
+    .ph-board {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      padding: 20px; border-radius: 20px; background: #EFF6FF; border: 2px solid #93C5FD; margin-bottom: 14px;
+    }
+    body.eye-care .ph-board { background: #EFE6CF; border-color: #B9A372; }
+    .ph-tile {
+      min-width: 68px; height: 76px; padding: 0 14px; border-radius: 16px; background: #FFF; border: 3px solid #0369A1;
+      display: grid; place-items: center; font-size: 36px; font-weight: 900; color: #0F172A;
+    }
+    .ph-tile.vowel { border-color: #BE123C; color: #BE123C; background: #FFF1F2; }
+    .ph-tile.magice { border-color: #B45309; color: #92400E; background: #FEF3C7; }
+    .ph-hl { color: #BE123C; text-decoration: underline; text-decoration-thickness: 3px; }
+
+    /* 4-Pic Flash & Match */
+    .pic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pic-card {
+      border: 2.5px solid #CBD5E1; background: #FFF; border-radius: 20px; padding: 16px 10px;
+      text-align: center; cursor: pointer; min-height: 112px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; transition: transform 0.12s ease; font-family: inherit;
+    }
+    body.eye-care .pic-card:not(.ok):not(.bad) { background: #FCF8EE; border-color: #CBB991; }
+    .pic-card:hover:not(:disabled) { transform: translateY(-2px); border-color: #0369A1; }
+    .pic-card.ok { background: #DCFCE7; border-color: #047857; }
+    .pic-card.bad { background: #FFE4E6; border-color: #BE123C; }
+    .pic-ico { font-size: 44px; line-height: 1; }
+
+    .match-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .m-tile {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink); border-radius: 14px;
+      padding: 10px 8px; min-height: 60px; font-size: 14px; font-weight: 900; cursor: pointer;
+      font-family: inherit; word-break: break-word;
+    }
+    body.eye-care .m-tile:not(.sel):not(.done) { background: #FCF8EE; border-color: #CBB991; }
+    .m-tile.sel { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .m-tile.done { opacity: 0.24; cursor: default; }
+
+    /* AB Loop & Blind Listening */
+    .sent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 11px 14px; border: 2px solid var(--border); border-radius: 15px;
+      background: var(--soft); margin-bottom: 8px;
+    }
+    .sent-row.in-ab { border-color: #0369A1; background: #EFF6FF; }
+    body.eye-care .sent-row.in-ab { background: #EAE0C4; border-color: #075985; }
+    .sent-row.now-playing { border-color: #047857; background: #DCFCE7; box-shadow: 0 4px 12px rgba(4,120,87,0.18); }
+    .peek-btn {
+      background: transparent; border: none; padding: 8px 4px; text-align: left;
+      font-family: inherit; font-size: 16px; font-weight: 900; color: var(--ink);
+      cursor: pointer; border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center;
+    }
+    .blind-blur { filter: blur(6px); user-select: none; transition: filter 0.16s ease; }
+
+    .info-box {
+      padding: 12px 15px; border-radius: 16px; background: #FFFBEB; border: 2px solid #F59E0B;
+      color: #78350F; font-size: 13.5px; font-weight: 800; margin-top: 10px;
+    }
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      max-width: 92vw; text-align: center;
+    }
+    @media (max-width: 820px) {
+      .tab-bar { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 10px 10px 80px; }
+      .word-grid { grid-template-columns: 1fr; }
+      .ctrl-lbl { min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Study Hub Unified Top Breadcrumb & Quick-Switch Bar -->
+<style>
+  #study-hub-topnav {
+    position: sticky; top: 0;
+    z-index: 45;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.eye-care #study-hub-topnav {
+    background: rgba(247, 240, 222, 0.97);
+    border-bottom-color: #D2C099;
+    color: #2C2416;
+  }
+  .sh-top-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+  .sh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sh-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #1E293B;
+    color: #FFFFFF !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .sh-home-btn:hover { background: #0F172A; transform: translateY(-1px); }
+  .sh-home-btn:focus-visible, .sh-qlink:focus-visible, .sh-eye-btn:focus-visible, .sh-crumb a:focus-visible {
+    outline: 3px solid #0369A1;
+    outline-offset: 2px;
+  }
+  .sh-crumb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  body.eye-care .sh-crumb { color: #5C4E37; }
+  .sh-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369A1;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 4px 6px;
+  }
+  .sh-crumb a:hover { text-decoration: underline; }
+  body.eye-care .sh-crumb a { color: #075985; }
+  .sh-crumb-sep { color: #64748B; font-weight: 900; }
+  body.eye-care .sh-crumb-sep { color: #5C4E37; }
+  .sh-crumb-cur {
+    color: #0F172A;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.eye-care .sh-crumb-cur { color: #2C2416; }
+  .sh-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sh-qnav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .sh-qlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .sh-qlink:hover { background: #E2E8F0; border-color: #94A3B8; }
+  body.eye-care .sh-qlink:not(.sh-active) {
+    background: #FCF8EE;
+    border-color: #CBB991;
+    color: #2C2416 !important;
+  }
+  .sh-qlink.sh-active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF !important;
+  }
+  .sh-eye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.eye-care .sh-eye-btn {
+    background: #14532D;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  @media (max-width: 760px) {
+    .sh-top-inner { padding: 6px 10px; gap: 6px; }
+    .sh-qnav { display: none; }
+    .sh-crumb { font-size: 12.5px; }
+    .sh-home-btn { padding: 8px 11px; font-size: 13px; }
+  }
+  @media print {
+    #study-hub-topnav { display: none !important; }
+  }
+  
+</style>
+<header id="study-hub-topnav" role="banner">
+  <div class="sh-top-inner">
+    <div class="sh-left">
+      <a class="sh-home-btn" href="/" aria-label="返回奇幻学习探险乐园首页">← 返回首页</a>
+      <nav aria-label="面包屑导航">
+        <ol class="sh-crumb">
+          <li><a href="/">🏠 奇幻学习乐园</a></li>
+          <li class="sh-crumb-sep" aria-hidden="true">›</li>
+          <li class="sh-crumb-cur" aria-current="page"><span>🎧</span><span>1–6 年级英语全能实验室</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink sh-active" href="/english-lab/" aria-current="page">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink" href="/methods/">🧠 方法</a></nav>
+      <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var KEY = 'study_hub_eye_care_v1';
+  var btn = document.getElementById('sh-top-eye');
+  function applyEye() {
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(_) {}
+    document.body.classList.toggle('eye-care', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '🌿 暖纸' : '☀️ 护眼';
+    }
+  }
+  applyEye();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = !document.body.classList.contains('eye-care');
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch(_) {}
+      applyEye();
+      window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+    });
+  }
+  window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
+  window.addEventListener('pageshow', applyEye);
+  window.addEventListener('studyhub-eye-change', applyEye);
+})();
+</script>
+
+  <div class="wrap" id="app"></div>
+  <script src="vocab-data.js"></script>
+  <script>
+    const STORE_KEY = 'english_lab_v1';
+    const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
+    const SHARED_HIST_KEY = 'study_hub_history_v1';
+    const SHARED_LAST_KEY = 'study_hub_last_played_v1';
+    const SHARED_DAILY_KEY = 'study_hub_daily_v1';
+
+    const ED_SHORT = { hujiao: '沪教', pep_sl: '人教一起', pep: '人教PEP', fltrp: '外研', yilin: '译林' };
+
+    const VOICE_PROFILES = [
+      { id: 'uk_f', label: '👩‍🏫 英音女老师 (Sonia)', accent: 'gb', youdaoType: 1, desc: '温柔清晰 BBC 风格外教女声（推荐）' },
+      { id: 'us_f', label: '👩‍🎓 美音女老师 (Jenny)', accent: 'us', youdaoType: 2, desc: '明快自然标准美式外教女声' },
+      { id: 'uk_m', label: '👨‍🏫 英音男老师 (Ryan)', accent: 'gb', youdaoType: 1, desc: '温暖沉稳英式外教男声' },
+      { id: 'sys',  label: '🗣️ 本机系统语音', accent: 'gb', youdaoType: 0, desc: '纯离线使用设备自带语音' }
+    ];
+
+    const SPEED_PRESETS = [
+      { v: 0.65, label: '🐌 超慢精听 0.65x' },
+      { v: 0.78, label: '🐢 慢速清晰 0.78x' },
+      { v: 0.88, label: '🙂 轻松标准 0.88x' },
+      { v: 1.00, label: '🚀 流畅原速 1.00x' }
+    ];
+
+    const FALLBACK_DATA = {
+      editions: [{ id: 'all', name: '全版本融合', short: '全版本融合', icon: '🌟', grades: [1,2,3,4,5,6], desc: '内置精简词库' }],
+      topics: [{ id: 'all', label: '全部主题' }],
+      words: [
+        { w: 'apple', cn: 'n. 苹果', uk: 'ˈæpl', us: '', ico: '🍎', t: 'food', fg: 1, ed: { hujiao: 1, pep_sl: 1, pep: 3 } },
+        { w: 'book', cn: 'n. 书', uk: 'bʊk', us: '', ico: '📘', t: 'school', fg: 1, ed: { hujiao: 1, pep_sl: 1, pep: 3 } },
+        { w: 'cat', cn: 'n. 猫', uk: 'kæt', us: '', ico: '🐱', t: 'animals', fg: 1, ed: { hujiao: 1, pep_sl: 1, pep: 3 } },
+        { w: 'dog', cn: 'n. 狗', uk: 'dɒɡ', us: '', ico: '🐶', t: 'animals', fg: 1, ed: { hujiao: 1, pep_sl: 1, pep: 3 } }
+      ],
+      sentences: [
+        { g: 1, ed: ['hujiao','pep_sl'], topic: '问候', en: 'Hello! Nice to meet you!', cn: '你好！很高兴认识你！', key: 'Nice to meet you', grammar: '问候句型' }
+      ],
+      listenTexts: [
+        { g: 1, title: 'G1 · A Sunny Morning', lines: [{ en: 'Good morning! The sun is bright today.', cn: '早上好！今天阳光灿烂。' }] }
+      ],
+      phonics: [
+        { kind: 'magice', group: '魔法 e (CVCe)', base: ['c','a','p'], magic: 'cape', baseCn: '鸭舌帽 /æ/', magicCn: '披风 /eɪ/', pattern: 'a_e' }
+      ]
+    };
+
+    const DATA = (window.EN_LAB_DATA && Array.isArray(window.EN_LAB_DATA.words) && window.EN_LAB_DATA.words.length)
+      ? window.EN_LAB_DATA
+      : FALLBACK_DATA;
+
+    const ALL_WORDS = DATA.words;
+    const ALL_SENTENCES = (DATA.sentences || []).map((s, idx) => Object.assign({ _aid: 's' + idx }, s));
+    const LISTEN_TEXTS = (DATA.listenTexts || FALLBACK_DATA.listenTexts).map((t, pi) => ({
+      g: t.g,
+      title: t.title,
+      lines: (t.lines || []).map((l, li) => Object.assign({ _aid: `p${pi}_${li}` }, l))
+    }));
+    const PHONICS_RULES = DATA.phonics || FALLBACK_DATA.phonics;
+    const EDITIONS = DATA.editions || FALLBACK_DATA.editions;
+    const TOPICS = DATA.topics || FALLBACK_DATA.topics;
+
+    function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function localTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function syncHubActivity() {
+      const today = localTodayStr();
+      try {
+        const rawH = localStorage.getItem(SHARED_HIST_KEY);
+        const h = rawH ? JSON.parse(rawH) : {};
+        const hist = isPlainObj(h) ? h : {};
+        const cur = isPlainObj(hist[today]) ? hist[today] : { focusMin: 0, acts: 0 };
+        hist[today] = { focusMin: Number(cur.focusMin) || 0, acts: (Number(cur.acts) || 0) + 1 };
+        localStorage.setItem(SHARED_HIST_KEY, JSON.stringify(hist));
+      } catch (_) {}
+      try { localStorage.setItem(SHARED_LAST_KEY, JSON.stringify({ id: 'english-lab', ts: Date.now() })); } catch (_) {}
+      try {
+        const rawD = localStorage.getItem(SHARED_DAILY_KEY);
+        if (rawD) {
+          const d = JSON.parse(rawD);
+          if (isPlainObj(d)) { d.launchedDate = today; localStorage.setItem(SHARED_DAILY_KEY, JSON.stringify(d)); }
+        }
+      } catch (_) {}
+    }
+    function showToast(msg) {
+      const old = document.querySelector('.toast'); if (old) old.remove();
+      const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+
+    function loadStore() {
+      const def = {
+        dictDone: 0, phonicsDone: {}, picScore: 0, matchBestSec: 0, shadowCount: 0, xp: 0,
+        mastered: {}, starred: {}, sentDone: {}, voice: 'uk_f', rate: 0.78, edition: 'all', grade: 5
+      };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        if (!isPlainObj(p)) return def;
+        const validEd = EDITIONS.some(e => e.id === p.edition) ? p.edition : 'all';
+        const validVoice = VOICE_PROFILES.some(v => v.id === p.voice)
+          ? p.voice
+          : (p.accent === 'us' ? 'us_f' : 'uk_f');
+        const validRate = SPEED_PRESETS.some(sp => sp.v === Number(p.rate)) ? Number(p.rate) : 0.78;
+        const gr = Number(p.grade);
+        return {
+          dictDone: Number.isFinite(Number(p.dictDone)) ? Math.max(0, Math.floor(Number(p.dictDone))) : 0,
+          phonicsDone: isPlainObj(p.phonicsDone) ? p.phonicsDone : {},
+          picScore: Number.isFinite(Number(p.picScore)) ? Math.max(0, Math.floor(Number(p.picScore))) : 0,
+          matchBestSec: Number.isFinite(Number(p.matchBestSec)) ? Math.max(0, Math.floor(Number(p.matchBestSec))) : 0,
+          shadowCount: Number.isFinite(Number(p.shadowCount)) ? Math.max(0, Math.floor(Number(p.shadowCount))) : 0,
+          xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0,
+          mastered: isPlainObj(p.mastered) ? p.mastered : {},
+          starred: isPlainObj(p.starred) ? p.starred : {},
+          sentDone: isPlainObj(p.sentDone) ? p.sentDone : {},
+          voice: validVoice,
+          rate: validRate,
+          edition: validEd,
+          grade: (gr >= 1 && gr <= 6) ? gr : 5
+        };
+      } catch (_) { return def; }
+    }
+    const store = loadStore();
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {} }
+
+    function getVoiceProfile() {
+      return VOICE_PROFILES.find(v => v.id === store.voice) || VOICE_PROFILES[0];
+    }
+
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const qEd = qs.get('ed');
+      if (qEd && EDITIONS.some(e => e.id === qEd)) store.edition = qEd;
+      const qG = Number(qs.get('g') || qs.get('grade'));
+      if (qG >= 1 && qG <= 6) store.grade = qG;
+    } catch (_) {}
+
+    function ensureValidGradeForEdition() {
+      const edMeta = EDITIONS.find(e => e.id === store.edition) || EDITIONS[0];
+      if (!edMeta.grades.includes(store.grade)) store.grade = edMeta.grades[0];
+    }
+    ensureValidGradeForEdition();
+
+    function syncEye() {
+      let on = false;
+      try { on = localStorage.getItem(SHARED_EYE_KEY) === '1'; } catch (_) {}
+      document.body.classList.toggle('eye-care', on);
+      const b = document.getElementById('btn-en-eye');
+      if (b) { b.textContent = on ? '🌿 暖纸' : '☀️ 晴空'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    }
+    window.addEventListener('storage', e => { if (!e || e.key === SHARED_EYE_KEY) syncEye(); });
+    window.addEventListener('pageshow', syncEye);
+    window.addEventListener('studyhub-eye-change', syncEye);
+
+    const EDITION_TOTALS = { all: ALL_WORDS.length };
+    EDITIONS.forEach(e => {
+      if (e.id === 'all') return;
+      EDITION_TOTALS[e.id] = ALL_WORDS.filter(x => x.ed && x.ed[e.id] != null).length;
+    });
+
+    function getGradeWords(edId, grade) {
+      if (edId === 'all') return ALL_WORDS.filter(x => x.fg === grade);
+      return ALL_WORDS.filter(x => x.ed && x.ed[edId] === grade);
+    }
+
+    function getGradeSentences(edId, grade, showAllGrades) {
+      return ALL_SENTENCES.filter(s => {
+        const gOk = showAllGrades ? true : s.g === grade;
+        const edOk = edId === 'all' || !s.ed || s.ed.includes(edId);
+        return gOk && edOk;
+      });
+    }
+
+    // =========================================================================
+    // Studio Human Voice Engine (iPad Safari autoplay-safe single Audio player
+    // + pre-generated Neural Studio MP3s + Youdao real human dictionary audio
+    // + calibrated slower speed + automatic enhanced local TTS fallback)
+    // =========================================================================
+    const NOVELTY_RE = /Bells|Boing|Bubbles|Cellos|Trinoids|Zarvox|Whisper|Bad News|Bahh|Good News|Jester|Organ|Superstar|Wobble|Albert|Fred|Kathy|Junior|Ralph/i;
+    const audioPlayer = new Audio();
+    audioPlayer.preload = 'auto';
+
+    let speakToken = 0, speakTimer = null, audioLoadTimer = null;
+    let abTimer = null, dictNextTimer = null, dictFallbackTimer = null, batchTimer = null;
+
+    function cancelSpeech() {
+      speakToken++;
+      if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+      if (audioLoadTimer) { clearTimeout(audioLoadTimer); audioLoadTimer = null; }
+      try {
+        audioPlayer.onended = null;
+        audioPlayer.onerror = null;
+        audioPlayer.pause();
+      } catch (_) {}
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    function speakLocalTTS(text, rate, myToken, onend) {
+      if (myToken !== speakToken) return;
+      if (!('speechSynthesis' in window)) { if (onend) onend(); return; }
+      // Calibrate Apple/browser Web Speech slower so 0.78x truly feels unhurried
+      const calRate = Math.max(0.45, Math.min(1.0, (rate || store.rate || 0.78) * 0.88));
+      speakTimer = setTimeout(() => {
+        if (myToken !== speakToken) return;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          const vp = getVoiceProfile();
+          const wantUs = vp.accent === 'us';
+          u.lang = wantUs ? 'en-US' : 'en-GB';
+          u.rate = calRate;
+          const vs = window.speechSynthesis.getVoices().filter(v => !NOVELTY_RE.test(v.name) && (v.lang || '').toLowerCase().startsWith('en'));
+          // Strongly prefer Enhanced / Premium / Natural / Siri voices over compact robotic voices
+          const rankVoice = (v) => {
+            let sc = 0;
+            const n = v.name || '';
+            const l = (v.lang || '').toLowerCase();
+            if (wantUs ? l.includes('us') : l.includes('gb')) sc += 20;
+            if (/Premium|Enhanced|Natural|Neural|Siri/i.test(n)) sc += 30;
+            if (vp.id === 'uk_m' && /Daniel|Arthur|Oliver|Malcolm|Ryan/i.test(n)) sc += 15;
+            if (vp.id === 'uk_f' && /Serena|Martha|Stephanie|Kate|Sonia/i.test(n)) sc += 15;
+            if (vp.id === 'us_f' && /Ava|Samantha|Allison|Zoe|Nicky|Jenny/i.test(n)) sc += 15;
+            return sc;
+          };
+          vs.sort((a, b) => rankVoice(b) - rankVoice(a));
+          if (vs[0]) { u.voice = vs[0]; u.lang = vs[0].lang; }
+          if (onend) {
+            let done = false;
+            const fire = () => { if (!done && myToken === speakToken) { done = true; onend(); } };
+            u.onend = fire;
+            u.onerror = fire;
+          }
+          window.speechSynthesis.speak(u);
+        } catch (_) { if (onend && myToken === speakToken) onend(); }
+      }, 30);
+    }
+
+    function playAudioUrl(url, playbackRate, myToken, onend, onfail) {
+      if (myToken !== speakToken) return;
+      let settled = false;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        if (audioLoadTimer) { clearTimeout(audioLoadTimer); audioLoadTimer = null; }
+        audioPlayer.onended = null;
+        audioPlayer.onerror = null;
+        if (myToken !== speakToken) return;
+        if (ok) { if (onend) onend(); }
+        else { if (onfail) onfail(); }
+      };
+      audioLoadTimer = setTimeout(() => {
+        if (!settled && audioPlayer.readyState < 2) {
+          try { audioPlayer.pause(); } catch (_) {}
+          done(false);
+        }
+      }, 4200);
+      try {
+        audioPlayer.pause();
+        audioPlayer.src = url;
+        audioPlayer.preservesPitch = true;
+        audioPlayer.mozPreservesPitch = true;
+        audioPlayer.webkitPreservesPitch = true;
+        const safeRate = Math.max(0.55, Math.min(1.15, playbackRate || 0.85));
+        audioPlayer.playbackRate = safeRate;
+        audioPlayer.onended = () => done(true);
+        audioPlayer.onerror = () => done(false);
+        const p = audioPlayer.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            // Re-apply playbackRate after play resolves for iPadOS Safari quirk
+            try { audioPlayer.playbackRate = safeRate; } catch (_) {}
+          }).catch(() => done(false));
+        }
+      } catch (_) {
+        done(false);
+      }
+    }
+
+    /**
+     * Unified human-voice speech API.
+     * opts: { rate?: number, audioId?: string, isWord?: boolean, repeat?: number, onend?: fn }
+     */
+    function speakEn(text, opts) {
+      const o = (typeof opts === 'number') ? { rate: opts } : (opts || {});
+      cancelSpeech();
+      const myToken = speakToken;
+      const rate = o.rate || store.rate || 0.78;
+      const onend = o.onend;
+      const vp = getVoiceProfile();
+
+      // 1. Pre-generated Studio Neural MP3 for all 180 core sentences + 60 listening passage lines
+      //    (Base MP3 was recorded at calm -12% teacher cadence, so 0.78x -> ~0.88 playbackRate = crystal clear!)
+      if (o.audioId && vp.id !== 'sys') {
+        const mp3Rate = rate <= 0.66 ? 0.76 : rate <= 0.80 ? 0.88 : rate <= 0.90 ? 0.96 : 1.04;
+        const url = `audio/${vp.id}/${encodeURIComponent(o.audioId)}.mp3`;
+        playAudioUrl(url, mp3Rate, myToken, onend, () => speakLocalTTS(text, rate, myToken, onend));
+        return;
+      }
+
+      // 2. Real Human Dictionary MP3 via China-direct Youdao CDN for words & short phrases (<= 4 words)
+      const cleanWord = String(text || '').trim();
+      const wordCount = cleanWord.split(/\s+/).filter(Boolean).length;
+      const isShortWord = o.isWord || (wordCount <= 4 && !/[.!?]/.test(cleanWord));
+      if (isShortWord && vp.id !== 'sys' && vp.youdaoType > 0) {
+        const yRate = rate <= 0.66 ? 0.74 : rate <= 0.80 ? 0.84 : rate <= 0.90 ? 0.92 : 1.00;
+        const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanWord)}&type=${vp.youdaoType}`;
+        const reps = o.repeat === 2 ? 2 : 1;
+        const playRep = (left) => {
+          if (myToken !== speakToken) return;
+          playAudioUrl(url, yRate, myToken, () => {
+            if (myToken !== speakToken) return;
+            if (left > 1) {
+              speakTimer = setTimeout(() => playRep(left - 1), 650);
+            } else if (onend) {
+              onend();
+            }
+          }, () => speakLocalTTS(reps === 2 ? `${cleanWord}. ${cleanWord}.` : cleanWord, rate, myToken, onend));
+        };
+        playRep(reps);
+        return;
+      }
+
+      // 3. Calibrated Enhanced Local TTS fallback
+      speakLocalTTS(text, rate, myToken, onend);
+    }
+
+    const PAGE_SIZE = 20;
+    const ui = {
+      // Scientific acquisition order: listen -> phonics -> recall -> dict | bank (reference & review hub)
+      tab: 'listen',
+      listenSource: 'passage', // 'passage' | 'sentences' | 'words'
+      listenWordPage: 0,
+      txtIdx: 0,
+      pinA: 0,
+      pinB: 3,
+      blindOn: false,
+      peekMap: {},
+      loopRunning: false,
+      loopCur: 0,
+      sleepSec: 0,
+      sleepTimer: null,
+      recState: 'idle',
+      recUrl: '',
+
+      phGroup: '魔法 e (CVCe)',
+      phIdx: 0,
+      phMagicOn: false,
+
+      picTarget: null,
+      picOpts: [],
+      picPicked: -1,
+      picLastWord: '',
+      matchTiles: [],
+      matchSel: -1,
+      matchStart: 0,
+      matchDoneSec: 0,
+
+      dictSource: 'random', // 'random' | 'page' | 'unmastered' | 'starred'
+      dictCount: 10,
+      dictMode: 'paper',
+      dictPause: 6,
+      dictRunning: false,
+      dictIdx: 0,
+      dictList: [],
+      dictTimer: null,
+      dictReveal: false,
+      dictTyped: '',
+      dictScore: 0,
+      dictFb: '',
+
+      bankSub: 'words',
+      search: '',
+      topic: 'all',
+      statusFilter: 'all',
+      page: 0,
+      batchPlaying: false,
+      batchIdx: -1,
+      sentAllGrades: false,
+      sentQuizMode: false,
+      sentRevMap: {},
+      sentPlaying: false,
+      sentPlayIdx: -1
+    };
+
+    function getActiveListenLines() {
+      if (ui.listenSource === 'sentences') {
+        const list = getGradeSentences(store.edition, store.grade, false);
+        return list.length ? list.map(s => ({ en: s.en, cn: s.cn, _aid: s._aid, isWord: false })) : LISTEN_TEXTS[0].lines;
+      }
+      if (ui.listenSource === 'words') {
+        const gWords = getGradeWords(store.edition, store.grade);
+        const totalP = Math.max(1, Math.ceil(gWords.length / PAGE_SIZE));
+        if (ui.listenWordPage >= totalP) ui.listenWordPage = 0;
+        const slice = gWords.slice(ui.listenWordPage * PAGE_SIZE, (ui.listenWordPage + 1) * PAGE_SIZE);
+        return slice.map(w => ({
+          en: w.w,
+          cn: `${w.ico} ${getIpa(w) ? getIpa(w) + ' · ' : ''}${w.cn}`,
+          _aid: '',
+          isWord: true
+        }));
+      }
+      const t = LISTEN_TEXTS[ui.txtIdx] || LISTEN_TEXTS[0];
+      return t.lines;
+    }
+
+    function syncDefaultPassageForGrade() {
+      const idx = LISTEN_TEXTS.findIndex(t => t.g === store.grade);
+      ui.txtIdx = idx >= 0 ? idx : 0;
+      ui.listenWordPage = 0;
+      const lines = getActiveListenLines();
+      ui.pinA = 0;
+      ui.pinB = Math.max(0, Math.min(lines.length - 1, 4));
+      ui.peekMap = {};
+    }
+
+    let mediaRecorder = null, recStream = null, recPending = false, recGen = 0;
+    function stopRec(abort) {
+      if (abort) recGen++;
+      const mr = mediaRecorder;
+      mediaRecorder = null;
+      if (mr) {
+        if (abort) { mr.onstop = null; mr.ondataavailable = null; }
+        try { if (mr.state !== 'inactive') mr.stop(); } catch (_) {}
+      }
+      if (recStream) {
+        try { recStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        recStream = null;
+      }
+      if (abort) ui.recState = ui.recUrl ? 'ready' : 'idle';
+    }
+    function revokeRecUrl() {
+      if (ui.recUrl) {
+        try { URL.revokeObjectURL(ui.recUrl); } catch (_) {}
+        ui.recUrl = '';
+      }
+    }
+    function stopAllTimers() {
+      if (ui.dictTimer) { clearTimeout(ui.dictTimer); ui.dictTimer = null; }
+      if (dictNextTimer) { clearTimeout(dictNextTimer); dictNextTimer = null; }
+      if (dictFallbackTimer) { clearTimeout(dictFallbackTimer); dictFallbackTimer = null; }
+      ui.dictRunning = false;
+      if (batchTimer) { clearTimeout(batchTimer); batchTimer = null; }
+      ui.batchPlaying = false; ui.batchIdx = -1;
+      ui.sentPlaying = false; ui.sentPlayIdx = -1;
+      if (ui.sleepTimer) { clearInterval(ui.sleepTimer); ui.sleepTimer = null; }
+      ui.sleepSec = 0;
+      if (abTimer) { clearTimeout(abTimer); abTimer = null; }
+      ui.loopRunning = false;
+      cancelSpeech();
+      stopRec(true);
+    }
+    window.addEventListener('beforeunload', () => { stopAllTimers(); revokeRecUrl(); });
+    window.addEventListener('pagehide', () => { stopAllTimers(); revokeRecUrl(); });
+
+    function getFilteredWords() {
+      let list = getGradeWords(store.edition, store.grade);
+      if (ui.topic !== 'all') list = list.filter(x => x.t === ui.topic);
+      if (ui.statusFilter === 'mastered') list = list.filter(x => store.mastered[x.w.toLowerCase()]);
+      else if (ui.statusFilter === 'unmastered') list = list.filter(x => !store.mastered[x.w.toLowerCase()]);
+      else if (ui.statusFilter === 'starred') list = list.filter(x => store.starred[x.w.toLowerCase()]);
+      const q = ui.search.trim().toLowerCase();
+      if (q) list = list.filter(x => x.w.toLowerCase().includes(q) || x.cn.toLowerCase().includes(q));
+      return list;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function nextPicQ() {
+      let pool = getGradeWords(store.edition, store.grade);
+      if (pool.length < 4) pool = ALL_WORDS;
+      const shuf = shuffle(pool);
+      const picked = [];
+      const usedIco = new Set();
+      for (const item of shuf) {
+        if (picked.length >= 4) break;
+        if (!usedIco.has(item.ico)) { picked.push(item); usedIco.add(item.ico); }
+      }
+      for (const item of shuf) {
+        if (picked.length >= 4) break;
+        if (!picked.includes(item)) picked.push(item);
+      }
+      ui.picOpts = picked;
+      const candidates = picked.filter(x => x.w !== ui.picLastWord);
+      ui.picTarget = (candidates.length ? candidates : picked)[Math.floor(Math.random() * (candidates.length || picked.length))];
+      ui.picLastWord = ui.picTarget ? ui.picTarget.w : '';
+      ui.picPicked = -1;
+    }
+
+    function initMatch() {
+      let pool = getGradeWords(store.edition, store.grade);
+      if (pool.length < 6) pool = ALL_WORDS;
+      const chosen = shuffle(pool).slice(0, 6);
+      const tiles = [];
+      chosen.forEach(item => {
+        tiles.push({ id: item.w, label: item.w, kind: 'en', done: false });
+        const shortCn = item.cn.replace(/^[a-z./]+\s+/i, '').split(/[；;，,]/)[0].slice(0, 10);
+        tiles.push({ id: item.w, label: `${item.ico} ${shortCn}`, kind: 'cn', done: false });
+      });
+      ui.matchTiles = shuffle(tiles);
+      ui.matchSel = -1; ui.matchStart = 0; ui.matchDoneSec = 0;
+    }
+
+    function getIpa(item) {
+      const wantUs = getVoiceProfile().accent === 'us';
+      const ipa = wantUs ? (item.us || item.uk) : (item.uk || item.us);
+      return ipa ? `/${ipa}/` : '';
+    }
+
+    syncDefaultPassageForGrade();
+    nextPicQ();
+    initMatch();
+
+    function totalEnStars() {
+      const a = Math.min(4, store.dictDone);
+      const b = Math.min(6, Object.keys(store.phonicsDone).length);
+      const c = Math.min(4, Math.floor(store.picScore / 2));
+      const d = Math.min(4, store.shadowCount + (store.matchBestSec > 0 ? 1 : 0));
+      const e = Math.min(4, Math.floor(Object.keys(store.mastered).length / 5));
+      return Math.min(18, a + b + c + d + e);
+    }
+
+    function highlightListenRow(idx) {
+      document.querySelectorAll('.sent-row.now-playing').forEach(el => el.classList.remove('now-playing'));
+      const cur = document.getElementById('lrow-' + idx);
+      if (cur) {
+        cur.classList.add('now-playing');
+        try { cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+      }
+    }
+
+    function playAbLoopStep() {
+      if (!ui.loopRunning) return;
+      const lines = getActiveListenLines();
+      if (!lines.length) { stopAllTimers(); render(); return; }
+      const maxI = lines.length - 1;
+      const a = Math.min(Math.min(ui.pinA, ui.pinB), maxI);
+      const b = Math.min(Math.max(ui.pinA, ui.pinB), maxI);
+      if (ui.loopCur < a || ui.loopCur > b) ui.loopCur = a;
+      const line = lines[ui.loopCur];
+      highlightListenRow(ui.loopCur);
+      speakEn(line.en, {
+        rate: store.rate,
+        audioId: line._aid || '',
+        isWord: !!line.isWord,
+        repeat: line.isWord ? 2 : 1,
+        onend: () => {
+          if (!ui.loopRunning) return;
+          ui.loopCur = ui.loopCur >= b ? a : ui.loopCur + 1;
+          abTimer = setTimeout(playAbLoopStep, 850);
+        }
+      });
+    }
+
+    function fmtSleepLabel(sec) {
+      if (sec <= 0) return '🌙 5 分钟睡前熏听';
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `🌙 睡前定时 ${m}:${String(s).padStart(2, '0')}（点此取消）`;
+    }
+
+    function renderEditionBadges(item) {
+      const edMap = item.ed || {};
+      const entries = Object.entries(edMap).sort((a, b) => a[1] - b[1]);
+      let html = entries.map(([k, g]) => {
+        const cls = (g === item.fg) ? 'ed-tag primary-g' : 'ed-tag';
+        return `<span class="${cls}">${esc(ED_SHORT[k] || k)}G${g}</span>`;
+      }).join('');
+      if (store.edition !== 'all' && store.grade > item.fg) {
+        html += `<span class="ed-tag fused-note" title="全版本融合时该词归入低年级去重">融合归 G${item.fg}</span>`;
+      }
+      return html;
+    }
+
+    function renderWordGridSection() {
+      const filtered = getFilteredWords();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (ui.page >= totalPages) ui.page = totalPages - 1;
+      if (ui.page < 0) ui.page = 0;
+      const start = ui.page * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+      const edMeta = EDITIONS.find(e => e.id === store.edition) || EDITIONS[0];
+
+      return `
+        <div class="pager">
+          <div style="font-size:13px;font-weight:900;color:var(--ink);">
+            当前筛选：<b>${filtered.length}</b> 词（${esc(edMeta.short)} · ${store.grade} 年级）｜ 第 <b>${ui.page + 1}</b> / ${totalPages} 组
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            ${!ui.batchPlaying
+              ? `<button type="button" class="btn green" id="btn-batch-play" ${slice.length ? '' : 'disabled'}>▶ 真人连播本组（${slice.length}词）</button>`
+              : `<button type="button" class="btn rose" id="btn-batch-stop">⏹ 停止连播（${ui.batchIdx + 1}/${slice.length}）</button>`}
+            <button type="button" class="btn amber" id="btn-send-dict" ${slice.length ? '' : 'disabled'}>✍️ 送去听写本组</button>
+            <button type="button" class="btn ghost" id="btn-pg-prev" ${ui.page <= 0 ? 'disabled' : ''}>← 上一组</button>
+            <button type="button" class="btn ghost" id="btn-pg-next" ${ui.page >= totalPages - 1 ? 'disabled' : ''}>下一组 →</button>
+          </div>
+        </div>
+        ${totalPages > 1 ? `
+          <div class="chip-row" style="margin-bottom:8px;">
+            ${Array.from({ length: totalPages }, (_, pi) => `<button type="button" class="chip ${ui.page === pi ? 'active' : ''}" data-pg="${pi}">第 ${pi + 1} 组 (${pi * PAGE_SIZE + 1}–${Math.min(filtered.length, (pi + 1) * PAGE_SIZE)})</button>`).join('')}
+          </div>
+        ` : ''}
+        ${slice.length === 0 ? `
+          <div class="info-box">🔍 当前筛选条件下暂无单词，点「全部主题」或清空搜索词试试看！</div>
+        ` : `
+          <div class="word-grid">
+            ${slice.map((item, idx) => {
+              const k = item.w.toLowerCase();
+              const isM = !!store.mastered[k];
+              const isS = !!store.starred[k];
+              const isP = ui.batchPlaying && ui.batchIdx === idx;
+              return `
+                <article class="w-card ${isM ? 'mastered' : ''} ${isP ? 'playing' : ''}" id="wcard-${idx}">
+                  <div class="w-top">
+                    <div class="w-word-wrap">
+                      <div class="w-word"><span>${item.ico}</span><span>${esc(item.w)}</span></div>
+                      ${getIpa(item) ? `<div class="w-ipa">${esc(getIpa(item))}</div>` : ''}
+                    </div>
+                    <button type="button" class="mini-btn spk" data-sayw="${esc(item.w)}" aria-label="朗读 ${esc(item.w)}">🔊</button>
+                  </div>
+                  <div class="w-cn">${esc(item.cn)}</div>
+                  <div class="w-badges">${renderEditionBadges(item)}</div>
+                  <div class="w-actions">
+                    <button type="button" class="mini-btn" data-sloww="${esc(item.w)}" aria-label="慢速朗读 ${esc(item.w)}">🐢 超慢</button>
+                    <button type="button" class="mini-btn ${isM ? 'ok' : ''}" data-mast="${esc(k)}" aria-pressed="${isM}">${isM ? '✅ 已掌握' : '⭕ 打卡'}</button>
+                    <button type="button" class="mini-btn ${isS ? 'star' : ''}" data-star="${esc(k)}" aria-pressed="${isS}">${isS ? '📌 生词' : '☆ 收藏'}</button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function bindWordGridEvents() {
+      const filtered = getFilteredWords();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      const slice = filtered.slice(ui.page * PAGE_SIZE, (ui.page + 1) * PAGE_SIZE);
+
+      document.querySelectorAll('[data-pg]').forEach(b => b.addEventListener('click', () => {
+        stopAllTimers(); ui.page = Number(b.dataset.pg); updateVocabGridOnly();
+      }));
+      const prev = document.getElementById('btn-pg-prev');
+      if (prev) prev.addEventListener('click', () => { if (ui.page > 0) { stopAllTimers(); ui.page--; updateVocabGridOnly(); } });
+      const next = document.getElementById('btn-pg-next');
+      if (next) next.addEventListener('click', () => { if (ui.page < totalPages - 1) { stopAllTimers(); ui.page++; updateVocabGridOnly(); } });
+
+      document.querySelectorAll('[data-sayw]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.sayw, { isWord: true, rate: store.rate })));
+      document.querySelectorAll('[data-sloww]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.sloww, { isWord: true, rate: 0.65 })));
+
+      document.querySelectorAll('[data-mast]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.mast;
+        if (store.mastered[k]) delete store.mastered[k];
+        else { store.mastered[k] = true; store.xp += 3; syncHubActivity(); }
+        saveStore();
+        updateHeroHud();
+        updateVocabGridOnly();
+      }));
+
+      document.querySelectorAll('[data-star]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.star;
+        if (store.starred[k]) { delete store.starred[k]; showToast('已移出生词本'); }
+        else { store.starred[k] = true; showToast('📌 已加入生词本，可在第 ④ 步听写机专项听写！'); }
+        saveStore();
+        updateVocabGridOnly();
+      }));
+
+      const bPlay = document.getElementById('btn-batch-play');
+      if (bPlay) bPlay.addEventListener('click', () => {
+        stopAllTimers();
+        if (!slice.length) return;
+        ui.batchPlaying = true;
+        ui.batchIdx = 0;
+        const step = () => {
+          if (!ui.batchPlaying) return;
+          if (ui.batchIdx >= slice.length) {
+            stopAllTimers();
+            store.xp += 10; saveStore(); syncHubActivity(); updateHeroHud();
+            showToast(`🎉 本组 ${slice.length} 个单词真人连播完成！+10 XP！`);
+            updateVocabGridOnly();
+            return;
+          }
+          updateVocabGridOnly();
+          const curEl = document.getElementById('wcard-' + ui.batchIdx);
+          if (curEl && curEl.scrollIntoView) { try { curEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {} }
+          const item = slice[ui.batchIdx];
+          speakEn(item.w, {
+            isWord: true,
+            repeat: 2,
+            rate: store.rate,
+            onend: () => {
+              if (!ui.batchPlaying) return;
+              batchTimer = setTimeout(() => {
+                if (!ui.batchPlaying) return;
+                ui.batchIdx++;
+                step();
+              }, 1100);
+            }
+          });
+        };
+        step();
+      });
+
+      const bStop = document.getElementById('btn-batch-stop');
+      if (bStop) bStop.addEventListener('click', () => { stopAllTimers(); updateVocabGridOnly(); });
+
+      const sendDict = document.getElementById('btn-send-dict');
+      if (sendDict) sendDict.addEventListener('click', () => {
+        stopAllTimers();
+        ui.dictSource = 'page';
+        ui.dictCount = Math.min(20, Math.max(6, slice.length));
+        ui.tab = 'dict';
+        render();
+        showToast(`✍️ 已载入当前第 ${ui.page + 1} 组单词到听写机，点「开始听写」即可验收！`);
+      });
+    }
+
+    function updateVocabGridOnly() {
+      const box = document.getElementById('vocab-grid-area');
+      if (!box) { render(); return; }
+      box.innerHTML = renderWordGridSection();
+      bindWordGridEvents();
+    }
+
+    function updateHeroHud() {
+      const sEl = document.getElementById('hud-en-stars');
+      const mEl = document.getElementById('hud-en-mast');
+      const xEl = document.getElementById('hud-en-xp');
+      if (sEl) sEl.textContent = `⭐ ${totalEnStars()}/18`;
+      if (mEl) mEl.textContent = `📖 ${Object.keys(store.mastered).length}`;
+      if (xEl) xEl.textContent = `⚡ ${store.xp}`;
+    }
+
+    function renderSentenceHtml(sent, idx) {
+      if (!ui.sentQuizMode || !sent.key) return esc(sent.en);
+      const pos = sent.en.toLowerCase().indexOf(sent.key.toLowerCase());
+      if (pos < 0) return esc(sent.en);
+      const before = sent.en.slice(0, pos);
+      const match = sent.en.slice(pos, pos + sent.key.length);
+      const after = sent.en.slice(pos + sent.key.length);
+      const rev = !!ui.sentRevMap[idx];
+      return `${esc(before)}<button type="button" class="s-blank ${rev ? 'rev' : ''}" data-srev="${idx}" aria-pressed="${rev}">${rev ? esc(match) : '______（点击看核心短语）'}</button>${esc(after)}`;
+    }
+
+    function runPaperDictWord() {
+      if (!ui.dictRunning || ui.dictMode !== 'paper') return;
+      if (ui.dictIdx >= ui.dictList.length) {
+        stopAllTimers();
+        ui.dictReveal = true;
+        store.dictDone++;
+        store.xp += 15;
+        saveStore();
+        syncHubActivity();
+        showToast(`🎉 纸笔听写 ${ui.dictList.length} 词播报完毕！已展开答案单请核对！+15 XP`);
+        render();
+        return;
+      }
+      const it = ui.dictList[ui.dictIdx];
+      render();
+      let countdownStarted = false;
+      const startPause = () => {
+        if (countdownStarted || !ui.dictRunning) return;
+        countdownStarted = true;
+        if (dictFallbackTimer) { clearTimeout(dictFallbackTimer); dictFallbackTimer = null; }
+        ui.dictTimer = setTimeout(() => {
+          if (!ui.dictRunning) return;
+          ui.dictIdx++;
+          runPaperDictWord();
+        }, ui.dictPause * 1000);
+      };
+      dictFallbackTimer = setTimeout(startPause, 8500);
+      speakEn(it.w, { isWord: true, repeat: 2, rate: store.rate, onend: startPause });
+    }
+
+    function findPhonicsCorpusMatches(rule) {
+      const out = [];
+      const seen = new Set();
+      const targetList = [];
+      if (rule.kind === 'magice') {
+        const v = rule.base[1];
+        const re = new RegExp(`^[a-z]{1,2}${v}[bcdfghjklmnpqrstvwxyz]e$`, 'i');
+        for (const it of ALL_WORDS) {
+          if (re.test(it.w) && !seen.has(it.w.toLowerCase())) {
+            seen.add(it.w.toLowerCase());
+            targetList.push(it);
+          }
+        }
+      } else {
+        const combo = rule.combo.toLowerCase();
+        for (const dw of (rule.demo || [])) {
+          const found = ALL_WORDS.find(x => x.w.toLowerCase() === dw.toLowerCase());
+          if (found && !seen.has(dw.toLowerCase())) {
+            seen.add(dw.toLowerCase());
+            out.push(found);
+          }
+        }
+        for (const it of ALL_WORDS) {
+          if (out.length >= 18) break;
+          const wl = it.w.toLowerCase();
+          if (/^[a-z]+$/.test(wl) && wl.includes(combo) && !seen.has(wl)) {
+            seen.add(wl);
+            targetList.push(it);
+          }
+        }
+      }
+      targetList.sort((a, b) => Math.abs(a.fg - store.grade) - Math.abs(b.fg - store.grade) || a.w.length - b.w.length);
+      return out.concat(targetList).slice(0, 18);
+    }
+
+    function highlightCombo(word, combo) {
+      if (!combo) return esc(word);
+      const idx = word.toLowerCase().indexOf(combo.toLowerCase());
+      if (idx < 0) return esc(word);
+      return `${esc(word.slice(0, idx))}<span class="ph-hl">${esc(word.slice(idx, idx + combo.length))}</span>${esc(word.slice(idx + combo.length))}`;
+    }
+
+    function render() {
+      syncEye();
+      const edMeta = EDITIONS.find(e => e.id === store.edition) || EDITIONS[0];
+      const gradeWords = getGradeWords(store.edition, store.grade);
+      const gradeSents = getGradeSentences(store.edition, store.grade, ui.sentAllGrades);
+      const stars = totalEnStars();
+      const eyeOn = document.body.classList.contains('eye-care');
+      const masteredCnt = Object.keys(store.mastered).length;
+      const starredCnt = Object.keys(store.starred).length;
+
+      const phGroups = ['魔法 e (CVCe)', '元音组合', '辅音组合', 'R 控元音'];
+      const phFiltered = PHONICS_RULES.filter(r => r.group === ui.phGroup);
+      if (ui.phIdx >= phFiltered.length) ui.phIdx = 0;
+      const ph = phFiltered[ui.phIdx] || PHONICS_RULES[0];
+
+      const listenLines = getActiveListenLines();
+      const maxLineIdx = Math.max(0, listenLines.length - 1);
+      if (ui.pinA > maxLineIdx) ui.pinA = 0;
+      if (ui.pinB > maxLineIdx) ui.pinB = maxLineIdx;
+      const listenWordPages = Math.max(1, Math.ceil(gradeWords.length / PAGE_SIZE));
+
+      document.getElementById('app').innerHTML = `
+        <header class="hero">
+          <div>
+            <h1>🇬🇧 1–6 年级英语全能实验室（真人外教语音 · ${ALL_WORDS.length} 词多版本融合）</h1>
+            <p>遵循母语习得科学路线「① 先听磨耳朵 → ② 自然拼读 → ③ 闪认消消乐 → ④ 报听写验收」，并随时查阅 5 大权威教材低年级优先融合大词库！</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-n" id="hud-en-stars">⭐ ${stars}/18</div><div class="hstat-l">实验室星星</div></div>
+            <div class="hstat"><div class="hstat-n" id="hud-en-mast">📖 ${masteredCnt}</div><div class="hstat-l">已掌握单词</div></div>
+            <div class="hstat"><div class="hstat-n" id="hud-en-xp">⚡ ${store.xp}</div><div class="hstat-l">英语 XP</div></div>
+            <button type="button" class="eye-pill" id="btn-en-eye" aria-pressed="${eyeOn}" aria-label="切换护眼模式">${eyeOn ? '🌿 暖纸' : '☀️ 晴空'}</button>
+          </div>
+        </header>
+
+        <section class="ctrl-card" aria-label="教材版本、年级与真人外教发音设置">
+          <div class="ctrl-row">
+            <span class="ctrl-lbl">📚 教材版本</span>
+            ${EDITIONS.map(e => `<button type="button" class="chip ed-chip ${store.edition === e.id ? 'active' : ''}" data-ed="${e.id}">${e.icon} ${esc(e.short)} (${EDITION_TOTALS[e.id] || 0})</button>`).join('')}
+          </div>
+          <div class="ed-banner">
+            <span>${edMeta.icon} <b>${esc(edMeta.name)}</b>：${esc(edMeta.desc)}</span>
+            ${store.edition === 'all' ? `<span>✨ 1–6 年级合计 <b>${ALL_WORDS.length}</b> 词（低年级优先去重）· <b>${ALL_SENTENCES.length}</b> 句</span>` : ''}
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-lbl">🎓 年级分块</span>
+            ${[1,2,3,4,5,6].map(g => {
+              const supported = edMeta.grades.includes(g);
+              const cnt = supported ? getGradeWords(store.edition, g).length : 0;
+              return `<button type="button" class="chip ${store.grade === g ? 'active' : ''}" data-gr="${g}" ${supported ? '' : 'disabled title="该版本为三年级起点"'}>${g} 年级${supported ? ` (${cnt}词)` : ' (三起)'}</button>`;
+            }).join('')}
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-lbl">🎙️ 外教人声</span>
+            ${VOICE_PROFILES.map(vp => `<button type="button" class="chip v-chip ${store.voice === vp.id ? 'active' : ''}" data-vp="${vp.id}" title="${esc(vp.desc)}">${esc(vp.label)}</button>`).join('')}
+            <button type="button" class="btn ghost" id="btn-voice-demo" style="padding:6px 12px;font-size:12.5px;">🔊 试听音色</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-lbl">🐢 朗读语速</span>
+            ${SPEED_PRESETS.map(sp => `<button type="button" class="chip ${store.rate === sp.v ? 'active' : ''}" data-rate="${sp.v}">${esc(sp.label)}</button>`).join('')}
+            <span style="font-size:12px;font-weight:700;color:var(--sub);">（已针对小学精听重新放慢校准，0.78x 默认从容清晰）</span>
+          </div>
+        </section>
+
+        <div class="flow-hint">
+          <span>✨ 科学学英语四步闭环：<b>① 先听磨耳朵</b> → <b>② 自然拼读解码</b> → <b>③ 闪认消消乐</b> → <b>④ 报听写验收</b></span>
+          <span>📖 第 5 栏「词句总库」随时查词、整组连播、管理生词本</span>
+        </div>
+
+        <nav class="tab-bar" role="tablist" aria-label="英语学习四步闭环与词句总库">
+          <button type="button" class="tab-btn ${ui.tab === 'listen' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'listen'}" data-tab="listen">
+            <span>① 🎧 熏听复读</span><span class="tab-sub">先磨耳朵 · 跟读录音</span>
+          </button>
+          <button type="button" class="tab-btn ${ui.tab === 'phonics' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'phonics'}" data-tab="phonics">
+            <span>② 🔤 自然拼读</span><span class="tab-sub">24组规律 · 见词能读</span>
+          </button>
+          <button type="button" class="tab-btn ${ui.tab === 'recall' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'recall'}" data-tab="recall">
+            <span>③ 🖼️ 闪认消消乐</span><span class="tab-sub">音画直连 · 趣味认词</span>
+          </button>
+          <button type="button" class="tab-btn ${ui.tab === 'dict' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'dict'}" data-tab="dict">
+            <span>④ ✍️ 全能报听写</span><span class="tab-sub">纸笔/盲拼 · 终极验收</span>
+          </button>
+          <button type="button" class="tab-btn ref-tab ${ui.tab === 'bank' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'bank'}" data-tab="bank">
+            <span>📚 词句总库</span><span class="tab-sub">${gradeWords.length}词 · 查词/生词本</span>
+          </button>
+        </nav>
+
+        <main>
+          ${ui.tab === 'listen' ? `
+            <section class="card">
+              <h2>① 🎧 磨耳朵熏听 · AB 复读 + 盲听遮罩 + 原声跟读录音</h2>
+              <p class="sub-txt">学英语从「听」开始！采用外教演播室级自然人声，支持听分级短文、听本年级 30 句核心句型，或直接磨耳朵连听本年级单词组！</p>
+              <div class="chip-row">
+                <button type="button" class="chip ed-chip ${ui.listenSource === 'passage' ? 'active' : ''}" data-lsrc="passage">📖 12 篇分级情景短文</button>
+                <button type="button" class="chip ed-chip ${ui.listenSource === 'sentences' ? 'active' : ''}" data-lsrc="sentences">💬 ${store.grade} 年级 30 句核心句型</button>
+                <button type="button" class="chip ed-chip ${ui.listenSource === 'words' ? 'active' : ''}" data-lsrc="words">🔤 ${store.grade} 年级单词磨耳朵 (${gradeWords.length}词)</button>
+              </div>
+              ${ui.listenSource === 'passage' ? `
+                <div class="chip-row">
+                  ${LISTEN_TEXTS.map((t, i) => `<button type="button" class="chip ${ui.txtIdx === i ? 'active' : ''}" data-lt="${i}">${esc(t.title)}</button>`).join('')}
+                </div>
+              ` : ''}
+              ${ui.listenSource === 'words' && listenWordPages > 1 ? `
+                <div class="chip-row">
+                  ${Array.from({ length: listenWordPages }, (_, pi) => `<button type="button" class="chip ${ui.listenWordPage === pi ? 'active' : ''}" data-lwp="${pi}">第 ${pi + 1} 组 (${pi * PAGE_SIZE + 1}–${Math.min(gradeWords.length, (pi + 1) * PAGE_SIZE)})</button>`).join('')}
+                </div>
+              ` : ''}
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                ${!ui.loopRunning
+                  ? `<button type="button" class="btn green" id="btn-ab-start">🔁 开始 A–B 区间复读（第 ${Math.min(ui.pinA,ui.pinB)+1}–${Math.max(ui.pinA,ui.pinB)+1} 条）</button>`
+                  : `<button type="button" class="btn rose" id="btn-ab-stop">⏹ 停止复读</button>`}
+                <button type="button" class="btn ${ui.blindOn ? 'amber' : 'ghost'}" id="btn-blind">${ui.blindOn ? '👁️ 关闭盲听遮罩' : '🙈 开启盲听遮罩'}</button>
+                <button type="button" class="btn ghost" id="btn-sleep">${fmtSleepLabel(ui.sleepSec)}</button>
+                <button type="button" class="btn ghost" id="btn-go-phonics">下一步：② 去学自然拼读 →</button>
+              </div>
+
+              ${listenLines.map((l, li) => {
+                const a = Math.min(ui.pinA, ui.pinB), b = Math.max(ui.pinA, ui.pinB);
+                const inAb = li >= a && li <= b;
+                const blurred = ui.blindOn && !ui.peekMap[li];
+                return `
+                  <div class="sent-row ${inAb ? 'in-ab' : ''}" id="lrow-${li}">
+                    <div style="flex:1;min-width:200px;">
+                      ${ui.blindOn
+                        ? `<button type="button" class="peek-btn ${blurred ? 'blind-blur' : ''}" data-peek="${li}" aria-pressed="${!!ui.peekMap[li]}" aria-label="切换显示第 ${li + 1} 条原文">${esc(l.en)}</button>`
+                        : `<div style="font-size:16px;font-weight:900;">${li + 1}. ${esc(l.en)}</div>`}
+                      <div style="font-size:13px;color:var(--sub);font-weight:700;">${blurred ? '（点上方模糊文字可偷看原文）' : esc(l.cn)}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="chip" style="padding:6px 12px;" data-sayl="${li}" aria-label="朗读第 ${li + 1} 条">🔊</button>
+                      <button type="button" class="chip" style="padding:6px 11px;" data-slowl="${li}" aria-label="超慢朗读第 ${li + 1} 条">🐢</button>
+                      <button type="button" class="chip ${ui.pinA === li ? 'active' : ''}" style="padding:6px 12px;" data-pina="${li}">设为 A</button>
+                      <button type="button" class="chip ${ui.pinB === li ? 'active' : ''}" style="padding:6px 12px;" data-pinb="${li}">设为 B</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <div class="info-box" style="background:#EFF6FF;border-color:#0369A1;color:#0C4A6E;">
+                <div style="font-size:15px;font-weight:900;margin-bottom:8px;">🎙️ 「外教示范 → 录音跟读 → 回放对比」跟读台（当前示范：第 ${Math.min(ui.pinA, ui.pinB) + 1} 条）</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn" id="btn-sh-model">1️⃣ 听外教示范</button>
+                  ${ui.recState !== 'recording'
+                    ? `<button type="button" class="btn amber" id="btn-sh-rec">2️⃣ 🎙️ 点击录音跟读</button>`
+                    : `<button type="button" class="btn rose" id="btn-sh-stop">⏹ 停止录音</button>`}
+                  ${ui.recUrl ? `<audio controls src="${esc(ui.recUrl)}" style="height:40px;"></audio>` : '<span style="font-size:13px;">录完后直接播放对比自己的发音流畅度！</span>'}
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          ${ui.tab === 'phonics' ? `
+            <section class="card">
+              <h2>② 🔤 24 组系统自然拼读实验室（联动 ${ALL_WORDS.length} 词库动态举一反三）</h2>
+              <p class="sub-txt">听熟语音后，用自然拼读打通「声音 ↔ 字母组合」规律！点任意例词均可听真人外教发音！</p>
+              <div class="chip-row">
+                ${phGroups.map(g => `<button type="button" class="chip ed-chip ${ui.phGroup === g ? 'active' : ''}" data-phg="${esc(g)}">${esc(g)}</button>`).join('')}
+              </div>
+              <div class="chip-row">
+                ${phFiltered.map((r, i) => {
+                  const key = r.kind === 'magice' ? r.magic : r.combo;
+                  const lbl = r.kind === 'magice' ? `${r.base.join('')} → ${r.magic}` : `${r.combo} (${r.sound})`;
+                  return `<button type="button" class="chip ${ui.phIdx === i ? 'active' : ''}" data-ph="${i}">${store.phonicsDone[key] ? '⭐ ' : ''}${esc(lbl)}</button>`;
+                }).join('')}
+              </div>
+
+              ${ph.kind === 'magice' ? `
+                <div class="ph-board">
+                  <div class="ph-tile">${esc(ph.base[0])}</div>
+                  <span style="font-size:24px;font-weight:900;">+</span>
+                  <div class="ph-tile vowel">${esc(ph.base[1])}</div>
+                  <span style="font-size:24px;font-weight:900;">+</span>
+                  <div class="ph-tile">${esc(ph.base[2])}</div>
+                  ${ui.phMagicOn ? `<span style="font-size:24px;font-weight:900;">+</span><div class="ph-tile magice">e</div>` : ''}
+                </div>
+                <div style="text-align:center;margin-bottom:14px;">
+                  <div style="font-size:23px;font-weight:900;margin-bottom:8px;">
+                    ${ui.phMagicOn ? `${esc(ph.magic)}（${esc(ph.magicCn)}）` : `${esc(ph.base.join(''))}（${esc(ph.baseCn)}）`}
+                  </div>
+                  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button type="button" class="btn amber" id="btn-ph-magic">${ui.phMagicOn ? '🔄 摘掉魔法 e（还原短元音）' : '✨ 加上魔法 e（变长元音！）'}</button>
+                    <button type="button" class="btn" id="btn-ph-blend">🔊 真人慢读该词</button>
+                    <button type="button" class="btn ghost" id="btn-go-recall">下一步：③ 去玩闪认消消乐 →</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="ph-board">
+                  <div class="ph-tile vowel">${esc(ph.combo)}</div>
+                  <div style="text-align:left;max-width:460px;">
+                    <div style="font-size:22px;font-weight:900;color:#0F172A;">发音：${esc(ph.sound)}</div>
+                    <div style="font-size:14px;font-weight:800;color:#475569;margin-top:4px;">💡 ${esc(ph.tip)}</div>
+                  </div>
+                  <button type="button" class="btn amber" id="btn-ph-team-play">🔊 真人连读示范词（解锁拼读星）</button>
+                </div>
+              `}
+
+              <div style="margin-top:10px;">
+                <div style="font-size:14px;font-weight:900;margin-bottom:8px;">🔎 从 ${ALL_WORDS.length} 课本词库实时匹配到的同规律例词（点词即听真人发音）：</div>
+                <div class="chip-row" style="margin:0;">
+                  ${findPhonicsCorpusMatches(ph).map(it => `<button type="button" class="chip" data-say="${esc(it.w)}">${it.ico} <span>${highlightCombo(it.w, ph.kind === 'magice' ? '' : ph.combo)}</span> <span style="font-size:11.5px;color:var(--sub);">G${it.fg}·${esc(it.cn.replace(/^[a-z./]+\s+/i, '').split(/[；;]/)[0].slice(0,8))}</span></button>`).join('')}
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          ${ui.tab === 'recall' ? `
+            <div class="grid-2">
+              <section class="card">
+                <h2>③ 🖼️ 4 图听音闪认（${esc(edMeta.short)} · ${store.grade} 年级 ${gradeWords.length} 词抽题）</h2>
+                <p class="sub-txt">听真人外教发音直接点图，建立「声音 ↔ 画面」母语反射，无需死背中文翻译！</p>
+                <div style="text-align:center;margin-bottom:12px;">
+                  <button type="button" class="btn amber" id="btn-pic-play">🔊 播放目标单词声音</button>
+                  <button type="button" class="btn ghost" id="btn-pic-slow">🐢 超慢再听</button>
+                  <span style="margin-left:8px;font-weight:900;color:#047857;">累计闪认：${store.picScore} 词</span>
+                </div>
+                <div class="pic-grid">
+                  ${ui.picOpts.map((o, oi) => {
+                    let cls = 'pic-card';
+                    if (ui.picPicked !== -1) {
+                      if (o.w === ui.picTarget.w) cls += ' ok';
+                      else if (oi === ui.picPicked) cls += ' bad';
+                    }
+                    return `<button type="button" class="${cls}" data-pic="${oi}" ${ui.picPicked !== -1 ? 'disabled' : ''}>
+                      <span class="pic-ico">${o.ico}</span>
+                      <span style="font-weight:900;font-size:13.5px;">${ui.picPicked !== -1 ? `${esc(o.w)} · ${esc(o.cn.replace(/^[a-z./]+\s+/i,'').split(/[；;]/)[0])}` : '听音点选'}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+                ${ui.picPicked !== -1 ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="btn green" id="btn-pic-next">下一题（抽取新词）→</button></div>` : ''}
+              </section>
+
+              <section class="card">
+                <h2>⚡ 限时配对消消乐（每次从 ${gradeWords.length} 词随机抽 6 对）</h2>
+                <p class="sub-txt">点下第一张卡片自动计时！认熟之后就可以进第 ④ 步「自动报听写」验收拼写啦！</p>
+                <div class="match-grid">
+                  ${ui.matchTiles.map((t, ti) => `<button type="button" class="m-tile ${t.done ? 'done' : (ui.matchSel === ti ? 'sel' : '')}" data-mt="${ti}" ${t.done ? 'disabled' : ''}>${esc(t.label)}</button>`).join('')}
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
+                  <span style="font-weight:900;color:#0369A1;">${ui.matchDoneSec > 0 ? `🏆 本局用时 ${ui.matchDoneSec} 秒！` : ''}${store.matchBestSec > 0 ? ` 最佳纪录：${store.matchBestSec} 秒` : ''}</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn green" id="btn-m-reset">🔄 换一批全新 6 词</button>
+                    <button type="button" class="btn ghost" id="btn-go-dict">下一步：④ 去听写验收 →</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          ` : ''}
+
+          ${ui.tab === 'dict' ? `
+            <section class="card">
+              <h2>④ ✍️ 全能自动报听写机（终极拼写验收 · 对接 ${gradeWords.length} 词库）</h2>
+              <p class="sub-txt">听熟、会拼、认准之后再来报听写，成就感爆棚！支持随机抽词、按词库分组、未掌握优先或专攻「📌 我的生词本」！</p>
+              <div class="chip-row">
+                <span class="ctrl-lbl">抽词来源</span>
+                <button type="button" class="chip ${ui.dictSource === 'random' ? 'active' : ''}" data-ds="random" ${ui.dictRunning ? 'disabled' : ''}>🎲 本年级随机 (${gradeWords.length}词池)</button>
+                <button type="button" class="chip ${ui.dictSource === 'page' ? 'active' : ''}" data-ds="page" ${ui.dictRunning ? 'disabled' : ''}>📦 词库第 ${ui.page + 1} 组</button>
+                <button type="button" class="chip ${ui.dictSource === 'unmastered' ? 'active' : ''}" data-ds="unmastered" ${ui.dictRunning ? 'disabled' : ''}>🔥 未掌握词优先</button>
+                <button type="button" class="chip ${ui.dictSource === 'starred' ? 'active' : ''}" data-ds="starred" ${ui.dictRunning ? 'disabled' : ''}>📌 我的生词本 (${starredCnt})</button>
+              </div>
+              <div class="chip-row">
+                <span class="ctrl-lbl">听写设置</span>
+                <button type="button" class="chip ${ui.dictMode === 'paper' ? 'active' : ''}" data-dm="paper" ${ui.dictRunning ? 'disabled' : ''}>📝 纸笔自动报听写</button>
+                <button type="button" class="chip ${ui.dictMode === 'digital' ? 'active' : ''}" data-dm="digital" ${ui.dictRunning ? 'disabled' : ''}>⌨️ 屏幕盲拼听写</button>
+                ${[6,10,15,20].map(n => `<button type="button" class="chip ${ui.dictCount === n ? 'active' : ''}" data-dc="${n}" ${ui.dictRunning ? 'disabled' : ''}>每次 ${n} 词</button>`).join('')}
+                ${ui.dictMode === 'paper' ? [4,6,8,10].map(s => `<button type="button" class="chip ${ui.dictPause === s ? 'active' : ''}" data-dp="${s}" ${ui.dictRunning ? 'disabled' : ''}>停顿 ${s} 秒</button>`).join('') : ''}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                ${!ui.dictRunning
+                  ? `<button type="button" class="btn amber" id="btn-d-start">▶ 开始 ${esc(edMeta.short)} ${store.grade} 年级听写（最多 ${ui.dictCount} 词）</button>`
+                  : `<button type="button" class="btn rose" id="btn-d-stop">⏹ 停止听写</button>`}
+                <button type="button" class="btn ghost" id="btn-d-rev">${ui.dictReveal ? '🙈 隐藏答案单' : '👁️ 查看/核对答案单'}</button>
+                <button type="button" class="btn ghost" id="btn-go-bank">📚 去词句总库查词/复习</button>
+              </div>
+              ${ui.dictRunning && ui.dictMode === 'paper' && ui.dictList[ui.dictIdx] ? `
+                <div class="info-box">🔊 正在播报第 ${ui.dictIdx + 1} / ${ui.dictList.length} 词（中文提示：${esc(ui.dictList[ui.dictIdx].cn)} ${ui.dictList[ui.dictIdx].ico}），请在本子上拼写！写字停顿 ${ui.dictPause} 秒…</div>
+              ` : ''}
+              ${ui.dictRunning && ui.dictMode === 'digital' && ui.dictList[ui.dictIdx] ? `
+                <div style="background:#EFF6FF;border:2px solid #93C5FD;border-radius:18px;padding:16px;">
+                  <div style="font-weight:900;font-size:15px;margin-bottom:8px;color:#0F172A;">第 ${ui.dictIdx + 1} / ${ui.dictList.length} 词 · 中文：${esc(ui.dictList[ui.dictIdx].cn)} ${ui.dictList[ui.dictIdx].ico} ${getIpa(ui.dictList[ui.dictIdx]) ? `<span style="color:#0369A1;">${esc(getIpa(ui.dictList[ui.dictIdx]))}</span>` : ''}</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="btn" id="btn-d-replay">🔊 再听一遍</button>
+                    <button type="button" class="btn ghost" id="btn-d-slow">🐢 超慢听</button>
+                    <input type="text" class="inp" id="d-inp" style="max-width:260px;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="输入听到的英文单词" placeholder="盲拼英文单词..." value="${esc(ui.dictTyped)}" />
+                    <button type="button" class="btn green" id="btn-d-chk">✓ 检查</button>
+                  </div>
+                </div>
+              ` : ''}
+              ${ui.dictFb ? `<div class="info-box" style="background:#EFF6FF;border-color:#0369A1;color:#0C4A6E;">${esc(ui.dictFb)}</div>` : ''}
+              ${ui.dictReveal ? `
+                <div class="info-box">
+                  <div style="margin-bottom:8px;">📋 本次听写校对单（点词听真人慢读，盲拼错词已自动收入 📌 生词本）：</div>
+                  <div class="chip-row" style="margin:0;">
+                    ${(ui.dictList.length ? ui.dictList : gradeWords.slice(0, ui.dictCount)).map(it => `<button type="button" class="chip" data-say="${esc(it.w)}">${it.ico} ${esc(it.w)} ${getIpa(it) ? esc(getIpa(it)) : ''} (${esc(it.cn)})</button>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </section>
+          ` : ''}
+
+          ${ui.tab === 'bank' ? `
+            <section class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <h2 style="margin:0;">📚 ${esc(edMeta.short)} · ${store.grade} 年级同步词句总库（辞典 · 查词 · 生词本复盘）</h2>
+                <div class="chip-row" style="margin:0;">
+                  <button type="button" class="chip ${ui.bankSub === 'words' ? 'active' : ''}" data-bsub="words">📖 同步单词卡 (${gradeWords.length}词)</button>
+                  <button type="button" class="chip ${ui.bankSub === 'sentences' ? 'active' : ''}" data-bsub="sentences">💬 核心句型 (${getGradeSentences(store.edition, store.grade, false).length}句)</button>
+                </div>
+              </div>
+
+              ${ui.bankSub === 'words' ? `
+                <p class="sub-txt">作为「查词总典 &amp; 复盘中心」放在最后：支持中英文搜词、11 主题筛选、每组 20 词真人连播、掌握打卡与生词收藏，也能随时送去第 ④ 步报听写！</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+                  <input type="search" class="inp" id="vocab-search" style="max-width:340px;" aria-label="搜索本年级中英文单词" placeholder="🔍 搜英文或中文（如 apple / 动物 / 计划）..." value="${esc(ui.search)}" />
+                  <div class="chip-row" style="margin:0;">
+                    <button type="button" class="chip ${ui.statusFilter === 'all' ? 'active' : ''}" data-stf="all">全部</button>
+                    <button type="button" class="chip ${ui.statusFilter === 'unmastered' ? 'active' : ''}" data-stf="unmastered">未掌握</button>
+                    <button type="button" class="chip ${ui.statusFilter === 'mastered' ? 'active' : ''}" data-stf="mastered">✅ 已掌握</button>
+                    <button type="button" class="chip ${ui.statusFilter === 'starred' ? 'active' : ''}" data-stf="starred">📌 生词本 (${starredCnt})</button>
+                  </div>
+                </div>
+                <div class="chip-row">
+                  ${TOPICS.map(t => `<button type="button" class="chip ${ui.topic === t.id ? 'active' : ''}" data-top="${t.id}">${esc(t.label)}</button>`).join('')}
+                </div>
+                <div id="vocab-grid-area">${renderWordGridSection()}</div>
+              ` : `
+                <p class="sub-txt">1–6 年级跨版本 180 句核心句型全收录，均配备真人外教演播室级语音！支持整页连播、口语挖空自测，或一键导入 ① 熏听复读台！</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                  ${!ui.sentPlaying
+                    ? `<button type="button" class="btn green" id="btn-sent-play">▶ 外教连播本页句型（${gradeSents.length}句）</button>`
+                    : `<button type="button" class="btn rose" id="btn-sent-stop">⏹ 停止连播（${ui.sentPlayIdx + 1}/${gradeSents.length}）</button>`}
+                  <button type="button" class="btn ${ui.sentQuizMode ? 'amber' : 'ghost'}" id="btn-sent-quiz">${ui.sentQuizMode ? '👁️ 关闭口语挖空自测' : '🧩 开启口语挖空自测'}</button>
+                  <button type="button" class="btn ghost" id="btn-sent-scope">${ui.sentAllGrades ? `🎯 仅看 ${store.grade} 年级 (30句)` : `🌐 展开全部 1–6 年级 (${ALL_SENTENCES.length}句)`}</button>
+                  <button type="button" class="btn" id="btn-sent-to-ab">🎧 导入 ① AB 复读与录音台</button>
+                </div>
+                <div>
+                  ${gradeSents.map((s, si) => `
+                    <div class="s-card ${ui.sentPlaying && ui.sentPlayIdx === si ? 'playing' : ''}" id="scard-${si}">
+                      <div style="flex:1;min-width:220px;">
+                        <div class="s-en">${renderSentenceHtml(s, si)}</div>
+                        <div class="s-cn">${esc(s.cn)}</div>
+                        <div class="w-badges">
+                          <span class="ed-tag primary-g">G${s.g} · ${esc(s.topic)}</span>
+                          <span class="ed-tag fused-note">💡 ${esc(s.grammar)}</span>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="mini-btn spk" data-says="${si}" aria-label="外教朗读第 ${si + 1} 句">🔊 朗读</button>
+                        <button type="button" class="mini-btn" data-slows="${si}" aria-label="超慢朗读第 ${si + 1} 句">🐢 超慢</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </section>
+          ` : ''}
+        </main>
+      `;
+
+      // Global controls
+      const eyeBtn = document.getElementById('btn-en-eye');
+      if (eyeBtn) eyeBtn.addEventListener('click', () => {
+        const next = !document.body.classList.contains('eye-care');
+        try { localStorage.setItem(SHARED_EYE_KEY, next ? '1' : '0'); } catch (_) {}
+        syncEye();
+        window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+      });
+
+      document.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => {
+        stopAllTimers();
+        const nextEd = b.dataset.ed;
+        const meta = EDITIONS.find(e => e.id === nextEd) || EDITIONS[0];
+        store.edition = nextEd;
+        if (!meta.grades.includes(store.grade)) {
+          store.grade = meta.grades[0];
+          showToast(`已切换至「${meta.short}」（${meta.grades[0]}年级起点），自动定位到 ${store.grade} 年级！`);
+        }
+        saveStore();
+        ui.page = 0; ui.dictList = []; ui.dictReveal = false; ui.dictFb = '';
+        syncDefaultPassageForGrade(); nextPicQ(); initMatch(); render();
+      }));
+
+      document.querySelectorAll('[data-gr]').forEach(b => b.addEventListener('click', () => {
+        stopAllTimers();
+        store.grade = Number(b.dataset.gr);
+        saveStore();
+        ui.page = 0; ui.dictList = []; ui.dictReveal = false; ui.dictFb = ''; ui.sentRevMap = {};
+        syncDefaultPassageForGrade(); nextPicQ(); initMatch(); render();
+      }));
+
+      document.querySelectorAll('[data-vp]').forEach(b => b.addEventListener('click', () => {
+        stopAllTimers();
+        store.voice = b.dataset.vp;
+        saveStore();
+        const vp = getVoiceProfile();
+        render();
+        showToast(`🎙️ 已切换为：${vp.label}`);
+        speakEn('Good morning! The sun is bright and yellow today.', { audioId: 'p0_0', rate: store.rate });
+      }));
+
+      const vDemo = document.getElementById('btn-voice-demo');
+      if (vDemo) vDemo.addEventListener('click', () => {
+        speakEn('Good morning! The sun is bright and yellow today.', { audioId: 'p0_0', rate: store.rate });
+      });
+
+      document.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
+        store.rate = Number(b.dataset.rate);
+        saveStore();
+        render();
+        showToast(`🐢 已切换语速为 ${store.rate.toFixed(2)}x`);
+      }));
+
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+        stopAllTimers(); ui.tab = b.dataset.tab; render();
+      }));
+
+      // Step 1: Listen, AB Loop & Shadowing
+      if (ui.tab === 'listen') {
+        document.querySelectorAll('[data-lsrc]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers();
+          ui.listenSource = b.dataset.lsrc;
+          ui.pinA = 0;
+          ui.pinB = Math.min(4, Math.max(0, getActiveListenLines().length - 1));
+          ui.peekMap = {};
+          render();
+        }));
+        document.querySelectorAll('[data-lt]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers(); ui.txtIdx = Number(b.dataset.lt); ui.pinA = 0; ui.pinB = LISTEN_TEXTS[ui.txtIdx].lines.length - 1; ui.peekMap = {}; render();
+        }));
+        document.querySelectorAll('[data-lwp]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers(); ui.listenWordPage = Number(b.dataset.lwp); ui.pinA = 0; ui.pinB = Math.min(9, Math.max(0, getActiveListenLines().length - 1)); ui.peekMap = {}; render();
+        }));
+        document.querySelectorAll('[data-sayl]').forEach(b => b.addEventListener('click', () => {
+          if (ui.loopRunning || ui.sleepTimer) { stopAllTimers(); render(); }
+          const idx = Number(b.dataset.sayl);
+          const line = listenLines[idx];
+          if (line) {
+            highlightListenRow(idx);
+            speakEn(line.en, { rate: store.rate, audioId: line._aid || '', isWord: !!line.isWord });
+          }
+        }));
+        document.querySelectorAll('[data-slowl]').forEach(b => b.addEventListener('click', () => {
+          if (ui.loopRunning || ui.sleepTimer) { stopAllTimers(); render(); }
+          const idx = Number(b.dataset.slowl);
+          const line = listenLines[idx];
+          if (line) {
+            highlightListenRow(idx);
+            speakEn(line.en, { rate: 0.65, audioId: line._aid || '', isWord: !!line.isWord });
+          }
+        }));
+        document.querySelectorAll('[data-pina]').forEach(b => b.addEventListener('click', () => { ui.pinA = Number(b.dataset.pina); render(); }));
+        document.querySelectorAll('[data-pinb]').forEach(b => b.addEventListener('click', () => { ui.pinB = Number(b.dataset.pinb); render(); }));
+        document.querySelectorAll('[data-peek]').forEach(el => el.addEventListener('click', () => {
+          if (!ui.blindOn) return;
+          const idx = Number(el.dataset.peek); ui.peekMap[idx] = !ui.peekMap[idx]; render();
+        }));
+        const abS = document.getElementById('btn-ab-start');
+        if (abS) abS.addEventListener('click', () => {
+          stopAllTimers();
+          ui.loopRunning = true; ui.loopCur = Math.min(ui.pinA, ui.pinB); render(); playAbLoopStep();
+        });
+        const abSt = document.getElementById('btn-ab-stop');
+        if (abSt) abSt.addEventListener('click', () => { stopAllTimers(); render(); });
+        const blBtn = document.getElementById('btn-blind');
+        if (blBtn) blBtn.addEventListener('click', () => { ui.blindOn = !ui.blindOn; ui.peekMap = {}; render(); });
+        const slpBtn = document.getElementById('btn-sleep');
+        if (slpBtn) slpBtn.addEventListener('click', () => {
+          if (ui.sleepTimer) { stopAllTimers(); showToast('已取消睡前熏听定时'); render(); return; }
+          stopAllTimers();
+          ui.sleepSec = 300; ui.loopRunning = true; ui.loopCur = Math.min(ui.pinA, ui.pinB);
+          playAbLoopStep();
+          ui.sleepTimer = setInterval(() => {
+            ui.sleepSec = Math.max(0, ui.sleepSec - 1);
+            const btn = document.getElementById('btn-sleep');
+            if (btn) btn.textContent = fmtSleepLabel(ui.sleepSec);
+            if (ui.sleepSec <= 0) { stopAllTimers(); showToast('🌙 睡前熏听时间到，自动停止播放，晚安好梦！'); render(); }
+          }, 1000);
+          showToast('🌙 已开启 5 分钟睡前外教磨耳朵定时循环！');
+          render();
+        });
+        const goPh = document.getElementById('btn-go-phonics');
+        if (goPh) goPh.addEventListener('click', () => { stopAllTimers(); ui.tab = 'phonics'; render(); });
+        const shModel = document.getElementById('btn-sh-model');
+        if (shModel) shModel.addEventListener('click', () => {
+          if (ui.loopRunning || ui.sleepTimer) { stopAllTimers(); render(); }
+          const idx = Math.min(ui.pinA, ui.pinB);
+          const target = listenLines[idx];
+          if (target) {
+            highlightListenRow(idx);
+            speakEn(target.en, { rate: Math.min(store.rate, 0.78), audioId: target._aid || '', isWord: !!target.isWord });
+          }
+        });
+        const shRec = document.getElementById('btn-sh-rec');
+        if (shRec) shRec.addEventListener('click', async () => {
+          if (recPending) return;
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            showToast('当前环境不支持录音对比（HTTPS 浏览器可用），可先听外教示范跟读哦！'); return;
+          }
+          stopAllTimers();
+          const myGen = ++recGen;
+          recPending = true;
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (myGen !== recGen || ui.tab !== 'listen') {
+              try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+              return;
+            }
+            recStream = stream;
+            const chunks = [];
+            const rec = new MediaRecorder(stream);
+            mediaRecorder = rec;
+            rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+            rec.onstop = () => {
+              if (!chunks.length) { ui.recState = ui.recUrl ? 'ready' : 'idle'; render(); return; }
+              const mime = rec.mimeType || (chunks[0] && chunks[0].type) || 'audio/mp4';
+              revokeRecUrl();
+              ui.recUrl = URL.createObjectURL(new Blob(chunks, { type: mime }));
+              ui.recState = 'ready';
+              store.shadowCount++; store.xp += 15; saveStore(); syncHubActivity();
+              showToast('🎉 录音完成！快点播放键对比自己的发音！+15 XP');
+              render();
+            };
+            rec.start();
+            ui.recState = 'recording';
+            render();
+          } catch (_) {
+            if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch (__) {} }
+            stopRec(true);
+            render();
+            showToast('未获得麦克风权限或设备不支持录音，可先听示范句跟读哦！');
+          } finally {
+            recPending = false;
+          }
+        });
+        const shStop = document.getElementById('btn-sh-stop');
+        if (shStop) shStop.addEventListener('click', () => { stopRec(false); });
+      }
+
+      // Step 2: Phonics
+      if (ui.tab === 'phonics') {
+        document.querySelectorAll('[data-phg]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers(); ui.phGroup = b.dataset.phg; ui.phIdx = 0; ui.phMagicOn = false; render();
+        }));
+        document.querySelectorAll('[data-ph]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers(); ui.phIdx = Number(b.dataset.ph); ui.phMagicOn = false; render();
+        }));
+        document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.say, { isWord: true, rate: store.rate })));
+        const mBtn = document.getElementById('btn-ph-magic');
+        if (mBtn) mBtn.addEventListener('click', () => {
+          ui.phMagicOn = !ui.phMagicOn;
+          if (ui.phMagicOn && !store.phonicsDone[ph.magic]) {
+            store.phonicsDone[ph.magic] = true; store.xp += 15; saveStore(); syncHubActivity();
+            showToast(`✨ 解锁魔法 e 拼读「${ph.magic}」！+15 XP！`);
+          }
+          speakEn(ui.phMagicOn ? ph.magic : ph.base.join(''), { isWord: true, rate: 0.72 });
+          render();
+        });
+        const bBtn = document.getElementById('btn-ph-blend');
+        if (bBtn) bBtn.addEventListener('click', () => {
+          const target = ui.phMagicOn ? ph.magic : ph.base.join('');
+          speakEn(target, { isWord: true, repeat: 2, rate: 0.65 });
+        });
+        const goRec = document.getElementById('btn-go-recall');
+        if (goRec) goRec.addEventListener('click', () => { stopAllTimers(); ui.tab = 'recall'; render(); });
+        const tPlay = document.getElementById('btn-ph-team-play');
+        if (tPlay) tPlay.addEventListener('click', () => {
+          if (!store.phonicsDone[ph.combo]) {
+            store.phonicsDone[ph.combo] = true; store.xp += 15; saveStore(); syncHubActivity();
+            showToast(`🌟 解锁「${ph.combo}」自然拼读规律！+15 XP！`);
+          }
+          const demos = ph.demo || [];
+          let i = 0;
+          const playNext = () => {
+            if (i >= demos.length) return;
+            const w = demos[i++];
+            speakEn(w, { isWord: true, rate: store.rate, onend: () => { batchTimer = setTimeout(playNext, 650); } });
+          };
+          render();
+          playNext();
+        });
+      }
+
+      // Step 3: 4-Pic Flash & Match
+      if (ui.tab === 'recall') {
+        const pPlay = document.getElementById('btn-pic-play');
+        if (pPlay) pPlay.addEventListener('click', () => { if (ui.picTarget) speakEn(ui.picTarget.w, { isWord: true, rate: store.rate }); });
+        const pSlow = document.getElementById('btn-pic-slow');
+        if (pSlow) pSlow.addEventListener('click', () => { if (ui.picTarget) speakEn(ui.picTarget.w, { isWord: true, rate: 0.65 }); });
+        document.querySelectorAll('[data-pic]').forEach(b => b.addEventListener('click', () => {
+          const oi = Number(b.dataset.pic);
+          ui.picPicked = oi;
+          if (ui.picOpts[oi] && ui.picTarget && ui.picOpts[oi].w === ui.picTarget.w) {
+            store.picScore++; store.xp += 8; saveStore(); syncHubActivity();
+            showToast('⚡ 听音闪认命中！+8 XP！');
+          }
+          render();
+        }));
+        const nxt = document.getElementById('btn-pic-next');
+        if (nxt) nxt.addEventListener('click', () => { nextPicQ(); render(); if (ui.picTarget) speakEn(ui.picTarget.w, { isWord: true, rate: store.rate }); });
+
+        document.querySelectorAll('[data-mt]').forEach(b => b.addEventListener('click', () => {
+          const ti = Number(b.dataset.mt);
+          if (!ui.matchStart) ui.matchStart = Date.now();
+          if (ui.matchSel === -1) { ui.matchSel = ti; render(); return; }
+          if (ui.matchSel === ti) { ui.matchSel = -1; render(); return; }
+          const a = ui.matchTiles[ui.matchSel], c = ui.matchTiles[ti];
+          if (a.id === c.id && a.kind !== c.kind) {
+            a.done = true; c.done = true; ui.matchSel = -1;
+            speakEn(a.id, { isWord: true, rate: store.rate });
+            if (ui.matchTiles.every(x => x.done)) {
+              const sec = Math.max(1, Math.round((Date.now() - ui.matchStart) / 1000));
+              ui.matchDoneSec = sec;
+              if (!store.matchBestSec || sec < store.matchBestSec) store.matchBestSec = sec;
+              store.xp += 20; saveStore(); syncHubActivity();
+              showToast(`🏆 消消乐清空成功！用时 ${sec} 秒！+20 XP！`);
+            }
+          } else {
+            ui.matchSel = -1;
+            showToast('💪 这两张不配对，再试一次！');
+          }
+          render();
+        }));
+        const mReset = document.getElementById('btn-m-reset');
+        if (mReset) mReset.addEventListener('click', () => { initMatch(); render(); });
+        const goD = document.getElementById('btn-go-dict');
+        if (goD) goD.addEventListener('click', () => { stopAllTimers(); ui.tab = 'dict'; render(); });
+      }
+
+      // Step 4: Dictation
+      if (ui.tab === 'dict') {
+        document.querySelectorAll('[data-ds]').forEach(b => b.addEventListener('click', () => { ui.dictSource = b.dataset.ds; ui.dictFb = ''; render(); }));
+        document.querySelectorAll('[data-dm]').forEach(b => b.addEventListener('click', () => { ui.dictMode = b.dataset.dm; ui.dictFb = ''; render(); }));
+        document.querySelectorAll('[data-dc]').forEach(b => b.addEventListener('click', () => { ui.dictCount = Number(b.dataset.dc); render(); }));
+        document.querySelectorAll('[data-dp]').forEach(b => b.addEventListener('click', () => { ui.dictPause = Number(b.dataset.dp); render(); }));
+        const rev = document.getElementById('btn-d-rev');
+        if (rev) rev.addEventListener('click', () => { ui.dictReveal = !ui.dictReveal; render(); });
+        const goB = document.getElementById('btn-go-bank');
+        if (goB) goB.addEventListener('click', () => { stopAllTimers(); ui.tab = 'bank'; render(); });
+        document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.say, { isWord: true, rate: Math.min(store.rate, 0.78) })));
+
+        const startBtn = document.getElementById('btn-d-start');
+        if (startBtn) startBtn.addEventListener('click', () => {
+          stopAllTimers();
+          let pool = [];
+          if (ui.dictSource === 'starred') {
+            pool = ALL_WORDS.filter(x => store.starred[x.w.toLowerCase()]);
+            if (!pool.length) { showToast('📌 生词本还是空的！先去「📚 词句总库」收藏想重点听写的词吧！'); return; }
+          } else if (ui.dictSource === 'page') {
+            const filt = getFilteredWords();
+            pool = filt.slice(ui.page * PAGE_SIZE, (ui.page + 1) * PAGE_SIZE);
+          } else if (ui.dictSource === 'unmastered') {
+            pool = gradeWords.filter(x => !store.mastered[x.w.toLowerCase()]);
+            if (!pool.length) pool = gradeWords;
+          } else {
+            pool = gradeWords;
+          }
+          if (!pool.length) { showToast('当前筛选词池为空，请切换年级或来源！'); return; }
+          ui.dictList = shuffle(pool).slice(0, ui.dictCount);
+          ui.dictIdx = 0; ui.dictRunning = true; ui.dictReveal = false; ui.dictTyped = ''; ui.dictScore = 0; ui.dictFb = '';
+          if (ui.dictMode === 'paper') {
+            runPaperDictWord();
+          } else {
+            render();
+            const el = document.getElementById('d-inp'); if (el) el.focus();
+            speakEn(ui.dictList[0].w, { isWord: true, repeat: 2, rate: store.rate });
+          }
+        });
+        const stopBtn = document.getElementById('btn-d-stop');
+        if (stopBtn) stopBtn.addEventListener('click', () => { stopAllTimers(); render(); });
+        const rep = document.getElementById('btn-d-replay');
+        if (rep) rep.addEventListener('click', () => { const it = ui.dictList[ui.dictIdx]; if (it) speakEn(it.w, { isWord: true, rate: store.rate }); });
+        const dSlow = document.getElementById('btn-d-slow');
+        if (dSlow) dSlow.addEventListener('click', () => { const it = ui.dictList[ui.dictIdx]; if (it) speakEn(it.w, { isWord: true, rate: 0.65 }); });
+        const dInp = document.getElementById('d-inp');
+        if (dInp) {
+          dInp.addEventListener('input', e => { ui.dictTyped = e.target.value; });
+          dInp.addEventListener('keydown', e => {
+            if (e.isComposing || e.keyCode === 229) return;
+            if (e.key === 'Enter') { e.preventDefault(); const c = document.getElementById('btn-d-chk'); if (c) c.click(); }
+          });
+        }
+        const chk = document.getElementById('btn-d-chk');
+        if (chk) chk.addEventListener('click', () => {
+          const it = ui.dictList[ui.dictIdx];
+          if (!it) return;
+          const typed = ui.dictTyped.trim();
+          if (!typed) { showToast('请先输入听到的英文单词！'); return; }
+          const ok = typed.toLowerCase().replace(/\s+/g, ' ') === it.w.toLowerCase().replace(/\s+/g, ' ');
+          const k = it.w.toLowerCase();
+          if (ok) {
+            ui.dictScore++;
+            store.mastered[k] = true;
+            ui.dictFb = `✅ 上题拼写完全正确：${it.w}（已自动点亮掌握！）`;
+          } else {
+            store.starred[k] = true;
+            ui.dictFb = `💪 上题正确拼写是「${it.w}」（已自动收入 📌 生词本方便复习）`;
+          }
+          saveStore();
+          ui.dictIdx++; ui.dictTyped = '';
+          if (ui.dictIdx >= ui.dictList.length) {
+            const passNeed = Math.max(1, Math.ceil(ui.dictList.length * 0.65));
+            const passed = ui.dictScore >= passNeed;
+            stopAllTimers();
+            ui.dictReveal = true;
+            if (passed) { store.dictDone++; store.xp += 20; }
+            else { store.xp += ui.dictScore * 3; }
+            saveStore();
+            if (ui.dictScore > 0) syncHubActivity();
+            ui.dictFb += ` ｜ 本轮答对 ${ui.dictScore}/${ui.dictList.length} 词${passed ? '，🎉 解锁听写星 +20 XP！' : `（答对 ${passNeed} 词即可点亮听写星，再练一次！）`}`;
+            showToast(`盲拼完成：答对 ${ui.dictScore}/${ui.dictList.length} 词！`);
+            render();
+          } else {
+            render();
+            const el = document.getElementById('d-inp'); if (el) el.focus();
+            dictNextTimer = setTimeout(() => {
+              if (ui.dictRunning && ui.dictList[ui.dictIdx]) speakEn(ui.dictList[ui.dictIdx].w, { isWord: true, rate: store.rate });
+            }, 450);
+          }
+        });
+      }
+
+      // Slot 5: Reference & Review Bank (Words & Sentences)
+      if (ui.tab === 'bank') {
+        document.querySelectorAll('[data-bsub]').forEach(b => b.addEventListener('click', () => {
+          stopAllTimers(); ui.bankSub = b.dataset.bsub; render();
+        }));
+        if (ui.bankSub === 'words') {
+          const srch = document.getElementById('vocab-search');
+          if (srch) srch.addEventListener('input', e => {
+            ui.search = e.target.value;
+            ui.page = 0;
+            updateVocabGridOnly();
+          });
+          document.querySelectorAll('[data-stf]').forEach(b => b.addEventListener('click', () => {
+            stopAllTimers(); ui.statusFilter = b.dataset.stf; ui.page = 0; render();
+          }));
+          document.querySelectorAll('[data-top]').forEach(b => b.addEventListener('click', () => {
+            stopAllTimers(); ui.topic = b.dataset.top; ui.page = 0; render();
+          }));
+          bindWordGridEvents();
+        } else {
+          document.querySelectorAll('[data-says]').forEach(b => b.addEventListener('click', () => {
+            const s = gradeSents[Number(b.dataset.says)];
+            if (s) speakEn(s.en, { audioId: s._aid, rate: store.rate });
+          }));
+          document.querySelectorAll('[data-slows]').forEach(b => b.addEventListener('click', () => {
+            const s = gradeSents[Number(b.dataset.slows)];
+            if (s) speakEn(s.en, { audioId: s._aid, rate: 0.65 });
+          }));
+          document.querySelectorAll('[data-srev]').forEach(b => b.addEventListener('click', () => {
+            const idx = Number(b.dataset.srev);
+            ui.sentRevMap[idx] = !ui.sentRevMap[idx];
+            const s = gradeSents[idx];
+            if (ui.sentRevMap[idx] && s) speakEn(s.en, { audioId: s._aid, rate: store.rate });
+            render();
+          }));
+          const qBtn = document.getElementById('btn-sent-quiz');
+          if (qBtn) qBtn.addEventListener('click', () => { ui.sentQuizMode = !ui.sentQuizMode; ui.sentRevMap = {}; render(); });
+          const scBtn = document.getElementById('btn-sent-scope');
+          if (scBtn) scBtn.addEventListener('click', () => { stopAllTimers(); ui.sentAllGrades = !ui.sentAllGrades; ui.sentRevMap = {}; render(); });
+          const toAb = document.getElementById('btn-sent-to-ab');
+          if (toAb) toAb.addEventListener('click', () => {
+            stopAllTimers();
+            ui.listenSource = 'sentences';
+            ui.tab = 'listen';
+            ui.pinA = 0;
+            ui.pinB = Math.min(4, Math.max(0, getActiveListenLines().length - 1));
+            ui.peekMap = {};
+            render();
+            showToast(`🎧 已把 ${store.grade} 年级核心句型导入 ① 熏听复读台！`);
+          });
+          const sPlay = document.getElementById('btn-sent-play');
+          if (sPlay) sPlay.addEventListener('click', () => {
+            stopAllTimers();
+            if (!gradeSents.length) return;
+            ui.sentPlaying = true; ui.sentPlayIdx = 0;
+            const step = () => {
+              if (!ui.sentPlaying) return;
+              if (ui.sentPlayIdx >= gradeSents.length) {
+                stopAllTimers();
+                store.xp += 12; saveStore(); syncHubActivity();
+                showToast('🎉 本页外教句型熏听连播完毕！+12 XP！');
+                render(); return;
+              }
+              render();
+              const cur = document.getElementById('scard-' + ui.sentPlayIdx);
+              if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {} }
+              const s = gradeSents[ui.sentPlayIdx];
+              speakEn(s.en, {
+                audioId: s._aid,
+                rate: store.rate,
+                onend: () => {
+                  if (!ui.sentPlaying) return;
+                  batchTimer = setTimeout(() => { if (!ui.sentPlaying) return; ui.sentPlayIdx++; step(); }, 1000);
+                }
+              });
+            };
+            step();
+          });
+          const sStop = document.getElementById('btn-sent-stop');
+          if (sStop) sStop.addEventListener('click', () => { stopAllTimers(); render(); });
+        }
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

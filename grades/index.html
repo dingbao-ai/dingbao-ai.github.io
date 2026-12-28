@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1–6 年级全学科闯关大本营 · Study Hub</title>
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #E0F2FE 0%, #FFFDF7 46%, #FEF3C7 100%);
+      --card: #FFFFFF; --ink: #0F172A; --sub: #475569; --muted: #475569; --border: #E2E8F0;
+      --accent: #047857; --accent-dark: #065F46; --ok: #047857; --bad: #BE123C; --gold: #B45309;
+      --radius: 22px; --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    body.eye-care {
+      --bg: linear-gradient(160deg, #F3EBD6 0%, #F7F1E1 52%, #EDE2C8 100%);
+      --card: #FCF8EE; --border: #DFD4B8; --sub: #4B4435; --muted: #524B3B;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 2px; }
+    .grade-hero :focus-visible, .grade-btn.active:focus-visible, .boss-bar :focus-visible, .modal-head :focus-visible { outline-color: #FDE047; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink); background: var(--bg); background-attachment: fixed; line-height: 1.6;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px 96px; }
+
+    /* Top Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      border: 2px solid var(--border); border-radius: 22px; padding: 12px 16px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    body.eye-care .topbar { background: rgba(252, 248, 238, 0.96); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 24px; color: #FFF; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.2; }
+    .brand small { display: block; font-size: 12px; color: var(--sub); font-weight: 700; }
+    .hud-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; background: #F8FAFC; border: 1.5px solid var(--border);
+      color: var(--ink); min-height: 40px;
+    }
+    body.eye-care .pill:not(.active):not(.danger) { background: #F5EEDB; border-color: #D4C39A; }
+    .pill-btn { cursor: pointer; min-height: 44px; transition: transform 0.12s ease; }
+    .pill-btn:hover { transform: translateY(-1px); background: #EFF6FF; border-color: #93C5FD; }
+    body.eye-care .pill-btn:not(.active):not(.danger):hover { background: #EFE6CF; }
+    .pill-btn.active { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .pill-btn.danger { background: #FFF1F2; border-color: #FB7185; color: #9F1239; }
+
+    /* Grade Selector */
+    .grade-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+    .grade-btn {
+      border: 2px solid var(--border); background: var(--card); color: var(--ink);
+      border-radius: 18px; padding: 10px 6px; cursor: pointer; min-height: 78px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .grade-btn.active { color: #FFF; border-color: transparent; box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.3); transform: translateY(-2px); }
+    .grade-btn .g-ico { font-size: 22px; line-height: 1; }
+    .grade-btn .g-name { font-size: 14px; font-weight: 900; }
+    .grade-btn .g-star { font-size: 12px; font-weight: 800; opacity: 0.94; }
+
+    /* Hero + Winding Path */
+    .grade-hero {
+      border-radius: 24px; padding: 18px 20px; color: #FFF; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: 0 16px 34px -12px rgba(15, 23, 42, 0.28);
+    }
+    .stage-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.28); font-size: 12px; font-weight: 900; margin-bottom: 6px; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 900; min-height: 44px;
+      background: rgba(15, 23, 42, 0.34); color: #FFF; border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+    .linked-ribbon {
+      background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 18px; padding: 12px 15px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    body.eye-care .linked-ribbon { background: #F5ECD2; }
+    .linked-chip {
+      text-decoration: none; font-size: 13px; font-weight: 900; padding: 9px 13px; min-height: 44px;
+      display: inline-flex; align-items: center; border-radius: 12px; background: #FFF; color: #78350F;
+      border: 1.5px solid #D97706; box-shadow: 0 2px 0 #D97706;
+    }
+    body.eye-care .linked-chip { background: #FCF8EE; }
+
+    /* Winding Adventure Path Bar (Duolingo style) */
+    .path-strip {
+      background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+      padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .path-node {
+      border: 2.5px solid #CBD5E1; background: #F8FAFC; color: var(--ink);
+      border-radius: 18px; padding: 9px 14px; cursor: pointer; min-height: 54px;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 900;
+      transition: transform 0.14s ease;
+    }
+    body.eye-care .path-node:not(.active):not(.cleared) { background: #F5EEDB; border-color: #CBB991; }
+    .path-node.active { border-color: var(--accent); background: #EFF6FF; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(3, 105, 161, 0.22); }
+    .path-node.cleared { border-color: #047857; background: #DCFCE7; color: #064E3B; }
+    .path-arrow { font-size: 16px; font-weight: 900; color: #64748B; }
+
+    /* Interactive 3-Slide Micro-Lesson */
+    .card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .micro-card { border-color: #93C5FD; background: linear-gradient(180deg, #F0F9FF 0%, var(--card) 100%); }
+    body.eye-care .micro-card { background: linear-gradient(180deg, #F5ECD4 0%, var(--card) 100%); border-color: #D4C39A; }
+    .slide-box {
+      background: #FFF; border: 2px solid #BAE6FD; border-radius: 18px; padding: 15px 18px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 10px 0;
+    }
+    body.eye-care .slide-box { background: #FCF8EE; border-color: #CBB991; }
+    .slide-dots { display: flex; gap: 6px; align-items: center; }
+    .s-dot { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+    .s-dot.on { background: #0369A1; width: 24px; border-radius: 999px; }
+
+    /* Boss & Combo HUD */
+    .boss-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #1E1B4B, #312E81); color: #FFF;
+      border-radius: 20px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .hp-track { width: 170px; height: 14px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+    .hp-fill { height: 100%; background: linear-gradient(90deg, #FB7185, #F59E0B); transition: width 0.3s ease; }
+
+    /* Question Cards */
+    .q-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+    body.eye-care .q-badge { background: #EFE6CF; color: #1E3A8A; }
+    .q-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      border: 1.5px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+    }
+    body.eye-care .mini-btn:not(.speaking):not(.starred) { background: #FCF8EE; border-color: #CBB991; }
+    .mini-btn.speaking { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .mini-btn.starred { background: #FEF9C3; border-color: #CA8A04; color: #713F12; }
+
+    .q-card { border: 2px solid var(--border); border-radius: 20px; padding: 16px 18px; background: var(--card); margin-bottom: 14px; }
+    .q-card.is-right { border-color: #059669; background: #F0FDF4; }
+    .q-card.is-wrong { border-color: #E11D48; background: #FFF1F2; }
+    body.eye-care .q-card.is-right { background: #EDF6E5; }
+    body.eye-care .q-card.is-wrong { background: #F9EAE6; }
+    .q-text { font-size: 16.5px; font-weight: 800; margin: 0 0 12px; line-height: 1.65; }
+    .q-text code, .slide-box code { background: #E2E8F0; color: #0F172A; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-weight: 800; }
+
+    .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .opt-btn {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink); border-radius: 15px;
+      padding: 12px 14px; text-align: left; font-size: 15px; font-weight: 800; cursor: pointer;
+      min-height: 52px; display: flex; align-items: center; gap: 10px;
+    }
+    body.eye-care .opt-btn:not(.picked-right):not(.picked-wrong) { background: #FCF8EE; border-color: #CBB991; }
+    .opt-letter { width: 30px; height: 30px; border-radius: 9px; background: #F1F5F9; color: #334155; display: grid; place-items: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+    .opt-btn.picked-right { border-color: #047857; background: #DCFCE7; color: #064E3B; }
+    .opt-btn.picked-right .opt-letter { background: #047857; color: #FFF; }
+    .opt-btn.picked-wrong { border-color: #BE123C; background: #FFE4E6; color: #881337; }
+    .opt-btn.picked-wrong .opt-letter { background: #BE123C; color: #FFF; }
+
+    .fill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .fill-input { flex: 1; min-width: 170px; max-width: 280px; padding: 11px 14px; border-radius: 14px; border: 2px solid #CBD5E1; font-size: 16px; font-weight: 800; background: #FFF; color: var(--ink); min-height: 48px; }
+    body.eye-care .fill-input { background: #FCF8EE; border-color: #CBB991; }
+
+    .action-btn {
+      border: none; border-radius: 14px; padding: 10px 17px; font-size: 14px; font-weight: 900;
+      color: #FFF; background: linear-gradient(180deg, #0369A1, #1D4ED8); box-shadow: 0 4px 0 #1E3A8A;
+      cursor: pointer; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .action-btn.green { background: linear-gradient(180deg, #047857, #065F46); box-shadow: 0 4px 0 #064E3B; }
+    .action-btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
+    .action-btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    body.eye-care .action-btn.ghost { background: #FCF8EE; border-color: #CBB991; }
+    .action-btn:disabled { opacity: 0.55; cursor: default; }
+
+    .hint-box { margin-top: 10px; padding: 9px 13px; border-radius: 12px; background: #FFFBEB; border: 1.5px solid #F59E0B; color: #78350F; font-size: 14px; font-weight: 700; }
+    .exp-box { margin-top: 10px; padding: 12px 14px; border-radius: 14px; font-size: 14.5px; font-weight: 700; line-height: 1.65; }
+    .exp-box.right { background: #DCFCE7; color: #064E3B; border: 1.5px solid #34D399; }
+    .exp-box.wrong { background: #FFE4E6; color: #881337; border: 1.5px solid #FB7185; }
+    .exp-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; align-items: center; }
+
+    /* Age-Low (G1-2) */
+    body.age-low .q-text { font-size: 19.5px; line-height: 1.7; }
+    body.age-low .opt-btn { font-size: 17.5px; padding: 14px 16px; min-height: 58px; }
+    body.age-low .mini-btn { font-size: 14.5px; padding: 9px 15px; min-height: 48px; }
+    body.age-low .action-btn { font-size: 16px; min-height: 54px; }
+    body.age-low .fill-input { font-size: 19px; min-height: 54px; }
+
+    /* Collectible Card Album Modal */
+    .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 780px; max-height: 88vh; background: var(--card); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .modal-head { padding: 14px 18px; color: #FFF; background: linear-gradient(125deg, #B45309, #C2410C); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; perspective: 900px; }
+    .col-card {
+      position: relative; border: 2px solid #CBD5E1; border-radius: 16px; padding: 0; text-align: center;
+      cursor: pointer; background: transparent; min-height: 138px;
+      transform-style: preserve-3d; transition: transform 0.36s ease;
+    }
+    .col-card.is-flipped { transform: rotateY(180deg); }
+    .col-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+    }
+    .col-card.unlocked { border-color: #D97706; }
+    .col-card.unlocked .col-front { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); color: #78350F; }
+    .col-card.unlocked .col-back { background: #FFFDF7; color: #0F172A; transform: rotateY(180deg); text-align: left; }
+    body.eye-care .col-card.unlocked .col-back { background: #FCF8EE; color: #2C2416; }
+    .col-card.locked { cursor: default; border-color: #CBD5E1; background: #F1F5F9; color: #334155; }
+    body.eye-care .col-card.locked { background: #EFE6CF; border-color: #CBB991; color: #4B4435; }
+
+    .mode-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #FFF1F2; border: 2px solid #FB7185; border-radius: 18px; padding: 13px 16px; margin-bottom: 14px; color: #881337; font-weight: 800; }
+    .finish-banner { background: linear-gradient(135deg, #FEF3C7, #DCFCE7); border: 2.5px solid #059669; border-radius: 22px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120; background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
+    @media (max-width: 780px) { .grade-strip { grid-template-columns: repeat(3, 1fr); } .opts-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .card, .q-card { padding: 14px; } .fill-input { max-width: 100%; } }
+  </style>
+</head>
+<body>
+
+<!-- Study Hub Unified Top Breadcrumb & Quick-Switch Bar -->
+<style>
+  #study-hub-topnav {
+    position: sticky; top: 0;
+    z-index: 45;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.eye-care #study-hub-topnav {
+    background: rgba(247, 240, 222, 0.97);
+    border-bottom-color: #D2C099;
+    color: #2C2416;
+  }
+  .sh-top-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+  .sh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sh-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #1E293B;
+    color: #FFFFFF !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .sh-home-btn:hover { background: #0F172A; transform: translateY(-1px); }
+  .sh-home-btn:focus-visible, .sh-qlink:focus-visible, .sh-eye-btn:focus-visible, .sh-crumb a:focus-visible {
+    outline: 3px solid #0369A1;
+    outline-offset: 2px;
+  }
+  .sh-crumb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  body.eye-care .sh-crumb { color: #5C4E37; }
+  .sh-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369A1;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 4px 6px;
+  }
+  .sh-crumb a:hover { text-decoration: underline; }
+  body.eye-care .sh-crumb a { color: #075985; }
+  .sh-crumb-sep { color: #64748B; font-weight: 900; }
+  body.eye-care .sh-crumb-sep { color: #5C4E37; }
+  .sh-crumb-cur {
+    color: #0F172A;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.eye-care .sh-crumb-cur { color: #2C2416; }
+  .sh-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sh-qnav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .sh-qlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .sh-qlink:hover { background: #E2E8F0; border-color: #94A3B8; }
+  body.eye-care .sh-qlink:not(.sh-active) {
+    background: #FCF8EE;
+    border-color: #CBB991;
+    color: #2C2416 !important;
+  }
+  .sh-qlink.sh-active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF !important;
+  }
+  .sh-eye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.eye-care .sh-eye-btn {
+    background: #14532D;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  @media (max-width: 760px) {
+    .sh-top-inner { padding: 6px 10px; gap: 6px; }
+    .sh-qnav { display: none; }
+    .sh-crumb { font-size: 12.5px; }
+    .sh-home-btn { padding: 8px 11px; font-size: 13px; }
+  }
+  @media print {
+    #study-hub-topnav { display: none !important; }
+  }
+  
+</style>
+<header id="study-hub-topnav" role="banner">
+  <div class="sh-top-inner">
+    <div class="sh-left">
+      <a class="sh-home-btn" href="/" aria-label="返回奇幻学习探险乐园首页">← 返回首页</a>
+      <nav aria-label="面包屑导航">
+        <ol class="sh-crumb">
+          <li><a href="/">🏠 奇幻学习乐园</a></li>
+          <li class="sh-crumb-sep" aria-hidden="true">›</li>
+          <li class="sh-crumb-cur" aria-current="page"><span>🎒</span><span>1–6 年级全学科闯关大本营</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink sh-active" href="/grades/" aria-current="page">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink" href="/methods/">🧠 方法</a></nav>
+      <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var KEY = 'study_hub_eye_care_v1';
+  var btn = document.getElementById('sh-top-eye');
+  function applyEye() {
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(_) {}
+    document.body.classList.toggle('eye-care', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '🌿 暖纸' : '☀️ 护眼';
+    }
+  }
+  applyEye();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = !document.body.classList.contains('eye-care');
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch(_) {}
+      applyEye();
+      window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+    });
+  }
+  window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
+  window.addEventListener('pageshow', applyEye);
+  window.addEventListener('studyhub-eye-change', applyEye);
+})();
+</script>
+
+  <div class="wrap" id="app"></div>
+  <div id="album-root"></div>
+  <script>
+    const GRADES_DATA = [{"grade":1,"name":"一年级","stage":"低年级 · 兴趣与习惯启蒙期","band":"low","icon":"🌱","color":"#047857","accent":"#065F46","mascotTip":"小朋友你好！一年级主打「大字体 + 语音读题」，每轮专注 15 分钟最棒啦！","pomodoroMin":15,"subjects":{"chinese":{"title":"拼音与汉字笔顺","microLesson":{"heading":"30秒微课：声母韵母与标调儿歌","points":["单韵母 6 兄弟：a o e i u ü；标声调顺口溜：「有 a 不放过，没 a 找 o e，i u 并列标在后」。","小 ü 很懂礼貌：见到 j q x y，马上摘掉小圆帽（如 ju, qu, xu, yu）！","写字笔顺口诀：先横后竖（十）、先撇后捺（人）、从上到下（三）、从左到右（林）。"]},"questions":[{"id":"g1_cn_1","type":"mcq","q":"声母 j 和韵母 ü 拼在一起，正确的写法是哪一个？","opts":["jü","ju","jiu","jiü"],"ans":1,"exp":"口诀：小 ü 见到 j q x，擦掉眼泪笑嘻嘻！所以 j + ü 写成 ju。"},{"id":"g1_cn_2","type":"mcq","q":"按照声调标调规则，「水（shui）」的第三声应该标在哪个字母上？","opts":["标在 s 上","标在 h 上","标在 u 上","标在 i 上"],"ans":3,"exp":"口诀：i、u 并列标在后！u 在前、i 在后，所以声调标在后面的 i 上（shuǐ）。"},{"id":"g1_cn_3","type":"mcq","q":"汉字「火」的第一笔是什么笔画？","opts":["点（丶）","撇（丿）","捺","横（一）"],"ans":0,"exp":"「火」的正确笔顺是：点、撇、撇、捺，共 4 画，第一笔是点！"},{"id":"g1_cn_4","type":"mcq","q":"「东」的反义词是「西」，那么「早」的反义词是什么？","opts":["多","晚","大","近"],"ans":1,"exp":"早对晚、多对少、大对小、近对远。"}]},"math":{"title":"20以内进退位与钟表","microLesson":{"heading":"30秒微课：凑十法 & 认钟表","points":["凑十法儿歌：看大数，分小数，凑成十，加剩数！例如 9 + 6：把 6 分成 1 和 5，9 + 1 = 10，10 + 5 = 15。","破十法算减法：15 - 8，先用 10 - 8 = 2，再算 2 + 5 = 7。","认钟表：又短又胖是时针，又细又长是分针。分针指着 12，时针指着几就是几时整！"]},"questions":[{"id":"g1_ma_1","type":"fill","q":"用「凑十法」算一算：8 + 7 = ___","hint":"把 7 分成 2 和 5，8 + 2 = 10","ans":["15"],"exp":"8 + 2 = 10，10 + 5 = 15！"},{"id":"g1_ma_2","type":"fill","q":"用「破十法」算一算：14 - 6 = ___","hint":"先算 10 - 6 = 4，再加上 4","ans":["8"],"exp":"10 - 6 = 4，4 + 4 = 8！"},{"id":"g1_ma_3","type":"mcq","q":"钟面上，分针指着 12，时针指着 9，现在是几时？","opts":["12 时","9 时","9 时半","6 时"],"ans":1,"exp":"分针指向 12 表示整点，时针指向 9，所以是 9 时整（9:00）。"},{"id":"g1_ma_4","type":"mcq","q":"小兔排排队，它前面有 4 只小动物，后面有 5 只小动物，这一排一共有几只小动物？","opts":["9 只","10 只","8 只","11 只"],"ans":1,"exp":"千万别漏算小兔自己！4 + 1 + 5 = 10 只。"}]},"english":{"title":"字母自然拼读与问候","microLesson":{"heading":"30秒微课：元音字母与日常打招呼","points":["26 个字母里有 5 个超级元音家族：A, E, I, O, U（它们能帮辅音发出响亮的声音）。","打招呼：Hello! / Good morning!（早上好）/ Nice to meet you!（很高兴认识你）。","问名字：What's your name? — My name is Lily. / I'm Lily."]},"questions":[{"id":"g1_en_1","type":"mcq","q":"早上在学校门口见到英语老师，你应该说：","speak":"Good morning!","opts":["Good night!","Good morning!","Goodbye!","Thank you!"],"ans":1,"exp":"Good morning! 是“早上好！”，Good night 是晚安。"},{"id":"g1_en_2","type":"mcq","q":"下列哪个单词表示「苹果」，且以元音字母 a 开头？","speak":"apple","opts":["book","cat","apple","dog"],"ans":2,"exp":"apple /ˈæpl/ 意为苹果，以元音字母 a 开头。"},{"id":"g1_en_3","type":"mcq","q":"别人问你 What's your name?，最合适的回答是：","speakPrompt":"What's your name?","speak":"What's your name? My name is Tom.","opts":["I'm fine.","My name is Tom.","It's red.","Five."],"ans":1,"exp":"What's your name? 询问你的名字，用 My name is ... 或 I'm ... 回答。"},{"id":"g1_en_4","type":"mcq","q":"英文数字 one, two, three, ___, five 横线上应填：","speak":"one, two, three, four, five","opts":["six","ten","four","seven"],"ans":2,"exp":"1 到 5 依次是 one, two, three, four, five。"}]},"coding":{"title":"顺序指令与找路线","microLesson":{"heading":"30秒微课：电脑只听“一步一步”的命令","points":["编程就像写食谱或指路：电脑非常听话，会严格按照「第1步 → 第2步 → 第3步」的顺序执行（这叫顺序结构）。","如果顺序颠倒了（比如先穿鞋再穿袜子），程序就会出笑话（Bug）！"]},"questions":[{"id":"g1_co_1","type":"mcq","q":"小狗想要吃右边 3 格外的骨头，它应该按什么顺序执行指令？","opts":["向左走 3 步","向右走 3 步","原地转 3 圈","向上跳 3 下"],"ans":1,"exp":"目标在右边 3 格，所以顺序执行 3 次「向右走」即可吃到骨头！"},{"id":"g1_co_2","type":"mcq","q":"下面哪个日常动作的「顺序」没有 Bug（完全正确）？","opts":["先穿鞋 → 再穿袜子","先挤牙膏 → 再打开牙膏盖","先洗手 → 再吃水果","先关灯 → 再找书包"],"ans":2,"exp":"正确的顺序是先洗手再吃水果，程序里的步骤顺序同样不能乱！"},{"id":"g1_co_3","type":"mcq","q":"小猫在方格 (第1格)，执行：前进2格 → 后退1格 → 前进2格，它现在在第几格？","opts":["第 3 格","第 4 格","第 5 格","第 2 格"],"ans":1,"exp":"1 + 2 = 3，3 - 1 = 2，2 + 2 = 4，停在第 4 格！"},{"id":"g1_co_4","type":"mcq","q":"程序员发现程序里有小错误时，通常把这个小错误叫做什么？","opts":["Bug（小虫子）","Cat（小猫）","Star（星星）","Apple（苹果）"],"ans":0,"exp":"程序里的小错误叫 Bug，修好错误的过程叫 Debug（捉虫）！"}]}}},{"grade":2,"name":"二年级","stage":"低年级 · 识字口诀与思维萌芽","band":"low","icon":"🌿","color":"#0F766E","accent":"#115E59","mascotTip":"二年级主打「每轮 15 分钟专注 + 口诀卡片打卡」，点小喇叭就能听清晰读题，轻松拿下乘除法与部首查字！","pomodoroMin":15,"subjects":{"chinese":{"title":"部首查字与量词搭配","microLesson":{"heading":"30秒微课：部首查字法 4 步走","points":["遇到不认识的字用「部首查字法」：① 定部首 → ② 数部首笔画 → ③ 除部首外再数剩余笔画 → ④ 翻正文找字。","常见精准量词：一方鱼塘、一块稻田、一行垂柳、一孔石桥、一丛翠竹。","看图写话四要素：什么时候、谁、在哪里、干什么（加一句心情就更棒！）。"]},"questions":[{"id":"g2_cn_1","type":"mcq","q":"用部首查字法查「狐」字，应该先查哪个部首，除去部首再查几画？","opts":["犭，5 画","瓜，3 画","犭，6 画","反，4 画"],"ans":0,"exp":"「狐」是反犬旁（犭），右边是「瓜」（共 5 画），所以查犭部再查 5 画。"},{"id":"g2_cn_2","type":"mcq","q":"下列量词搭配完全正确的一组是：","opts":["一只大树、一片花海","一孔石桥、一丛翠竹","一条山峰、一朵小河","一棵白云、一座小鸟"],"ans":1,"exp":"二年级《场景歌》原句：一孔石桥，一丛翠竹，一群飞鸟！"},{"id":"g2_cn_3","type":"mcq","q":"「欲穷千里目，更上一层楼」出自哪首唐诗？","opts":["《静夜思》","《登鹳雀楼》","《望庐山瀑布》","《春晓》"],"ans":1,"exp":"出自唐代王之涣《登鹳雀楼》，告诉我们站得高才能看得远。"},{"id":"g2_cn_4","type":"mcq","q":"下面哪个句子最适合作为看图写话的完整好句（含时间、人物、地点、动作）？","opts":["小明玩。","放风筝很好玩。","星期天上午，小明在绿油油的草地上开心地放风筝。","蓝天白云草地。"],"ans":2,"exp":"包含了时间（星期天上午）、人物（小明）、地点（草地上）、动作（放风筝）和心情（开心地）！"}]},"math":{"title":"表内乘除法与长度单位","microLesson":{"heading":"30秒微课：乘法口诀算乘除 & 厘米与米","points":["乘法是“相同加数连加”的超级快捷键：6 + 6 + 6 + 6 = 4 × 6 = 24（口诀：四六二十四）；乘法口诀还能倒过来算平均分（除法）：24 ÷ 6 想「四六二十四」，得 4！","长度单位牢记：1 米 = 100 厘米（食指宽约 1 厘米，伸开双臂约 1 米）。","直尺量物体：如果从刻度 2 量到刻度 9，长度是 9 - 2 = 7 厘米（不是 9 厘米！）。"]},"questions":[{"id":"g2_ma_1","type":"fill","q":"用乘法口诀快速算：7 × 8 = ___","hint":"七八……","ans":["56"],"exp":"口诀：七八五十六！"},{"id":"g2_ma_2","type":"mcq","q":"一把断尺从刻度 3 厘米开始量一支铅笔，笔尖刚好指到刻度 15 厘米，铅笔长多少厘米？","opts":["15 厘米","18 厘米","12 厘米","11 厘米"],"ans":2,"exp":"终点刻度减去起点刻度：15 - 3 = 12 厘米！"},{"id":"g2_ma_3","type":"mcq","q":"教室黑板的长度大约是 4（ ）。","opts":["厘米","米","分钟","千克"],"ans":1,"exp":"黑板大约长 4 米（4 厘米只有半根手指那么短哦）。"},{"id":"g2_ma_4","type":"fill","q":"把 36 颗草莓平均分给 9 个小朋友，每人分到 ___ 颗。","hint":"36 ÷ 9 = ?","ans":["4"],"exp":"四九三十六，所以 36 ÷ 9 = 4 颗！"}]},"english":{"title":"动物颜色与 This is 句型","microLesson":{"heading":"30秒微课：介绍物品与喜好","points":["介绍近处的单数物品/朋友：This is a cute panda. / This is my friend.","表达颜色与特征：The banana is yellow. It is sweet.","表达喜欢某类事物（复数）：I like cats / apples.（注意可数名词通常加 s！）。"]},"questions":[{"id":"g2_en_1","type":"mcq","q":"Look! This ______ a cute panda. It is black and white.","speak":"Look! This is a cute panda. It is black and white.","opts":["am","is","are","be"],"ans":1,"exp":"This 表示单数“这个”，搭配 be 动词 is。"},{"id":"g2_en_2","type":"mcq","q":"— What colour is the sky on a sunny day? — It is ______.","speakPrompt":"What colour is the sky on a sunny day?","speak":"What colour is the sky on a sunny day? It is blue.","opts":["blue","cat","tall","book"],"ans":0,"exp":"晴天的天空是蓝色的（blue）。"},{"id":"g2_en_3","type":"mcq","q":"I like ______. They are cute.","speak":"I like dogs. They are cute.","opts":["dog","a dog","dogs","blue"],"ans":2,"exp":"后面用 They（它们）指代，且泛指喜欢某一类动物要用复数 dogs。"},{"id":"g2_en_4","type":"mcq","q":"— How many legs does a rabbit have? — ______.","speakPrompt":"How many legs does a rabbit have?","speak":"How many legs does a rabbit have? Four.","opts":["Two","Four","Six","Eight"],"ans":1,"exp":"兔子有 4 条腿（Four）。"}]},"coding":{"title":"发现规律与循环启蒙","microLesson":{"heading":"30秒微课：用“重复执行”偷懒的智慧","points":["如果一个动作要一模一样做 5 遍，聪明的程序员不会写 5 行，而是写「重复 5 次：拍手」——这就是 **循环（Loop）**！","找规律（Pattern Recognition）是计算机最重要的思维习惯之一。"]},"questions":[{"id":"g2_co_1","type":"mcq","q":"彩灯按「红、黄、蓝、红、黄、蓝、红、___」排列，下一盏是什么颜色？","opts":["红","黄","蓝","绿"],"ans":1,"exp":"周期是「红、黄、蓝」3 个一循环，红后面紧跟着黄！"},{"id":"g2_co_2","type":"mcq","q":"机器人要画一个正方形（4条边、4个直角），用循环怎么指挥最简洁？","opts":["前进 4 次","右转 4 次","重复 4 次：【前进 1 步，再右转 90°】","左转 1 次再后退"],"ans":2,"exp":"正方形有 4 条相等的边和 4 个 90° 直角，把「前进+右转」重复 4 次正好画完！"},{"id":"g2_co_3","type":"mcq","q":"执行指令「重复 3 次：【跳 2 下】」，小青蛙一共跳了几下？","opts":["3 下","5 下","6 下","9 下"],"ans":2,"exp":"每次循环跳 2 下，重复 3 次一共是 3 × 2 = 6 下！"},{"id":"g2_co_4","type":"mcq","q":"按规律填数：2, 4, 6, 8, ___","opts":["9","10","11","12"],"ans":1,"exp":"每次加 2，8 + 2 = 10。"}]}}},{"grade":3,"name":"三年级","stage":"中年级 · 跨过「三年级分水岭」","band":"mid","icon":"🌳","color":"#0369A1","accent":"#1D4ED8","mascotTip":"三年级是习惯与思维爬坡期！记牢「审题圈画关键词 + 错题回炉 + 每轮 20 分钟番茄钟」，稳稳跨过三年级分水岭！","pomodoroMin":20,"subjects":{"chinese":{"title":"修辞手法与中心句","microLesson":{"heading":"30秒微课：比喻 vs 拟人 & 找中心句","points":["**比喻**：把 A 比作 B（常用“像、仿佛、好像”，且 A 和 B 必须是不同类事物，如“银杏叶像小扇子”）。","**拟人**：把植物/动物/物品当作人来写，赋予人的动作或心情（如“湿润的东风走过荒野，在竹林中吹着口笛”）。","**找中心句**：一段话的关键句常常藏在开头（总起）或结尾（总结），抓住了它就读懂了整段大意！"]},"questions":[{"id":"g3_cn_1","type":"mcq","q":"「小溪哼着欢快的歌谣，一路小跑奔向远方。」这句话运用了什么修辞手法？","opts":["比喻","拟人","夸张","反问"],"ans":1,"exp":"把小溪写成会“哼歌谣”、会“小跑”的人，这是典型的拟人手法！"},{"id":"g3_cn_2","type":"mcq","q":"下面哪一句【不是】比喻句？（火眼金睛避坑！）","opts":["秋天的银杏叶像一把把小扇子。","弯弯的月亮像一条小船。","小明长得真像他的爸爸。","平静的湖面仿佛一面大镜子。"],"ans":2,"exp":"「小明长得像爸爸」只是同类人之间的长相比较，不是比喻句！比喻必须是不同类事物。"},{"id":"g3_cn_3","type":"mcq","q":"「停车坐爱枫林晚，霜叶红于二月花」中的「坐」是什么意思？","opts":["坐下","因为","座位","乘坐"],"ans":1,"exp":"杜牧《山行》高频考点：「坐」在这里是古义“因为”的意思！"},{"id":"g3_cn_4","type":"mcq","q":"读下面这段话，哪一句是统领全段的中心句？「西沙群岛也是鸟的天下。岛上有一片片茂密的树林，树林里栖息着各种海鸟。遍地都是鸟蛋，树下堆积着一层厚厚的鸟粪。」","opts":["西沙群岛也是鸟的天下。","岛上有一片片茂密的树林。","遍地都是鸟蛋。","树下堆积着一层厚厚的鸟粪。"],"ans":0,"exp":"第一句总领全段，后面树林、海鸟、鸟蛋、鸟粪都在围绕「鸟的天下」展开具体描写！"}]},"math":{"title":"周长面积与分数初识","microLesson":{"heading":"30秒微课：周长面积分清 & 分数意义","points":["长方形周长 = (长 + 宽) × 2；面积 = 长 × 宽（别把周长和面积搞混：周长是“围一圈篱笆”，面积是“铺满草皮”！）。","正方形周长 = 边长 × 4；面积 = 边长 × 边长。","分数：把一个整体 **平均** 分成几份，取其中几份（如平均分成 4 份，取 3 份就是 3/4）。"]},"questions":[{"id":"g3_ma_1","type":"fill","q":"一个长方形花坛长 12 米，宽 8 米，给它围一圈篱笆需要 ___ 米。","hint":"(长 + 宽) × 2","ans":["40"],"exp":"周长 = (12 + 8) × 2 = 20 × 2 = 40 米！"},{"id":"g3_ma_2","type":"fill","q":"一块正方形手帕边长是 20 厘米，它的面积是 ___ 平方厘米。","hint":"边长 × 边长","ans":["400"],"exp":"面积 = 20 × 20 = 400 平方厘米！"},{"id":"g3_ma_3","type":"mcq","q":"一个边长 4 厘米的正方形，它的周长和面积相比：","opts":["周长和面积相等，都是 16","周长比面积大","无法比较，因为单位和意义不同","面积比周长大"],"ans":2,"exp":"三年级经典易错坑！周长是 16 厘米（长度），面积是 16 平方厘米（面大小），不同量纲无法比较！"},{"id":"g3_ma_4","type":"mcq","q":"把一块月饼平均分成 8 块，妹妹吃了 3 块，她吃了这块月饼的几分之几？","opts":["3/5","3/8","5/8","8/3"],"ans":1,"exp":"分母是总份数 8，分子是取的份数 3，写作 3/8。"}]},"english":{"title":"自然拼读与一般现在时入门","microLesson":{"heading":"30秒微课：CVCe（魔法 e）拼读 & Have / Has 区分","points":["自然拼读（Phonics）：a-e 魔法 e（Magic E）让前面的元音发字母本音！如 cap → cape，Tim → time。","have / has 黄金口诀：I, you, we, they 用 **have**；he, she, it（单数第三人称）用 **has**！","询问能力：Can you swim? — Yes, I can. / No, I can't."]},"questions":[{"id":"g3_en_1","type":"mcq","q":"The elephant ______ a long nose and two big ears.","speak":"The elephant has a long nose and two big ears.","opts":["have","has","are","am"],"ans":1,"exp":"The elephant 是单数第三人称，表示“有”用 has！"},{"id":"g3_en_2","type":"mcq","q":"— Can you ride a bike? — ______.","speakPrompt":"Can you ride a bike?","speak":"Can you ride a bike? Yes, I can.","opts":["Yes, I am.","No, I don't.","Yes, I can.","Yes, it is."],"ans":2,"exp":"Can 开头的一般疑问句，必须用 can / can't 来回答！"},{"id":"g3_en_3","type":"mcq","q":"利用「魔法 e（Magic E）」自然拼读规律，哪个单词中字母 a 发字母本音 /eɪ/？","speak":"cake","opts":["cat","bag","cake","map"],"ans":2,"exp":"cake 符合 a_e 结构，末尾不发音的 e 让前面的 a 发本音 /eɪ/！"},{"id":"g3_en_4","type":"mcq","q":"How many days are there in a week?","speakPrompt":"How many days are there in a week?","speak":"How many days are there in a week? Seven.","opts":["Five","Six","Seven","Twelve"],"ans":2,"exp":"一周有 7 天（Monday 到 Sunday）。"}]},"coding":{"title":"事件触发与如果-否则","microLesson":{"heading":"30秒微课：Scratch 积木思维（事件 + 条件 + 坐标）","points":["**事件（Event）**：就像游戏里的启动开关——「当绿旗被点击」「当按下空格键」「当角色被点击」。","**条件判断（If-Else）**：「如果碰到墙壁，就反弹；否则继续前进」——这就是游戏角色变聪明的核心！","**循环与舞台坐标**：持续背景音乐用「重复执行（Forever）」配合「播放声音等待播完」；舞台中心为 (0, 0)，向右 x 增大、向上 y 增大。"]},"questions":[{"id":"g3_co_1","type":"mcq","q":"在 Scratch 小游戏里，「当按下空格键 → 小猫向上跳」属于什么编程概念？","opts":["事件触发（Event）","变量删除","死循环","网络断开"],"ans":0,"exp":"按键触发角色动作是最经典的「事件驱动」机制！"},{"id":"g3_co_2","type":"mcq","q":"角色碰到毒蘑菇会扣 1 滴血，碰到星星会加 10 分，这需要用到哪种积木？","opts":["只需要等待积木","如果（条件判断）积木","只需要播放声音","把角色隐藏"],"ans":1,"exp":"根据碰到不同物品执行不同结果，需要用「如果……那么……」条件判断！"},{"id":"g3_co_3","type":"mcq","q":"如果想让背景音乐从游戏开始一直持续播放到结束，应该放进哪个积木里？","opts":["重复执行 1 次","重复执行（Forever 循环）","只说一句话","停止全部脚本"],"ans":1,"exp":"背景音乐需要持续循环播放，放进 Forever 重复执行循环中（配合「播放声音…等待播完」避免鬼畜卡顿！）。"},{"id":"g3_co_4","type":"mcq","q":"在二维舞台坐标系里，中心点是 (0, 0)，想让角色向右移动，应该增加哪个坐标？","opts":["增加 x 坐标","减小 x 坐标","增加 y 坐标","减小 y 坐标"],"ans":0,"exp":"舞台向右 x 增大、向左 x 减小；向上 y 增大、向下 y 减小！"}]}}},{"grade":4,"name":"四年级","stage":"中年级 · 逻辑与习惯定型期","band":"mid","icon":"⛰️","color":"#4338CA","accent":"#3730A3","mascotTip":"四年级重点攻克运算律、修改病句、现在进行时和流程图思维！每轮 20 分钟番茄钟走起！","pomodoroMin":20,"subjects":{"chinese":{"title":"修改病句与说明方法","microLesson":{"heading":"30秒微课：病句 4 大病因 & 说明方法","points":["修改病句常见病因：① 成分残缺（缺主语）；② 重复啰嗦（如“大约……左右”）；③ 搭配不当；④ 归类不当（如“苹果、香蕉和白菜等水果”）。","常见说明方法：**列数字**（有具体数据）、**作比较**（A 比 B 更……）、**打比方**（像……）、**举例子**（例如……）。"]},"questions":[{"id":"g4_cn_1","type":"mcq","q":"「广场上大约有一千人左右。」这句话的病句病因是什么？","opts":["缺少主语","语义重复啰嗦","词序颠倒","用词夸张"],"ans":1,"exp":"「大约」和「左右」意思重复，删去其中一个即可！"},{"id":"g4_cn_2","type":"mcq","q":"「一头蓝鲸重约一百五十吨，相当于三十头非洲象加起来的重量。」运用了哪两种说明方法？","opts":["举例子、打比方","列数字、作比较","拟人、排比","反问、夸张"],"ans":1,"exp":"一百五十吨、三十头是「列数字」，拿蓝鲸和非洲象对比重量是「作比较」！"},{"id":"g4_cn_3","type":"mcq","q":"「横看成岭侧成峰，远近高低各不同」告诉我们什么道理？","opts":["庐山不好爬","看待事物要多角度全面观察","山峰比山岭高","下雨天不能爬山"],"ans":1,"exp":"苏轼《题西林壁》名句，阐明从不同角度观察事物会得到不同认识的哲理。"},{"id":"g4_cn_4","type":"mcq","q":"下列哪一个成语用来形容「声音非常响亮，听得人耳朵都快要震聋了」？","opts":["鸦雀无声","窃窃私语","震耳欲聋","低声细语"],"ans":2,"exp":"震耳欲聋形容声音很大，耳朵都快震聋了；其余三项均形容声音极小或安静。"}]},"math":{"title":"乘法分配律与角的度量","microLesson":{"heading":"30秒微课：乘法分配律 & 三角形内角和","points":["**乘法分配律（小学计算王牌！）**：(a + b) × c = a × c + b × c；逆用提取公因数更常用：37 × 64 + 37 × 36 = 37 × (64 + 36) = 3700！","**角的分类**：锐角 (\u003c 90°)、直角 (= 90°)、钝角 (90°~180°)、平角 (= 180°)、周角 (= 360°)。","任意三角形的三个内角之和永远等于 **180°**！"]},"questions":[{"id":"g4_ma_1","type":"fill","q":"巧用乘法分配律计算：48 × 73 + 48 × 27 = ___","hint":"先提取公因数 48，括号里 73 + 27 = 100","ans":["4800"],"exp":"48 × (73 + 27) = 48 × 100 = 4800！"},{"id":"g4_ma_2","type":"fill","q":"在一个直角三角形中，一个锐角是 35°，另一个锐角是 ___ 度。","hint":"三角形内角和 180°，直角是 90°","ans":["55"],"exp":"180° - 90° - 35° = 55°！"},{"id":"g4_ma_3","type":"mcq","q":"用 25 × 44 进行简便计算，下面哪种拆分最正确？","opts":["25 × 4 × 40","25 × 4 × 11","25 × 4 + 40","25 × 40 + 4"],"ans":1,"exp":"把 44 拆成 4 × 11，再利用结合律 (25 × 4) × 11 = 100 × 11 = 1100（也可用 25 × (40 + 4) = 25×40 + 25×4）。"},{"id":"g4_ma_4","type":"mcq","q":"下面哪一组小棒的长度能围成一个三角形？（牢记：两边之和大于第三边！）","opts":["2cm, 3cm, 5cm","3cm, 4cm, 8cm","4cm, 5cm, 6cm","1cm, 2cm, 4cm"],"ans":2,"exp":"只有 4 + 5 \u003e 6 满足「任意两边之和大于第三边」；2+3=5 和 3+4\u003c8 都围不成！"}]},"english":{"title":"现在进行时与方位介词","microLesson":{"heading":"30秒微课：be + V-ing & 方位三剑客","points":["**现在进行时**（正在发生，标志词 Look! / Listen! / now）：主语 + am/is/are + 动词-ing！","动词加 -ing 规则：直接加（playing）；去不发音 e 加（writing）；重读闭音节双写尾字母（running, swimming）。","常见方位介词：in（在里面）、on（在表面）、under（在下面）、behind（在后面）、between（在两者之间）。"]},"questions":[{"id":"g4_en_1","type":"mcq","q":"Look! The boys ______ football on the playground now.","speak":"Look! The boys are playing football on the playground now.","opts":["play","plays","is playing","are playing"],"ans":3,"exp":"Look! 和 now 提示现在进行时，主语 The boys 是复数，用 are playing。"},{"id":"g4_en_2","type":"mcq","q":"下列哪个动词的 -ing 形式拼写【正确】？","speak":"swimming","opts":["swiming","runing","writeing","swimming"],"ans":3,"exp":"swim 需双写 m 变 swimming；run→running；write 去 e 变 writing。"},{"id":"g4_en_3","type":"mcq","q":"The library is ______ the art room and the music room.","speak":"The library is between the art room and the music room.","opts":["in","between","under","on"],"ans":1,"exp":"固定搭配 between A and B，表示“在 A 和 B 之间”。"},{"id":"g4_en_4","type":"mcq","q":"— What is your sister doing? — She ______ a picture.","speakPrompt":"What is your sister doing?","speak":"What is your sister doing? She is drawing a picture.","opts":["draws","draw","is drawing","drawing"],"ans":2,"exp":"问句是现在进行时 What is ... doing?，回答也用 be + V-ing：She is drawing..."}]},"coding":{"title":"流程图与嵌套循环","microLesson":{"heading":"30秒微课：画流程图 & 循环套循环","points":["写复杂程序前先画 **流程图**：椭圆形=开始/结束，矩形=执行步骤，**菱形=条件判断（是/否）**。","**嵌套循环**：外层循环每转 1 圈，内层循环就要完整跑完一轮！比如时钟：时针走 1 大格，分针要走满 60 小格。"]},"questions":[{"id":"g4_co_1","type":"mcq","q":"在标准程序流程图中，用来表示「条件判断（是 / 否 分岔）」的图形是：","opts":["圆形","菱形（◇）","三角形","波浪线"],"ans":1,"exp":"流程图中菱形 ◇ 专门用来表示判断条件，引出“是（Yes）”和“否（No）”两条分支。"},{"id":"g4_co_2","type":"fill","q":"嵌套循环算次数：外层重复 3 次，内层重复 4 次「画一颗星」，一共画了 ___ 颗星。","hint":"3 × 4 = ?","ans":["12"],"exp":"外层每执行 1 次，内层都画 4 颗星，总共 3 × 4 = 12 颗星！"},{"id":"g4_co_3","type":"mcq","q":"要让程序同时满足「分数 \u003e= 90」并且「出勤满勤」才发奖状，应选用哪个逻辑运算符？","opts":["and（并且）","or（或者）","not（非）","plus（加）"],"ans":0,"exp":"两个条件必须同时成立用 and（与）；只要满足其一用 or（或）。"},{"id":"g4_co_4","type":"mcq","q":"把一个大难题拆成 3 个小问题分别解决，这叫计算思维里的什么方法？","opts":["问题分解（Decomposition）","死记硬背","随机乱猜","删除代码"],"ans":0,"exp":"分解（Decomposition）是计算思维的核心：化大为小、各个击破！"}]}}},{"grade":5,"name":"五年级","stage":"高年级 · 深度系统复习（联动全套精品馆！）","band":"high","icon":"🚀","color":"#B45309","accent":"#92400E","mascotTip":"五年级拥有本站最豪华的 4 大独立专题馆！做完这里的全科综合抽测，记得点击直达专属大冒险！","pomodoroMin":25,"linkedApps":[{"label":"🏝️ 五上英语探险岛","href":"/english5a/"},{"label":"📘 英语打印宝典","href":"/english5a-guide/"},{"label":"🏮 五上语文墨韵城","href":"/yuwen5a/"},{"label":"📐 五上数学秘境","href":"/math5a/"}],"subjects":{"chinese":{"title":"古诗文与借物喻人","microLesson":{"heading":"30秒微课：五上语文高频阅读手法","points":["**借物喻人**（如《落花生》）：写花生的品格（不求虚名、默默奉献），实则是赞美像花生一样有用的人。","**动静结合**（如《四季之美》《鸟的天堂》）：先写静态画面再写动态变化，让景物活起来。","《少年中国说》名句：故今日之责任，不在他人，而全在我少年。"]},"questions":[{"id":"g5_cn_1","type":"mcq","q":"许地山《落花生》通过议论花生的好处，阐明做人的道理，这种写法叫：","opts":["先抑后扬","借物喻人","前后照应","侧面描写"],"ans":1,"exp":"借花生的朴实无华、默默有用，比喻做人要做有用的人，不要做只讲体面而对别人没有好处的人。"},{"id":"g5_cn_2","type":"mcq","q":"「知之为知之，不知为不知，是知也」中最后一个「知」通假字读作什么，意思是什么？","opts":["zhī，知道","zhì，智慧","zhī，知识","zhì，志向"],"ans":1,"exp":"五上《古人谈读书》必考！最后一个「知」同「智」，读 zhì，意思是智慧！"},{"id":"g5_cn_3","type":"mcq","q":"《示儿》中陆游临终前最挂念的事是：","opts":["家里的田地","不见九州同（祖国尚未统一）","写更多诗歌","去江南游玩"],"ans":1,"exp":"「但悲不见九州同」「王师北定中原日，家祭无忘告乃翁」，表达深沉的爱国情怀。"},{"id":"g5_cn_4","type":"mcq","q":"下列哪首诗描写了「秋天月夜江边渔火与寒山寺钟声」？","opts":["《枫桥夜泊》","《山居秋暝》","《长相思》","《己亥杂诗》"],"ans":0,"exp":"张继《枫桥夜泊》：「月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。」"}]},"math":{"title":"方程与多边形综合","microLesson":{"heading":"30秒微课：五上数学三大压轴考点","points":["**小数巧算**：看到 0.25 找 4，看到 1.25 找 8；除数是小数先同步向右移小数点变成整数。","**面积转化**：等底等高的三角形面积 = 平行四边形面积的一半！","**列方程四步**：设未知数 x → 找等量关系 → 列方程解方程 → 检验作答。"]},"questions":[{"id":"g5_ma_1","type":"fill","q":"一个三角形与一个平行四边形等底等高，平行四边形面积是 42 cm²，三角形面积是 ___ cm²。","hint":"等底等高，三角形是平行四边形的一半","ans":["21"],"exp":"42 ÷ 2 = 21 cm²！"},{"id":"g5_ma_2","type":"fill","q":"解方程：4x - 1.5 × 4 = 14，则 x = ___","hint":"先算 1.5 × 4 = 6，得 4x - 6 = 14","ans":["5"],"exp":"4x = 14 + 6 = 20，所以 x = 5！"},{"id":"g5_ma_3","type":"mcq","q":"做一套校服需要布料 2.2 米，50 米布最多可以做多少套完整校服？（去尾法！）","opts":["23 套","22 套","22.7 套","21 套"],"ans":1,"exp":"50 ÷ 2.2 ≈ 22.73，剩下的布不够做一整套，必须用「去尾法」得 22 套！"},{"id":"g5_ma_4","type":"mcq","q":"梯形的上底增加 3cm，下底减少 3cm，高不变，它的面积：","opts":["变大","变小","不变","无法确定"],"ans":2,"exp":"梯形面积看「上底 + 下底」的和，一增一减和不变、高不变，所以面积不变！"}]},"english":{"title":"一般将来时与连词综合","microLesson":{"heading":"30秒微课：沪教牛津五上核心语法总览","points":["一般将来时双巨头：`be going to + V原`（计划打算）与 `will + V原`（将来预测/安排）；表示“将会有”用 `There will be`（或 `There is/are going to be`），绝不能用 `have`！","肯定句并列用 `and`，否定句并列变 `or`，转折用 `but`；建议用 `should / shouldn't + V原`。","`Fish and chips` 作一道菜看作单数（is）；`in + 一段时间`（in two days）表“两天后”。"]},"questions":[{"id":"g5_en_1","type":"mcq","q":"Next Friday, ______ a school concert in the hall.","speak":"Next Friday, there will be a school concert in the hall.","opts":["there will have","there will be","there is going to have","there are"],"ans":1,"exp":"高频避坑！表示“将会有……”要用 There will be（或 There is/are going to be），绝不能写成 There will have！"},{"id":"g5_en_2","type":"mcq","q":"A non-living thing does not need air, food ______ water.","speak":"A non-living thing does not need air, food or water.","opts":["and","or","but","so"],"ans":1,"exp":"否定句中的并列连词必须用 or！"},{"id":"g5_en_3","type":"mcq","q":"______ two days, it will be New Year's Day.","speak":"In two days, it will be New Year's Day.","opts":["On","At","In","After"],"ans":2,"exp":"一般将来时中表示“几天后”用介词 in + 时间段。"},{"id":"g5_en_4","type":"mcq","q":"Slow music makes us ______ relaxed at night.","speak":"Slow music makes us feel relaxed at night.","opts":["to feel","feeling","feel","feels"],"ans":2,"exp":"make sb. do sth. 后面直接接动词原形 feel！"}]},"coding":{"title":"Python 变量循环与函数","microLesson":{"heading":"30秒微课：用 Python 代码解决数学题","points":["`for i in range(1, 6):` 会依次让 `i` 取值 `1, 2, 3, 4, 5`（注意：包头不包尾，不含 6！）。","想体验真正写代码控制机器人和海龟画图？点击上方「💻 进入 Python 编程沙盒」或从总导航进入「🤖 Python 趣味编程大冒险」独立馆！"]},"questions":[{"id":"g5_co_1","type":"mcq","q":"在 Python 中，range(1, 5) 依次生成的数字是：","opts":["1, 2, 3, 4, 5","1, 2, 3, 4","0, 1, 2, 3, 4","2, 3, 4, 5"],"ans":1,"exp":"Python 的 range(start, stop) 遵循「包头不包尾」，生成 1, 2, 3, 4。"},{"id":"g5_co_2","type":"fill","q":"s = 0；循环把 1, 2, 3, 4, 5 依次加进 s，最后 s 的值是 ___。","hint":"1 + 2 + 3 + 4 + 5","ans":["15"],"exp":"累加器模式：0+1+2+3+4+5 = 15！"},{"id":"g5_co_3","type":"mcq","q":"在 Python 中，10 % 3（取余运算符）的结果是多少？","opts":["3","1","0","3.33"],"ans":1,"exp":"10 除以 3 商 3 余 1，% 求的是余数，所以 10 % 3 == 1（判断奇偶数超常用 n % 2 == 0！）。"},{"id":"g5_co_4","type":"mcq","q":"下面哪句代码用来判断整数 n 是不是偶数？","opts":["if n % 2 == 0:","if n / 2 == 0:","if n + 2 == 0:","if n = 2:"],"ans":0,"exp":"能被 2 整除（余数为 0）的数就是偶数：n % 2 == 0！"}]}}},{"grade":6,"name":"六年级","stage":"高年级 · 小升初总攻与元认知飞跃","band":"high","icon":"🏆","color":"#BE123C","accent":"#9F1239","mascotTip":"六年级小升初冲刺！建议用「费曼讲题法 + 艾宾浩斯错题复盘」打通语数英与算法思维！","pomodoroMin":25,"subjects":{"chinese":{"title":"文言文与小升初阅读公式","microLesson":{"heading":"30秒微课：文言文「之」与阅读答题模板","points":["文言文高频虚词「之」常见三义：① 的（弈秋，通国之善弈者也）；② 代词他/它（虽与之俱学）；③ 动词“去、往”。","阅读赏析句子万能公式：**修辞/描写手法 + 写出了事物的什么特点 + 表达了作者什么情感**。","四大名著与文学常识：唐宋八大家、李白（诗仙）、杜甫（诗圣）、苏轼（豪放派）。"]},"questions":[{"id":"g6_cn_1","type":"mcq","q":"《学弈》中「虽与之俱学，弗若之矣」里的「俱」和「弗若」分别是什么意思？","opts":["一起；不如","害怕；好像","独自；超过","全部；如果"],"ans":0,"exp":"意思是：虽然和前一个人一起学习，却比不上他了！"},{"id":"g6_cn_2","type":"mcq","q":"「高山流水」这一典故源自哪两位古人的深厚友谊？","opts":["李白与汪伦","伯牙与锺子期","管仲与鲍叔牙","廉颇与蔺相如"],"ans":1,"exp":"《伯牙鼓琴》：锺子期死，伯牙破琴绝弦，终身不复鼓琴，喻知音难觅。"},{"id":"g6_cn_3","type":"mcq","q":"「粉骨碎身浑不怕，要留清白在人间」出自明代于谦的《石灰吟》，运用的核心表现手法是：","opts":["托物言志","借景抒情","反语讽刺","倒叙插叙"],"ans":0,"exp":"借石灰历经千锤万凿、烈火焚烧仍留清白，表达诗人坚守高尚节操的志向（托物言志）。"},{"id":"g6_cn_4","type":"mcq","q":"小升初阅读问「画线环境描写有什么作用」，最全面的答题角度是：","opts":["字数多好看","交代背景、渲染气氛、烘托人物心情、推动情节","说明天气预报很准","凑够段落数"],"ans":1,"exp":"环境描写四大经典作用：交代时间地点背景、渲染气氛、烘托人物心情/品质、推动情节发展！"}]},"math":{"title":"圆、百分数与比例应用","microLesson":{"heading":"30秒微课：圆的公式 & 百分数/比例","points":["**圆（π ≈ 3.14）**：周长 C = 2πr = πd；面积 S = πr²；**半圆周长 = πr + 2r**（千万别忘加直径！）。","**百分数“找单位 1”**：「比、是、占」后面的量通常是单位 1；求多/少百分之几 = 差量 ÷ 单位 1。","**比例基本性质**：在比例 a:b = c:d 中，外项之积等于内项之积（a × d = b × c）。"]},"questions":[{"id":"g6_ma_1","type":"fill","q":"一个圆的半径 r = 5 cm（π 取 3.14），它的面积 S = ___ cm²。","hint":"S = 3.14 × 5 × 5","ans":["78.5","78.50"],"exp":"S = πr² = 3.14 × 25 = 78.5 cm²！"},{"id":"g6_ma_2","type":"mcq","q":"一件衣服原价 200 元，先涨价 10%，再降价 10%，现价是多少元？（小升初必考陷阱！）","opts":["200 元（不变）","198 元","202 元","180 元"],"ans":1,"exp":"两次单位 1 不同！先涨到 200 × 1.1 = 220 元，再降价 220 × 0.9 = 198 元（比原价便宜了 2 元）！"},{"id":"g6_ma_3","type":"fill","q":"解比例：3 : 4 = x : 20，那么 x = ___。","hint":"内项积 = 外项积：4x = 3 × 20","ans":["15"],"exp":"4x = 60，解得 x = 15！"},{"id":"g6_ma_4","type":"mcq","q":"等底等高的圆柱和圆锥，如果圆柱体积是 36 cm³，那么圆锥的体积是：","opts":["108 cm³","18 cm³","12 cm³","24 cm³"],"ans":2,"exp":"等底等高时，圆锥体积是圆柱体积的 1/3：36 ÷ 3 = 12 cm³！"}]},"english":{"title":"四大时态与比较级冲刺","microLesson":{"heading":"30秒微课：小升初四大核心时态时间标志词","points":["**一般现在时**（every day / usually / always）：注意三单加 -s/-es。","**现在进行时**（now / Look! / Listen!）：be + V-ing。","**一般过去时**（yesterday / last week / ... ago）：动词变过去式（go→went, eat→ate, see→saw），疑问/否定用 did + 动词原形！","**一般将来时**（tomorrow / next week / in 2 days）：will + V原 / be going to + V原。"]},"questions":[{"id":"g6_en_1","type":"mcq","q":"Yesterday I ______ to the science museum and ______ a robot show.","speak":"Yesterday I went to the science museum and saw a robot show.","opts":["go; see","went; saw","went; see","going; seeing"],"ans":1,"exp":"Yesterday 提示一般过去时，go 的过去式是 went，see 的过去式是 saw！"},{"id":"g6_en_2","type":"mcq","q":"— Did you ______ your homework last night? — Yes, I did.","speak":"Did you finish your homework last night? Yes, I did.","opts":["finished","finishes","finish","finishing"],"ans":2,"exp":"易错高危坑！助动词 Did 就像照妖镜，后面的实义动词必须打回原形 finish！"},{"id":"g6_en_3","type":"mcq","q":"Mount Qomolangma is the ______ mountain in the world.","speak":"Mount Qomolangma is the highest mountain in the world.","opts":["high","higher","highest","more high"],"ans":2,"exp":"范围 in the world（三者及以上比较）且前面有 the，必须用最高级 highest！"},{"id":"g6_en_4","type":"mcq","q":"My schoolbag is ______ than yours.","speak":"My schoolbag is heavier than yours.","opts":["heavy","heavyer","heavier","heaviest"],"ans":2,"exp":"than 提示比较级；heavy 以“辅音字母+y”结尾，变 y 为 i 加 -er → heavier！"}]},"coding":{"title":"经典算法：二分查找与排序","microLesson":{"heading":"30秒微课：猜数字游戏里的「二分查找」魔法","points":["在 1 到 100 里猜秘密数字：如果从 1 开始一个一个猜，最坏要猜 100 次；但如果每次都猜 **正中间（50 → 75 → ...）**，每次砍掉一半，最多只要 **7 次**必中！这就是 **二分查找（Binary Search）**。","二分查找有一个绝对前提：数据必须 **已经按顺序排好队（有序）**！"]},"questions":[{"id":"g6_co_1","type":"mcq","q":"用「二分查找」在排好序的 1 到 100 中猜数字，最多需要猜几次就一定能猜中？","opts":["50 次","100 次","7 次","2 次"],"ans":2,"exp":"每次猜正中间并排除已猜数字，剩余最多：100 → 50 → 25 → 12 → 6 → 3 → 1（6 次后最多剩 1 个数，第 7 次必中；因 2⁷ - 1 = 127 ≥ 100，最多只需 7 次！）"},{"id":"g6_co_2","type":"mcq","q":"使用「二分查找」算法前，数据列表必须满足什么条件？","opts":["元素个数必须是偶数","列表必须已经按大小排好序","数字必须全部大于 100","列表只能有 10 个数"],"ans":1,"exp":"只有有序列表，才能根据「大了/小了」放心舍弃其中一半区间！"},{"id":"g6_co_3","type":"mcq","q":"把乱序数字 [5, 2, 8, 1] 从小到大整理成 [1, 2, 5, 8]，这在计算机中叫什么操作？","opts":["排序（Sorting）","压缩","截图","关机"],"ans":0,"exp":"按升序或降序重新排列数据称为排序（常见如冒泡排序、快速排序）。"},{"id":"g6_co_4","type":"mcq","q":"函数在运行过程中自己调用自己（像俄罗斯套娃一样层层缩小问题），这种高阶思想叫：","opts":["递归（Recursion）","死机","注释","拼接"],"ans":0,"exp":"自己调用自己且有终止条件（最小套娃）的编程思想就是递归！"}]}}}];
+    const STORAGE_KEY = 'grades16_quest_v1';
+    const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
+    const SHARED_HIST_KEY = 'study_hub_history_v1';
+    const SHARED_LAST_KEY = 'study_hub_last_played_v1';
+    const SHARED_DAILY_KEY = 'study_hub_daily_v1';
+    const SUBJECT_META = [
+      { id: 'chinese', label: '语文', icon: '📜', mascot: '🐼 语文小熊猫', labHref: '/chinese-lab/', labName: '语文工坊' },
+      { id: 'math',    label: '数学', icon: '🔢', mascot: '🦉 数学猫头鹰', labHref: '/math-lab/',    labName: '数学教具馆' },
+      { id: 'english', label: '英语', icon: '🇬🇧', mascot: '🐘 英语小象',   labHref: '/english-lab/', labName: '英语听写实验室' },
+      { id: 'coding',  label: '编程', icon: '🤖', mascot: '🤖 编程机器狗', labHref: '/coding/',      labName: '积木/Python沙盒' }
+    ];
+
+    // Static Prerequisite Knowledge Graph (洋葱式错因前置溯源 - all 20 G2-6 modules covered)
+    const PREREQ_MAP = {
+      '2_chinese': { g: 1, s: 'chinese', label: '一年级 · 拼音与汉字笔顺' },
+      '2_math':    { g: 1, s: 'math',    label: '一年级 · 20以内进退位' },
+      '2_english': { g: 1, s: 'english', label: '一年级 · 字母与核心启蒙词' },
+      '2_coding':  { g: 1, s: 'coding',  label: '一年级 · 顺序指令启蒙' },
+      '3_chinese': { g: 2, s: 'chinese', label: '二年级 · 偏旁部首与写话' },
+      '3_math':    { g: 2, s: 'math',    label: '二年级 · 表内乘除法与长度' },
+      '3_english': { g: 1, s: 'english', label: '一年级 · 元音字母启蒙' },
+      '3_coding':  { g: 2, s: 'coding',  label: '二年级 · 规律与循环启蒙' },
+      '4_chinese': { g: 3, s: 'chinese', label: '三年级 · 修辞与中心句' },
+      '4_math':    { g: 2, s: 'math',    label: '二年级 · 表内乘除法' },
+      '4_english': { g: 3, s: 'english', label: '三年级 · 一般现在时入门' },
+      '4_coding':  { g: 3, s: 'coding',  label: '三年级 · 事件触发与条件' },
+      '5_chinese': { g: 4, s: 'chinese', label: '四年级 · 说明方法与阅读理解' },
+      '5_math':    { g: 4, s: 'math',    label: '四年级 · 运算律与图形' },
+      '5_english': { g: 4, s: 'english', label: '四年级 · 现在进行时与介词' },
+      '5_coding':  { g: 4, s: 'coding',  label: '四年级 · 流程图与嵌套循环' },
+      '6_chinese': { g: 5, s: 'chinese', label: '五年级 · 古诗文与借物喻人' },
+      '6_math':    { g: 5, s: 'math',    label: '五年级 · 方程与多边形转化' },
+      '6_english': { g: 4, s: 'english', label: '四年级 · 时态基础' },
+      '6_coding':  { g: 5, s: 'coding',  label: '五年级 · Python 循环与取余' }
+    };
+
+    function localTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function syncHubActivity(deltaActs) {
+      const today = localTodayStr();
+      if (deltaActs > 0) {
+        try {
+          const rawH = localStorage.getItem(SHARED_HIST_KEY);
+          const h = rawH ? JSON.parse(rawH) : {};
+          const hist = isPlainObj(h) ? h : {};
+          const cur = isPlainObj(hist[today]) ? hist[today] : { focusMin: 0, acts: 0 };
+          hist[today] = { focusMin: Number(cur.focusMin) || 0, acts: (Number(cur.acts) || 0) + deltaActs };
+          localStorage.setItem(SHARED_HIST_KEY, JSON.stringify(hist));
+        } catch (_) {}
+      }
+      try { localStorage.setItem(SHARED_LAST_KEY, JSON.stringify({ id: 'grades16', ts: Date.now() })); } catch (_) {}
+      try {
+        const rawD = localStorage.getItem(SHARED_DAILY_KEY);
+        if (rawD) {
+          const d = JSON.parse(rawD);
+          if (isPlainObj(d)) { d.launchedDate = today; localStorage.setItem(SHARED_DAILY_KEY, JSON.stringify(d)); }
+        }
+      } catch (_) {}
+    }
+
+    function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function defaultStore() {
+      return { stars: {}, mastered: {}, wrongBonusClaimed: {}, xp: 0, wrongBank: {}, reviewMarks: {}, eyeCare: false, sfx: true, lastGrade: 1, lastSubject: 'chinese' };
+    }
+    function readSharedEyeCare(fb) {
+      try { const v = localStorage.getItem(SHARED_EYE_KEY); if (v === '1') return true; if (v === '0') return false; } catch (_) {}
+      return !!fb;
+    }
+    function writeSharedEyeCare(val) { try { localStorage.setItem(SHARED_EYE_KEY, val ? '1' : '0'); } catch (_) {} }
+    function loadStore() {
+      const def = defaultStore();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { def.eyeCare = readSharedEyeCare(false); return def; }
+        const p = JSON.parse(raw);
+        if (!isPlainObj(p)) { def.eyeCare = readSharedEyeCare(false); return def; }
+        return {
+          stars: isPlainObj(p.stars) ? p.stars : {},
+          mastered: isPlainObj(p.mastered) ? p.mastered : {},
+          wrongBonusClaimed: isPlainObj(p.wrongBonusClaimed) ? p.wrongBonusClaimed : {},
+          xp: Number.isFinite(Number(p.xp)) && Number(p.xp) >= 0 ? Number(p.xp) : 0,
+          wrongBank: isPlainObj(p.wrongBank) ? p.wrongBank : {},
+          reviewMarks: isPlainObj(p.reviewMarks) ? p.reviewMarks : {},
+          eyeCare: readSharedEyeCare(p.eyeCare),
+          sfx: typeof p.sfx === 'boolean' ? p.sfx : true,
+          lastGrade: (Number.isInteger(p.lastGrade) && p.lastGrade >= 1 && p.lastGrade <= 6) ? p.lastGrade : 1,
+          lastSubject: SUBJECT_META.some(x => x.id === p.lastSubject) ? p.lastSubject : 'chinese'
+        };
+      } catch (_) { def.eyeCare = readSharedEyeCare(false); return def; }
+    }
+    const store = loadStore();
+    function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {} }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramG = parseInt(params.get('g') || params.get('grade'), 10);
+    const paramS = params.get('s');
+    const paramMode = params.get('mode');
+    const ui = {
+      grade: (paramG >= 1 && paramG <= 6) ? paramG : store.lastGrade,
+      subject: SUBJECT_META.some(x => x.id === paramS) ? paramS : store.lastSubject,
+      mode: ['lesson', 'wrong', 'review'].includes(paramMode) ? paramMode : 'lesson',
+      wrongSessionIds: paramMode === 'wrong' ? Object.keys(store.wrongBank) : [],
+      focusMode: false,
+      focusIdx: 0,
+      combo: 0,
+      slideIdx: 0,
+      answers: {}, drafts: {}, speakingId: null, microOpen: true,
+      albumOpen: false, albumOpenerId: null, flippedCards: {},
+      recQid: null, recUrls: {}
+    };
+
+    function syncEyeLive() {
+      store.eyeCare = readSharedEyeCare(store.eyeCare);
+      document.body.classList.toggle('eye-care', !!store.eyeCare);
+      const btn = document.getElementById('btn-eye');
+      if (btn) { btn.classList.toggle('active', !!store.eyeCare); btn.setAttribute('aria-pressed', String(!!store.eyeCare)); }
+    }
+    window.addEventListener('storage', e => { if (!e || e.key === SHARED_EYE_KEY) syncEyeLive(); });
+    window.addEventListener('pageshow', syncEyeLive);
+    window.addEventListener('studyhub-eye-change', syncEyeLive);
+
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function renderRich(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+    function plainText(s, lang) {
+      let t = String(s == null ? '' : s).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
+      if (lang === 'en') return t.replace(/_{2,}/g, ' blank ');
+      return t.replace(/_{2,}/g, ' 空格 ').replace(/（\s*）/g, ' 括号 ').replace(/(\d+)\s*\/\s*(\d+)/g, '$2 分之 $1').replace(/(\d+)\s*-\s*(\d+)/g, '$1 减 $2').replace(/×/g, ' 乘 ').replace(/÷/g, ' 除以 ').replace(/=/g, ' 等于 ').replace(/→/g, '，接着 ').replace(/cm²/gi, '平方厘米').replace(/cm³/gi, '立方厘米').replace(/°/g, '度').replace(/\/eɪ\//g, '字母 A 的本音').replace(/\s*\/[a-zA-Z\u00C0-\u02FFˈˌː']*[ˈˌːæəɪʊɒɔɛɜʌθðŋʃʒɑɡ][a-zA-Z\u00C0-\u02FFˈˌː']*\/\s*/g, ' ');
+    }
+    function hasChinese(s) { return /[\u4e00-\u9fff]/.test(String(s || '')); }
+    function showToast(msg) {
+      const old = document.querySelector('.toast'); if (old) old.remove();
+      const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+
+    // Gentle Web Audio SFX (Khan Kids style soft woodblock nudge instead of harsh buzz!)
+    let audioCtx = null;
+    function playTone(freq, dur, type, delay) {
+      if (!store.sfx) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime + (delay || 0);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    }
+    function sfxRight() {
+      const boost = Math.min(4, ui.combo) * 35;
+      playTone(523.25 + boost, 0.11, 'triangle', 0);
+      playTone(659.25 + boost, 0.13, 'triangle', 0.08);
+      playTone(783.99 + boost, 0.18, 'triangle', 0.16);
+    }
+    function sfxWrong() { playTone(320, 0.12, 'sine', 0); playTone(260, 0.14, 'sine', 0.1); }
+
+    // Filtered SpeechSynthesis Engine
+    const NOVELTY_RE = /Bells|Boing|Bubbles|Cellos|Trinoids|Zarvox|Whisper|Bad News|Bahh|Good News|Jester|Organ|Superstar|Wobble|Albert|Fred|Ralph|Kathy/i;
+    let cachedVoices = [], speakToken = 0, speakTimer = null, activeUtterance = null;
+    function refreshVoices() { if ('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices().filter(v => !NOVELTY_RE.test(v.name)); }
+    if ('speechSynthesis' in window) { refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; }
+    function pickVoice(langPrefix) {
+      if (!cachedVoices.length) refreshVoices();
+      const lower = langPrefix.toLowerCase();
+      const matches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith(lower));
+      if (!matches.length) return null;
+      return lower === 'en' ? (matches.find(v => /Daniel|Samantha|Karen|Moira|Serena/i.test(v.name)) || matches[0]) : (matches.find(v => /Ting|Meijia|Sinji|Xiaoxiao|Chinese/i.test(v.name)) || matches[0]);
+    }
+    function setSpeakingHighlight(tagId) { document.querySelectorAll('[data-speak-id]').forEach(b => b.classList.toggle('speaking', !!tagId && b.dataset.speakId === tagId)); }
+    function stopSpeak() {
+      speakToken++; if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+      activeUtterance = null;
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      ui.speakingId = null; setSpeakingHighlight(null);
+    }
+
+    // Optional MediaRecorder self-playback (Safari/iOS safe, leak-free)
+    let mediaRec = null, recStream = null, recPending = false, recGen = 0;
+    function stopRec(discard) {
+      if (discard) recGen++;
+      const mr = mediaRec;
+      mediaRec = null;
+      if (mr) {
+        if (discard) { mr.onstop = null; mr.ondataavailable = null; }
+        try { if (mr.state !== 'inactive') mr.stop(); } catch (_) {}
+      }
+      if (recStream) {
+        try { recStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        recStream = null;
+      }
+      if (discard) ui.recQid = null;
+    }
+    function revokeAllRecUrls() {
+      Object.values(ui.recUrls).forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+      ui.recUrls = {};
+    }
+
+    window.addEventListener('pagehide', () => {
+      stopSpeak(); stopRec(true); revokeAllRecUrls();
+      try { if (audioCtx && audioCtx.state !== 'closed') audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    });
+    window.addEventListener('beforeunload', () => {
+      stopSpeak(); stopRec(true); revokeAllRecUrls();
+    });
+
+    function speakText(text, lang, rate, tagId) {
+      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); return; }
+      stopSpeak();
+      const myToken = ++speakToken; ui.speakingId = tagId || null; setSpeakingHighlight(tagId);
+      const u = new SpeechSynthesisUtterance(plainText(text, lang));
+      u.lang = lang === 'en' ? 'en-GB' : 'zh-CN'; u.rate = rate;
+      const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+      activeUtterance = u;
+      u.onend = u.onerror = () => {
+        if (myToken !== speakToken) return;
+        speakTimer = setTimeout(() => { if (myToken !== speakToken) return; ui.speakingId = null; activeUtterance = null; setSpeakingHighlight(null); }, 320);
+      };
+      setTimeout(() => { if (myToken === speakToken) { try { window.speechSynthesis.speak(u); } catch (_) {} } }, 30);
+    }
+
+    function getGradeObj(gNum) { return GRADES_DATA.find(x => x.grade === gNum) || GRADES_DATA[0]; }
+    function findQuestionById(qid) {
+      for (const g of GRADES_DATA) {
+        for (const [sid, sub] of Object.entries(g.subjects)) {
+          for (const q of sub.questions) if (q.id === qid) return { gradeObj: g, subjectId: sid, subjectObj: sub, q };
+        }
+      }
+      return null;
+    }
+    function validWrongItems() { return Object.keys(store.wrongBank).map(findQuestionById).filter(Boolean); }
+    function validReviewItems() { return Object.keys(store.reviewMarks).map(findQuestionById).filter(Boolean); }
+    function gradeStars(gNum) { return SUBJECT_META.reduce((sum, s) => sum + Math.max(0, Math.min(4, Number(store.stars[`g${gNum}_${s.id}`]) || 0)), 0); }
+    function totalStars() { let s = 0; for (let g = 1; g <= 6; g++) s += gradeStars(g); return s; }
+    function getRankTitle(xp) { return xp >= 400 ? '👑 全科小院士' : xp >= 220 ? '🚀 星际学霸' : xp >= 100 ? '🧭 知识探险家' : '🌱 启蒙小豆丁'; }
+
+    // 30-Card Collectible Album helper (24 modules + 6 golden grade-master cards)
+    function unlockedAlbumCount() {
+      let cnt = 0;
+      for (let g = 1; g <= 6; g++) {
+        let gFull = 0;
+        SUBJECT_META.forEach(s => { if ((Number(store.stars[`g${g}_${s.id}`]) || 0) >= 4) { cnt++; gFull++; } });
+        if (gFull === 4) cnt++;
+      }
+      return cnt;
+    }
+
+    function normalizeAns(raw) {
+      let s = String(raw == null ? '' : raw).trim().toLowerCase();
+      s = s.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      s = s.replace(/．/g, '.').replace(/[,，\s]+/g, '');
+      s = s.replace(/^([+-]?\d+(?:\.\d+)?)(厘米|平方厘米|立方厘米|平方米|米|度|°|cm²|cm2|cm\^2|cm|m²|m2|m\^2|㎡|m|颗|只|个|套|元|次|分|时)$/i, '$1');
+      if (/^[+-]?\d+(?:\.\d+)?$/.test(s)) { const num = Number(s); if (Number.isFinite(num)) s = String(num); }
+      return s;
+    }
+
+    function syncUrl() {
+      try {
+        if (window.location.protocol === 'file:') return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('g', String(ui.grade)); url.searchParams.set('s', ui.subject);
+        if (ui.mode === 'lesson') url.searchParams.delete('mode'); else url.searchParams.set('mode', ui.mode);
+        window.history.replaceState({}, '', url.toString());
+      } catch (_) {}
+    }
+
+    function checkModuleStars(gradeNum, subjectId) {
+      const g = getGradeObj(gradeNum);
+      const qs = g.subjects[subjectId].questions;
+      const masteredCount = qs.filter(q => store.mastered[q.id]).length;
+      const key = `g${gradeNum}_${subjectId}`;
+      const prev = Number(store.stars[key]) || 0;
+      store.stars[key] = Math.max(prev, masteredCount);
+      if (prev < 4 && store.stars[key] >= 4) {
+        showToast(`🃏 恭喜解锁「${g.name}·${SUBJECT_META.find(s => s.id === subjectId).label}」知识图鉴收藏卡！`);
+      }
+      saveStore();
+    }
+
+    function recordOutcome(qid, correct, gradeNum, subjectId, qObj) {
+      if (correct) {
+        ui.combo++; sfxRight();
+        let gainedXp = 0;
+        if (ui.mode === 'wrong' && store.wrongBank[qid]) {
+          delete store.wrongBank[qid]; store.mastered[qid] = true;
+          if (!store.wrongBonusClaimed[qid]) { gainedXp = 20; store.wrongBonusClaimed[qid] = true; }
+          store.xp += gainedXp;
+          showToast(gainedXp > 0 ? `⚔️ 暴击错题 Boss！双倍奖励 +${gainedXp} XP，已移出错题本！` : '⚔️ 错题 Boss 已击败并移出错题本！');
+        } else {
+          if (!store.mastered[qid]) { gainedXp = 10; store.mastered[qid] = true; store.xp += gainedXp; }
+          if (store.wrongBank[qid]) showToast('✅ 本次答对啦！稍后去「📕 错题回炉」击败 Boss 可拿双倍 +20 XP！');
+          else if (ui.combo >= 2) showToast(`🔥 ${ui.combo} 连击！太厉害啦！`);
+        }
+      } else {
+        ui.combo = 0; sfxWrong();
+        store.wrongBank[qid] = { grade: gradeNum, subject: subjectId, title: plainText(qObj.q, 'zh').slice(0, 32), ts: Date.now() };
+      }
+      checkModuleStars(gradeNum, subjectId);
+      saveStore();
+      syncHubActivity(1);
+    }
+
+    function renderSlideSvg(subjectId) {
+      if (subjectId === 'math') return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"></rect><circle cx="20" cy="32" r="7" fill="#0369A1"></circle><circle cx="44" cy="32" r="7" fill="#D97706"></circle><line x1="32" y1="14" x2="32" y2="50" stroke="#0369A1" stroke-width="2" stroke-dasharray="3,2"></line></svg>`;
+      if (subjectId === 'chinese') return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8" fill="#FFFBEB" stroke="#BE123C" stroke-width="2.5"></rect><line x1="32" y1="8" x2="32" y2="56" stroke="#FB7185" stroke-dasharray="4,3"></line><line x1="8" y1="32" x2="56" y2="32" stroke="#FB7185" stroke-dasharray="4,3"></line><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="900" fill="#78350F">文</text></svg>`;
+      if (subjectId === 'english') return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="12" fill="#EDE9FE" stroke="#4338CA" stroke-width="2.5"></rect><text x="32" y="41" text-anchor="middle" font-size="24" font-weight="900" fill="#3730A3">ABC</text></svg>`;
+      return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"></rect><text x="32" y="39" text-anchor="middle" font-size="18" font-weight="900" fill="#34D399">&lt;/&gt;</text></svg>`;
+    }
+
+    function closeAlbumModal() {
+      if (!ui.albumOpen) return;
+      ui.albumOpen = false;
+      renderAlbumModal();
+      const opener = ui.albumOpenerId ? document.getElementById(ui.albumOpenerId) : null;
+      if (opener) opener.focus();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && ui.albumOpen) { e.preventDefault(); closeAlbumModal(); }
+    });
+
+    function renderAlbumModal() {
+      const root = document.getElementById('album-root');
+      if (!ui.albumOpen) { root.innerHTML = ''; return; }
+      const cards = [];
+      GRADES_DATA.forEach(g => {
+        let gFull = 0;
+        SUBJECT_META.forEach(s => {
+          const sub = g.subjects[s.id];
+          const ok = (Number(store.stars[`g${g.grade}_${s.id}`]) || 0) >= 4;
+          if (ok) gFull++;
+          cards.push({ id: `c_${g.grade}_${s.id}`, unlocked: ok, ico: s.icon, title: `${g.name}·${s.label}`, sub: sub.title, secret: sub.microLesson.points[0] });
+        });
+        cards.push({ id: `m_${g.grade}`, unlocked: gFull === 4, ico: '👑', title: `${g.name}·全科王者金卡`, sub: '4科全满星解锁', secret: g.mascotTip });
+      });
+      root.innerHTML = `
+        <div class="modal-bg" id="alb-bg">
+          <div class="modal-card" role="dialog" aria-modal="true" aria-label="知识图鉴集卡册">
+            <div class="modal-head">
+              <strong>🃏 1–6 年级知识图鉴集卡册（已收集 ${unlockedAlbumCount()} / 30 张）</strong>
+              <button type="button" class="action-btn ghost" style="min-height:44px;padding:8px 14px;" id="alb-close">关闭 ✕</button>
+            </div>
+            <div class="modal-body">
+              <p style="margin:0 0 12px;font-size:13.5px;color:var(--sub);font-weight:700;">任意学科拿满 4 颗星即可点亮该科图鉴卡（点击已点亮卡片可 3D 翻转查看核心秘籍口诀）！</p>
+              <div class="album-grid">
+                ${cards.map(c => {
+                  const flipped = !!ui.flippedCards[c.id];
+                  const rawSecret = String(c.secret || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
+                  const snippet = rawSecret.length > 72 ? rawSecret.slice(0, 72) + '…' : rawSecret;
+                  if (!c.unlocked) {
+                    return `<button type="button" class="col-card locked" disabled><div class="col-face"><div style="font-size:28px;">🔒</div><div style="font-size:13px;font-weight:900;">${esc(c.title)}</div><div style="font-size:11.5px;font-weight:700;">满星解锁</div></div></button>`;
+                  }
+                  return `
+                    <button type="button" class="col-card unlocked ${flipped ? 'is-flipped' : ''}" data-flip="${esc(c.id)}" aria-pressed="${flipped}">
+                      <div class="col-face col-front">
+                        <div style="font-size:30px;">${c.ico}</div>
+                        <div style="font-size:13.5px;font-weight:900;">${esc(c.title)}</div>
+                        <div style="font-size:11.5px;font-weight:700;">${esc(c.sub)}</div>
+                      </div>
+                      <div class="col-face col-back">
+                        <div style="font-size:12px;font-weight:800;line-height:1.5;">✨ ${esc(snippet)}</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      const closeBtn = document.getElementById('alb-close');
+      closeBtn.addEventListener('click', closeAlbumModal);
+      closeBtn.focus();
+      document.getElementById('alb-bg').addEventListener('click', e => { if (e.target.id === 'alb-bg') closeAlbumModal(); });
+      document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.flip;
+        ui.flippedCards[id] = !ui.flippedCards[id];
+        b.classList.toggle('is-flipped', !!ui.flippedCards[id]);
+        b.setAttribute('aria-pressed', String(!!ui.flippedCards[id]));
+      }));
+    }
+
+    function renderQuestionCard(item, idx) {
+      const { gradeObj, subjectId, q } = item;
+      const ansState = ui.answers[q.id] || {};
+      const answered = ansState.picked !== undefined;
+      const isRight = !!ansState.correct;
+      const isStarred = !!store.reviewMarks[q.id];
+      const isLow = gradeObj.band === 'low';
+      const zhRate = isLow ? 0.86 : 0.94;
+      const subjInfo = SUBJECT_META.find(s => s.id === subjectId);
+      const isPureEnglishStem = subjectId === 'english' && !hasChinese(q.q);
+      const prereq = PREREQ_MAP[`${gradeObj.grade}_${subjectId}`];
+      const fillVal = ui.drafts[q.id] !== undefined ? ui.drafts[q.id] : (answered ? ansState.picked : '');
+      const ansLen = q.type === 'fill' && q.ans && q.ans[0] != null ? String(q.ans[0]).length : 0;
+      const hint2Text = ansLen <= 1 ? '（线索：答案是一个 1 位数字）' : `（线索：共 ${ansLen} 位字符，首字符为「${esc(String(q.ans[0]).slice(0, 1))}」）`;
+      const fullWithOptsZh = q.type === 'mcq' ? `${q.q}。选项 A：${q.opts[0]}。选项 B：${q.opts[1]}。选项 C：${q.opts[2]}。选项 D：${q.opts[3]}。` : q.q;
+
+      return `
+        <div class="${answered ? (isRight ? 'q-card is-right' : 'q-card is-wrong') : 'q-card'}" data-qid="${esc(q.id)}">
+          <div class="q-header">
+            <span class="q-badge">${ui.mode !== 'lesson' ? `${gradeObj.icon}${esc(gradeObj.name)}·${subjInfo.icon} ` : ''}第 ${idx + 1} 题 · ${q.type === 'fill' ? '✍️ 动手填空' : '🎯 智慧单选'}${store.mastered[q.id] ? ' · ✅已掌握' : ''}</span>
+            <div class="q-actions">
+              ${!isPureEnglishStem ? `
+                <button type="button" class="mini-btn ${ui.speakingId === 'rq_' + q.id ? 'speaking' : ''}" data-speak-id="rq_${esc(q.id)}" data-speak-zh="${esc(q.q)}" data-rate="${zhRate}">🔊 ${isLow ? '语音读题' : '读题'}</button>
+                ${isLow && q.type === 'mcq' && subjectId !== 'english' ? `<button type="button" class="mini-btn ${ui.speakingId === 'rf_' + q.id ? 'speaking' : ''}" data-speak-id="rf_${esc(q.id)}" data-speak-zh="${esc(fullWithOptsZh)}" data-rate="${zhRate}">🔈 读题+选项</button>` : ''}
+              ` : ''}
+              ${q.speakPrompt && !answered ? `<button type="button" class="mini-btn ${ui.speakingId === 'ep_' + q.id ? 'speaking' : ''}" data-speak-id="ep_${esc(q.id)}" data-speak-en="${esc(q.speakPrompt)}" data-rate="0.78">🇬🇧 听英文题干</button>` : ''}
+              <button type="button" class="mini-btn ${isStarred ? 'starred' : ''}" aria-pressed="${isStarred}" data-mark="${esc(q.id)}" data-mg="${gradeObj.grade}" data-ms="${subjectId}" data-mt="${esc(q.q)}">${isStarred ? '⭐ 已标复习' : '☆ 标为易错'}</button>
+            </div>
+          </div>
+
+          <p class="q-text">${renderRich(q.q)}</p>
+
+          ${q.type === 'mcq' ? `
+            <div class="opts-grid">
+              ${q.opts.map((opt, oi) => {
+                let cls = 'opt-btn';
+                if (answered) { if (oi === q.ans) cls += ' picked-right'; else if (oi === ansState.picked && !isRight) cls += ' picked-wrong'; }
+                return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} data-mcq="${esc(q.id)}" data-oi="${oi}" data-qg="${gradeObj.grade}" data-qs="${subjectId}"><span class="opt-letter">${'ABCD'[oi]}</span><span>${renderRich(opt)}</span></button>`;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="fill-row">
+              <input type="text" class="fill-input" id="inp_${esc(q.id)}" data-fill-draft="${esc(q.id)}" aria-label="第 ${idx + 1} 题填空答案" placeholder="输入答案..." value="${esc(fillVal)}" ${answered && isRight ? 'disabled' : ''} />
+              <button type="button" class="action-btn green" data-fill-submit="${esc(q.id)}" data-qg="${gradeObj.grade}" data-qs="${subjectId}" ${answered && isRight ? 'disabled' : ''}>✓ 检查答案</button>
+              ${q.hint && !(answered && isRight) ? `<button type="button" class="action-btn ghost" data-hint="${esc(q.id)}">💡 ${ansState.hintLevel ? '再看关键线索' : '看解题提示'}</button>` : ''}
+            </div>
+            ${ansState.hintLevel >= 1 && q.hint ? `<div class="hint-box">💡 思路提示：${renderRich(q.hint)}${ansState.hintLevel >= 2 ? hint2Text : ''}</div>` : ''}
+          `}
+
+          ${answered ? `
+            <div class="exp-box ${isRight ? 'right' : 'wrong'}">
+              <div><strong>${isRight ? `${subjInfo.mascot} 欢呼：答对啦！太棒了！` : `${subjInfo.mascot} 鼓励：差一点点！正确答案：${q.type === 'mcq' ? 'ABCD'[q.ans] + '. ' + renderRich(q.opts[q.ans]) : esc(q.ans[0])}`}</strong></div>
+              <div style="margin-top:4px;">📖 老师解析：${renderRich(q.exp)}</div>
+              <div class="exp-tools">
+                <button type="button" class="mini-btn ${ui.speakingId === 'ex_' + q.id ? 'speaking' : ''}" data-speak-id="ex_${esc(q.id)}" data-speak-zh="${esc('老师解析：' + q.exp)}" data-rate="${zhRate}">🔊 听老师解析</button>
+                ${q.speak ? `
+                  <button type="button" class="mini-btn ${ui.speakingId === 'ea_' + q.id ? 'speaking' : ''}" data-speak-id="ea_${esc(q.id)}" data-speak-en="${esc(q.speak)}" data-rate="0.80">🇬🇧 标准跟读</button>
+                  <button type="button" class="mini-btn ${ui.speakingId === 'es_' + q.id ? 'speaking' : ''}" data-speak-id="es_${esc(q.id)}" data-speak-en="${esc(q.speak)}" data-rate="0.58">🐢 慢速跟读</button>
+                  <button type="button" class="mini-btn" data-shadow="${esc(q.id)}">${ui.recQid === q.id ? '⏹ 停止录音' : '🎙️ 录音对比'}</button>
+                  ${ui.recUrls[q.id] ? `<audio controls src="${esc(ui.recUrls[q.id])}" style="height:36px;"></audio>` : ''}
+                ` : ''}
+                ${!isRight && prereq ? `<button type="button" class="mini-btn" style="border-color:#0369A1;color:#0369A1;" data-prereq-g="${prereq.g}" data-prereq-s="${prereq.s}">🔍 溯源补基：回看${esc(prereq.label)} →</button>` : ''}
+                ${!isRight ? `<button type="button" class="mini-btn" data-retry="${esc(q.id)}">🔄 清空重做</button>` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render() {
+      const gObj = getGradeObj(ui.grade);
+      const subObj = gObj.subjects[ui.subject] || gObj.subjects.chinese;
+      const subjInfo = SUBJECT_META.find(s => s.id === ui.subject);
+      const isLow = gObj.band === 'low';
+      document.body.classList.toggle('eye-care', !!store.eyeCare);
+      document.body.classList.toggle('age-low', isLow);
+      document.documentElement.style.setProperty('--accent', gObj.color);
+      document.documentElement.style.setProperty('--accent-dark', gObj.accent);
+
+      const wrongItems = validWrongItems();
+      const reviewItems = validReviewItems();
+      const wrongSessionItems = ui.mode === 'wrong'
+        ? ui.wrongSessionIds.map(findQuestionById).filter(Boolean)
+        : wrongItems;
+      let questionItems = ui.mode === 'wrong' ? wrongSessionItems : (ui.mode === 'review' ? reviewItems : subObj.questions.map(q => ({ gradeObj: gObj, subjectId: ui.subject, subjectObj: subObj, q })));
+      if (ui.focusIdx >= questionItems.length) ui.focusIdx = 0;
+
+      const modClearedCount = subObj.questions.filter(q => (ui.answers[q.id] && ui.answers[q.id].correct) || store.mastered[q.id]).length;
+      const bossTotal = Math.max(1, questionItems.length);
+      const bossSolved = questionItems.filter(it => ui.answers[it.q.id] && ui.answers[it.q.id].correct).length;
+      const bossHpPct = Math.max(0, Math.round(((bossTotal - bossSolved) / bossTotal) * 100));
+      const points = subObj.microLesson.points || [];
+      if (ui.slideIdx >= points.length) ui.slideIdx = 0;
+      const feynmanHref = `/methods/?tab=feynman&g=${gObj.grade}&s=${encodeURIComponent(ui.subject)}&topic=${encodeURIComponent(subObj.title)}`;
+      const labLink = subjInfo.id === 'coding' ? (gObj.grade <= 3 ? '/coding/?mode=blocks' : '/coding/') : (subjInfo.id === 'math' ? `/math-lab/?g=${gObj.grade}` : subjInfo.labHref);
+
+      document.getElementById('app').innerHTML = `
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-icon">${gObj.icon}</div>
+            <div>
+              <h1>1–6 年级全学科闯关大本营</h1>
+              <small>分步互动微课 · 错因溯源 · 知识图鉴集卡 · 专注单题连击</small>
+            </div>
+          </div>
+          <div class="hud-pills">
+            <span class="pill">⭐ ${totalStars()}/96</span>
+            <span class="pill">${getRankTitle(store.xp)} · ${store.xp} XP</span>
+            <button type="button" class="pill pill-btn" id="btn-open-album">🃏 图鉴 (${unlockedAlbumCount()}/30)</button>
+            <button type="button" class="pill pill-btn ${ui.mode === 'wrong' ? 'active' : (wrongItems.length ? 'danger' : '')}" id="btn-wrong-mode">📕 错题回炉 (${wrongItems.length})</button>
+            <button type="button" class="pill pill-btn ${ui.mode === 'review' ? 'active' : ''}" id="btn-review-mode">⭐ 待复习 (${reviewItems.length})</button>
+            <button type="button" class="pill pill-btn ${store.eyeCare ? 'active' : ''}" aria-pressed="${!!store.eyeCare}" id="btn-eye">🌿 护眼暖纸</button>
+            <button type="button" class="pill pill-btn ${store.sfx ? 'active' : ''}" aria-pressed="${!!store.sfx}" id="btn-sfx">${store.sfx ? '🔔 音效开' : '🔕 静音'}</button>
+          </div>
+        </header>
+
+        <nav class="grade-strip" aria-label="选择年级">
+          ${GRADES_DATA.map(g => {
+            const act = g.grade === ui.grade && ui.mode === 'lesson';
+            return `<button type="button" class="grade-btn ${act ? 'active' : ''}" aria-pressed="${act}" data-grade="${g.grade}" style="${act ? `background:linear-gradient(135deg,${g.color},${g.accent});` : ''}"><span class="g-ico">${g.icon}</span><span class="g-name">${esc(g.name)}</span><span class="g-star">⭐ ${gradeStars(g.grade)}/16</span></button>`;
+          }).join('')}
+        </nav>
+
+        ${ui.mode === 'lesson' ? `
+          <section class="grade-hero" style="background:linear-gradient(128deg, ${gObj.color}, ${gObj.accent});">
+            <div style="flex:1;min-width:240px;">
+              <div class="stage-tag">${gObj.icon} ${esc(gObj.name)} · ${esc(gObj.stage)} ${isLow ? '· 🔠 大字语音已开启' : ''}</div>
+              <div style="font-size:20px;font-weight:900;">${subjInfo.mascot} 陪你闯关（推荐每轮 ${gObj.pomodoroMin} 分钟专注森林）</div>
+              <p style="margin:4px 0 0;font-size:14px;font-weight:700;">💬 ${esc(gObj.mascotTip)}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="hero-cta" href="/methods/?min=${gObj.pomodoroMin}">🌲 开 ${gObj.pomodoroMin} 分专注森林</a>
+              <a class="hero-cta" href="${esc(labLink)}">🧪 去${esc(subjInfo.labName)} →</a>
+            </div>
+          </section>
+
+          ${gObj.linkedApps ? `
+            <div class="linked-ribbon">
+              <div style="font-size:13.5px;font-weight:900;color:#78350F;">🌟 五年级专属 4 大独立专题馆：</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${gObj.linkedApps.map(a => `<a class="linked-chip" href="${esc(a.href)}">${esc(a.label)} →</a>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <nav class="path-strip" aria-label="年级冒险路径">
+            ${SUBJECT_META.map((s, idx) => {
+              const st = Math.max(0, Math.min(4, Number(store.stars[`g${gObj.grade}_${s.id}`]) || 0));
+              const cls = `path-node ${ui.subject === s.id ? 'active' : ''} ${st >= 4 ? 'cleared' : ''}`;
+              return `
+                <button type="button" class="${cls}" aria-pressed="${ui.subject === s.id}" data-subj="${s.id}">
+                  <span style="font-size:22px;">${s.icon}</span>
+                  <span>${esc(s.label)} ⭐${st}/4</span>
+                </button>
+                ${idx < 3 ? '<span class="path-arrow" aria-hidden="true">➜</span>' : ''}
+              `;
+            }).join('')}
+            <span class="path-arrow" aria-hidden="true">➜</span>
+            <button type="button" class="path-node ${gradeStars(gObj.grade) === 16 ? 'cleared' : ''}" id="btn-chest-path">🎁 ${gradeStars(gObj.grade) === 16 ? '金卡已解锁' : '满分金卡'}</button>
+          </nav>
+
+          <section class="card micro-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-size:16.5px;font-weight:900;color:#0369A1;">🎬 分步互动微课：${esc(subObj.microLesson.heading)}（第 ${ui.slideIdx + 1}/${points.length} 步）</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn ${ui.speakingId === 'micro_step' ? 'speaking' : ''}" data-speak-id="micro_step" data-speak-zh="${esc(points[ui.slideIdx] || '')}" data-rate="${isLow ? 0.86 : 0.94}">🔊 听这一步</button>
+                <button type="button" class="mini-btn" id="btn-toggle-micro" aria-expanded="${ui.microOpen}">${ui.microOpen ? '收起 ▲' : '展开 ▼'}</button>
+              </div>
+            </div>
+            ${ui.microOpen ? `
+              <div class="slide-box">
+                ${renderSlideSvg(ui.subject)}
+                <div style="flex:1;min-width:200px;font-size:${isLow ? '17px' : '15.5px'};font-weight:800;">${renderRich(points[ui.slideIdx] || '')}</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div class="slide-dots">${points.map((_, pi) => `<span class="s-dot ${pi === ui.slideIdx ? 'on' : ''}"></span>`).join('')}</div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="mini-btn" id="btn-slide-prev" ${ui.slideIdx === 0 ? 'disabled' : ''}>← 上一步</button>
+                  <button type="button" class="mini-btn" style="background:#DCFCE7;border-color:#047857;color:#064E3B;" id="btn-slide-next">${ui.slideIdx + 1 < points.length ? '💡 我懂了，看下一步 →' : '✅ 微课通关，开始打怪！'}</button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        ` : `
+          <div class="mode-banner">
+            <div>${ui.mode === 'wrong' ? `⚔️ 错题 Boss 回炉专场（共 ${questionItems.length} 题）：间隔重做答对即暴击 Boss 并拿双倍 +20 XP！` : `⭐ 待复习清单（共 ${questionItems.length} 题）：可一键导入 FSRS 单卡主动回忆！`}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="action-btn amber" href="/methods/?tab=srs">🃏 去 FSRS 闪卡复习</a>
+              <button type="button" class="action-btn ghost" id="btn-back-lesson">← 返回年级闯关</button>
+            </div>
+          </div>
+        `}
+
+        ${questionItems.length > 0 ? `
+          <div class="boss-bar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:24px;">${bossHpPct === 0 ? '🏆' : '👾'}</span>
+              <div>
+                <div style="font-size:14px;font-weight:900;">${bossHpPct === 0 ? '🎉 知识大魔王已被击败！' : '⚔️ 知识大魔王血条'} ${ui.combo >= 2 ? `· 🔥 ${ui.combo} 连击！` : ''}</div>
+                <div class="hp-track"><div class="hp-fill" style="width:${bossHpPct}%;"></div></div>
+              </div>
+            </div>
+            <button type="button" class="mini-btn" id="btn-focus-toggle" style="background:rgba(255,255,255,0.18);color:#FFF;border-color:rgba(255,255,255,0.4);">
+              ${ui.focusMode ? '📋 切回全题列表' : '🎯 切单题聚焦模式'}
+            </button>
+          </div>
+        ` : ''}
+
+        <main>
+          ${questionItems.length === 0 ? `
+            <div class="card" style="text-align:center;padding:34px 20px;">
+              <div style="font-size:42px;margin-bottom:8px;">${ui.mode === 'wrong' ? '🎉' : '⭐'}</div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:8px;">${ui.mode === 'wrong' ? '太棒啦！当前没有待消灭的错题！' : '待复习清单目前空空如也'}</div>
+              <button type="button" class="action-btn" id="btn-empty-back">回到 ${esc(gObj.name)} 继续闯关</button>
+            </div>
+          ` : (ui.focusMode
+            ? `
+              ${renderQuestionCard(questionItems[ui.focusIdx], ui.focusIdx)}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <button type="button" class="action-btn ghost" id="btn-f-prev" ${ui.focusIdx === 0 ? 'disabled' : ''}>← 上一题</button>
+                <span style="font-weight:900;color:var(--sub);">第 ${ui.focusIdx + 1} / ${questionItems.length} 题</span>
+                <button type="button" class="action-btn" id="btn-f-next" ${ui.focusIdx + 1 >= questionItems.length ? 'disabled' : ''}>下一题 →</button>
+              </div>
+            `
+            : questionItems.map((it, i) => renderQuestionCard(it, i)).join(''))}
+
+          ${ui.mode === 'lesson' && modClearedCount === subObj.questions.length ? `
+            <div class="finish-banner">
+              <div>
+                <div style="font-size:18px;font-weight:900;color:#064E3B;">🏆 满分通关！${esc(gObj.name)}·${esc(subjInfo.label)} 图鉴卡已点亮！</div>
+                <div style="font-size:13.5px;color:#047857;font-weight:700;margin-top:3px;">用「费曼小老师黑板」给爸妈讲一遍，记忆更牢固、理解更透彻！</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="action-btn amber" href="${esc(feynmanHref)}">🎤 去费曼讲题打卡</a>
+                <button type="button" class="action-btn green" id="btn-next-subj">挑战下一科 →</button>
+              </div>
+            </div>
+          ` : ''}
+        </main>
+      `;
+
+      // Bindings
+      document.getElementById('btn-open-album').addEventListener('click', () => { ui.albumOpen = true; ui.albumOpenerId = 'btn-open-album'; renderAlbumModal(); });
+      const chPath = document.getElementById('btn-chest-path');
+      if (chPath) chPath.addEventListener('click', () => { ui.albumOpen = true; ui.albumOpenerId = 'btn-chest-path'; renderAlbumModal(); });
+      document.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.grade = Number(b.dataset.grade); ui.mode = 'lesson'; ui.slideIdx = 0; ui.focusIdx = 0; store.lastGrade = ui.grade; saveStore(); syncUrl(); render(); }));
+      document.querySelectorAll('[data-subj]').forEach(b => b.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.subject = b.dataset.subj; ui.mode = 'lesson'; ui.slideIdx = 0; ui.focusIdx = 0; store.lastSubject = ui.subject; saveStore(); syncUrl(); render(); }));
+      document.getElementById('btn-wrong-mode').addEventListener('click', () => {
+        stopSpeak(); stopRec(true);
+        ui.mode = ui.mode === 'wrong' ? 'lesson' : 'wrong';
+        ui.focusIdx = 0;
+        if (ui.mode === 'wrong') {
+          ui.wrongSessionIds = Object.keys(store.wrongBank);
+          ui.wrongSessionIds.forEach(qid => { delete ui.answers[qid]; delete ui.drafts[qid]; });
+        }
+        syncUrl(); render();
+      });
+      document.getElementById('btn-review-mode').addEventListener('click', () => { stopSpeak(); stopRec(true); ui.mode = ui.mode === 'review' ? 'lesson' : 'review'; ui.focusIdx = 0; syncUrl(); render(); });
+      document.getElementById('btn-eye').addEventListener('click', () => {
+        store.eyeCare = !store.eyeCare; writeSharedEyeCare(store.eyeCare); saveStore();
+        document.body.classList.toggle('eye-care', !!store.eyeCare);
+        const btn = document.getElementById('btn-eye'); if (btn) { btn.classList.toggle('active', !!store.eyeCare); btn.setAttribute('aria-pressed', String(!!store.eyeCare)); }
+        window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: !!store.eyeCare }));
+      });
+      document.getElementById('btn-sfx').addEventListener('click', () => {
+        store.sfx = !store.sfx; saveStore();
+        const btn = document.getElementById('btn-sfx'); if (btn) { btn.classList.toggle('active', !!store.sfx); btn.setAttribute('aria-pressed', String(!!store.sfx)); btn.textContent = store.sfx ? '🔔 音效开' : '🔕 静音'; }
+      });
+
+      const tm = document.getElementById('btn-toggle-micro'); if (tm) tm.addEventListener('click', () => { stopSpeak(); ui.microOpen = !ui.microOpen; render(); });
+      const sp = document.getElementById('btn-slide-prev'), sn = document.getElementById('btn-slide-next');
+      if (sp) sp.addEventListener('click', () => { stopSpeak(); ui.slideIdx = Math.max(0, ui.slideIdx - 1); render(); });
+      if (sn) sn.addEventListener('click', () => {
+        stopSpeak();
+        if (ui.slideIdx + 1 < points.length) { ui.slideIdx++; render(); }
+        else { showToast('🎉 微课通关！向下开始打怪闯关吧！'); }
+      });
+      const ft = document.getElementById('btn-focus-toggle'); if (ft) ft.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.focusMode = !ui.focusMode; ui.focusIdx = 0; render(); });
+      const fp = document.getElementById('btn-f-prev'), fn = document.getElementById('btn-f-next');
+      if (fp) fp.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.focusIdx = Math.max(0, ui.focusIdx - 1); render(); });
+      if (fn) fn.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.focusIdx = Math.min(questionItems.length - 1, ui.focusIdx + 1); render(); });
+
+      document.querySelectorAll('#btn-back-lesson, #btn-empty-back').forEach(b => b.addEventListener('click', () => { stopSpeak(); stopRec(true); ui.mode = 'lesson'; syncUrl(); render(); }));
+      const nextSubj = document.getElementById('btn-next-subj');
+      if (nextSubj) nextSubj.addEventListener('click', () => {
+        stopSpeak(); stopRec(true);
+        const ci = SUBJECT_META.findIndex(s => s.id === ui.subject);
+        if (ci < 3) ui.subject = SUBJECT_META[ci + 1].id; else { ui.subject = SUBJECT_META[0].id; ui.grade = ui.grade < 6 ? ui.grade + 1 : 1; }
+        ui.slideIdx = 0; ui.focusIdx = 0; store.lastGrade = ui.grade; store.lastSubject = ui.subject; saveStore(); syncUrl(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('[data-speak-zh]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.speakId; if (ui.speakingId === id) { stopSpeak(); return; } speakText(b.dataset.speakZh, 'zh', parseFloat(b.dataset.rate) || 0.9, id); }));
+      document.querySelectorAll('[data-speak-en]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.speakId; if (ui.speakingId === id) { stopSpeak(); return; } speakText(b.dataset.speakEn, 'en', parseFloat(b.dataset.rate) || 0.8, id); }));
+      document.querySelectorAll('[data-mark]').forEach(b => b.addEventListener('click', () => {
+        const qid = b.dataset.mark;
+        if (store.reviewMarks[qid]) { delete store.reviewMarks[qid]; showToast('已取消复习标记'); }
+        else { store.reviewMarks[qid] = { grade: Number(b.dataset.mg), subject: b.dataset.ms, title: plainText(b.dataset.mt, 'zh').slice(0, 32), ts: Date.now() }; showToast('⭐ 已加入待复习清单！'); }
+        saveStore(); render();
+      }));
+      document.querySelectorAll('[data-mcq]').forEach(b => b.addEventListener('click', () => {
+        const found = findQuestionById(b.dataset.mcq); if (!found) return;
+        const oi = Number(b.dataset.oi), ok = oi === found.q.ans;
+        ui.answers[found.q.id] = { picked: oi, correct: ok, hintLevel: (ui.answers[found.q.id] || {}).hintLevel || 0 };
+        recordOutcome(found.q.id, ok, Number(b.dataset.qg), b.dataset.qs, found.q);
+        render();
+      }));
+      document.querySelectorAll('[data-fill-draft]').forEach(inp => inp.addEventListener('input', () => { ui.drafts[inp.dataset.fillDraft] = inp.value; }));
+      document.querySelectorAll('[data-fill-submit]').forEach(b => {
+        const qid = b.dataset.fillSubmit, inp = document.getElementById('inp_' + qid);
+        const go = () => {
+          const found = findQuestionById(qid); if (!found) return;
+          const val = (inp ? inp.value : '').trim();
+          if (!val) { showToast('先输入答案再提交哦！'); return; }
+          const ok = (found.q.ans || []).map(normalizeAns).includes(normalizeAns(val));
+          ui.answers[qid] = { picked: val, correct: ok, hintLevel: (ui.answers[qid] || {}).hintLevel || 0 };
+          ui.drafts[qid] = val;
+          recordOutcome(qid, ok, Number(b.dataset.qg), b.dataset.qs, found.q);
+          render();
+        };
+        b.addEventListener('click', go);
+        if (inp) inp.addEventListener('keydown', e => { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      });
+      document.querySelectorAll('[data-hint]').forEach(b => b.addEventListener('click', () => {
+        const qid = b.dataset.hint, prev = ui.answers[qid] || {};
+        ui.answers[qid] = Object.assign({}, prev, { hintLevel: Math.min(2, (prev.hintLevel || 0) + 1) });
+        render();
+      }));
+      document.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', () => { stopRec(true); delete ui.answers[b.dataset.retry]; delete ui.drafts[b.dataset.retry]; render(); }));
+      document.querySelectorAll('[data-prereq-g]').forEach(b => b.addEventListener('click', () => {
+        stopSpeak(); stopRec(true);
+        ui.grade = Number(b.dataset.prereqG); ui.subject = b.dataset.prereqS; ui.mode = 'lesson';
+        ui.slideIdx = 0; ui.focusIdx = 0; ui.microOpen = true;
+        store.lastGrade = ui.grade; store.lastSubject = ui.subject; saveStore();
+        showToast('🔍 已为你跳转至前置基础微课，补牢根基！'); syncUrl(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      document.querySelectorAll('[data-shadow]').forEach(b => b.addEventListener('click', async () => {
+        const qid = b.dataset.shadow;
+        if (ui.recQid === qid) { stopRec(false); return; }
+        if (recPending) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') { showToast('当前浏览器不支持录音对比'); return; }
+        stopSpeak();
+        stopRec(true);
+        const myGen = ++recGen;
+        recPending = true;
+        let stream = null;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (myGen !== recGen) {
+            try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            return;
+          }
+          recStream = stream;
+          const chunks = [];
+          const rec = new MediaRecorder(stream);
+          mediaRec = rec;
+          rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          rec.onstop = () => {
+            if (chunks.length) {
+              const mime = rec.mimeType || (chunks[0] && chunks[0].type) || 'audio/mp4';
+              if (ui.recUrls[qid]) { try { URL.revokeObjectURL(ui.recUrls[qid]); } catch (_) {} }
+              ui.recUrls[qid] = URL.createObjectURL(new Blob(chunks, { type: mime }));
+            }
+            if (ui.recQid === qid) ui.recQid = null;
+            render();
+          };
+          rec.start(); ui.recQid = qid; render();
+        } catch (_) {
+          if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch (__) {} }
+          stopRec(true);
+          showToast('需要麦克风权限才能对比录音哦！');
+        } finally {
+          recPending = false;
+        }
+      }));
+      renderAlbumModal();
+    }
+
+    syncHubActivity(0);
+    syncUrl();
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奇幻学习探险乐园 · Study Hub (1–6 年级)</title>
+  <style>
+    :root {
+      --bg-1: #E0F2FE; --bg-2: #FFFDF7; --bg-3: #FEF3C7;
+      --surface: #FFFFFF; --ink: #0F172A; --ink-sub: #475569; --ink-muted: #475569;
+      --border: #E2E8F0; --gold: #B45309; --blue: #0369A1; --emerald: #047857; --rose: #BE123C;
+      --radius-xl: 26px;
+      --shadow-card: 0 12px 30px -10px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 22px 44px -12px rgba(15, 23, 42, 0.2);
+    }
+    body.eye-care {
+      --bg-1: #F3EBD6; --bg-2: #F7F1E1; --bg-3: #EDE2C8;
+      --surface: #FCF8EE; --border: #DFD4B8; --ink-sub: #4B4435; --ink-muted: #524B3B;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 2px; }
+    .hero :focus-visible, .modal-head :focus-visible { outline-color: #FDE047; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Nunito", -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.2), transparent 36%),
+        linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+      background-attachment: fixed; line-height: 1.55;
+    }
+    body.eye-care { background: linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%); }
+    .shell { max-width: 1160px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; overflow: hidden; border-radius: 30px; padding: 22px 26px;
+      background: linear-gradient(128deg, #0369A1 0%, #1D4ED8 48%, #5B21B6 100%);
+      color: #FFF; box-shadow: 0 22px 50px -14px rgba(29, 78, 216, 0.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hero.milestone-gold { box-shadow: 0 0 0 3px #FDE047, 0 22px 50px -14px rgba(180, 83, 9, 0.45); }
+    .hero-left { position: relative; z-index: 2; max-width: 680px; }
+    .hero-top-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900;
+      padding: 5px 12px; border-radius: 999px; background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+    }
+    .profile-pill {
+      border: 1.5px solid #FDE047; background: rgba(15, 23, 42, 0.42); color: #FEF08A;
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 900; cursor: pointer; min-height: 44px;
+    }
+    .hero h1 { margin: 0 0 7px; font-size: clamp(23px, 3.2vw, 31px); font-weight: 900; line-height: 1.22; }
+    .hero p { margin: 0; font-size: 13.5px; color: #E0F2FE; font-weight: 600; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
+    .hero-pill-btn {
+      border: 1.5px solid rgba(255,255,255,0.42); background: rgba(15, 23, 42, 0.34);
+      color: #FFF; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 900;
+      cursor: pointer; backdrop-filter: blur(8px); transition: all 0.14s ease; min-height: 44px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .hero-pill-btn:hover { background: rgba(15, 23, 42, 0.52); transform: translateY(-1px); }
+    .hero-pill-btn.gold { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; border-color: #FEF08A; }
+
+    .hero-stats { position: relative; z-index: 2; display: flex; gap: 9px; flex-wrap: wrap; }
+    .stat-box {
+      min-width: 96px; padding: 11px 12px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.32); border: 1.5px solid rgba(255, 255, 255, 0.26); text-align: center;
+    }
+    .stat-num { font-size: 21px; font-weight: 900; line-height: 1.1; color: #FDE047; }
+    .stat-label { font-size: 12px; color: #E0F2FE; font-weight: 700; margin-top: 4px; }
+
+    /* One-Tap Adventure + Daily Quests + Treasure Track */
+    .quest-panel {
+      background: var(--surface); border: 2px solid #F59E0B; border-radius: 24px;
+      padding: 15px 18px; box-shadow: var(--shadow-card); margin-bottom: 16px;
+    }
+    .one-tap-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 15px; border-radius: 18px; margin-bottom: 12px;
+      background: linear-gradient(125deg, #ECFDF5 0%, #E0F2FE 100%); border: 2px solid #047857;
+    }
+    body.eye-care .one-tap-bar { background: linear-gradient(125deg, #E3EDD7 0%, #EFE6CF 100%); }
+    .revival-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 11px 14px; border-radius: 16px; margin-bottom: 12px;
+      background: #FFF1F2; border: 2px solid #BE123C; color: #881337; font-size: 13.5px; font-weight: 900;
+    }
+    .quest-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 11px; }
+    .streak-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 900;
+      background: #FEF3C7; color: #78350F; border: 1.5px solid #D97706;
+    }
+    .streak-pill.ice { background: #E0F2FE; color: #0369A1; border-color: #0284C7; }
+    .streak-pill.coin { background: #ECFDF5; color: #064E3B; border-color: #059669; cursor: pointer; min-height: 44px; }
+    .streak-pill.due { background: #FFE4E6; color: #881337; border-color: #BE123C; text-decoration: none; min-height: 44px; padding: 8px 14px; }
+    .quest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .quest-item {
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 11px 13px;
+      background: #F8FAFC; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    body.eye-care .quest-item:not(.done) { background: #F5EEDB; }
+    .quest-item.done { background: #ECFDF5; border-color: #047857; }
+    body.eye-care .quest-item.done { background: #E3EDD7; }
+    .quest-item .play-btn { flex-shrink: 0; white-space: nowrap; }
+    .q-title { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+    .q-sub { font-size: 12px; color: var(--ink-sub); font-weight: 700; margin-top: 2px; }
+    .done-tag { font-size: 12.5px; font-weight: 900; color: #047857; flex-shrink: 0; }
+    .treasure-bar {
+      margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed var(--border);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 900; color: var(--ink-sub);
+    }
+
+    /* Grade Selector Bar */
+    .grade-bar-box {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 22px;
+      padding: 13px 15px; box-shadow: var(--shadow-card); margin-bottom: 14px;
+    }
+    .grade-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .grade-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grade-pill {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink); border-radius: 999px;
+      padding: 9px 15px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+    }
+    body.eye-care .grade-pill:not(.active) { background: #FCF8EE; border-color: #CBB991; color: var(--ink); }
+    .grade-pill.active, body.eye-care .grade-pill.active {
+      background: linear-gradient(135deg, #047857, #0369A1); border-color: transparent; color: #FFF;
+      box-shadow: 0 6px 14px rgba(3, 105, 161, 0.28);
+    }
+    .grade-cta-banner {
+      margin-top: 11px; padding: 13px 15px; border-radius: 16px;
+      background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
+      border: 2px solid #059669; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    body.eye-care .grade-cta-banner { background: linear-gradient(135deg, #E8EED9 0%, #EFE6CF 100%); border-color: #5C8374; }
+
+    .recent-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: var(--surface); border: 2px solid #93C5FD; border-radius: 20px;
+      padding: 12px 16px; box-shadow: var(--shadow-card); margin-bottom: 14px;
+    }
+
+    /* Filter & Search */
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .subject-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .subj-tab {
+      border: 2px solid #CBD5E1; background: var(--surface); color: var(--ink); border-radius: 999px;
+      padding: 9px 14px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; min-height: 44px;
+    }
+    .subj-tab.active { background: linear-gradient(135deg, #0369A1, #1D4ED8); border-color: #1D4ED8; color: #FFF; }
+    .subj-count { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); }
+    .subj-tab.active .subj-count { background: rgba(255, 255, 255, 0.24); }
+    .search-box { position: relative; min-width: 220px; flex: 0 1 290px; }
+    .search-box input {
+      width: 100%; padding: 10px 14px 10px 38px; border-radius: 999px; border: 2px solid #CBD5E1;
+      background: var(--surface); font-size: 16px; font-weight: 700; color: var(--ink); outline: none; min-height: 44px;
+    }
+    .search-box input:focus { border-color: #0369A1; box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.16); }
+    .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+
+    /* Game Grid */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .game-card {
+      background: var(--surface); border-radius: var(--radius-xl); border: 2px solid var(--border);
+      box-shadow: var(--shadow-card); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .game-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: #93C5FD; }
+    .card-banner { padding: 17px 19px 15px; color: #FFF; display: flex; align-items: center; gap: 13px; }
+    .card-icon { width: 58px; height: 58px; border-radius: 18px; background: rgba(15, 23, 42, 0.22); border: 2px solid rgba(255,255,255,0.34); display: grid; place-items: center; font-size: 30px; flex-shrink: 0; }
+    .card-badge { display: inline-block; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.34); margin-bottom: 4px; }
+    .card-title { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.25; }
+    .card-sub { font-size: 12.5px; opacity: 0.96; font-weight: 700; margin-top: 3px; }
+    .card-body { padding: 14px 19px 17px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-pill { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    body.eye-care .tag-pill { background: #EFE6CF; color: #3B3529; border-color: #CBB991; }
+    .prog-box { background: #F8FAFC; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    body.eye-care .prog-box { background: #F5EEDB; }
+    .prog-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 900; color: var(--ink-sub); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .prog-track { height: 9px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #059669, #047857); transition: width 0.35s ease; }
+    .card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .route-hint { font-size: 12.5px; font-family: ui-monospace, monospace; color: var(--ink-muted); font-weight: 700; }
+
+    .play-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+      border: none; border-radius: 14px; padding: 10px 17px; font-size: 14px; font-weight: 900;
+      color: #FFF; min-height: 44px; background: linear-gradient(180deg, #047857 0%, #065F46 100%);
+      box-shadow: 0 4px 0 #064E3B; cursor: pointer;
+    }
+    .play-btn.amber { background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%); color: #451A03; box-shadow: 0 4px 0 #B45309; }
+    .play-btn.blue { background: linear-gradient(180deg, #0369A1 0%, #1D4ED8 100%); box-shadow: 0 4px 0 #1E3A8A; }
+    .play-btn.rose { background: linear-gradient(180deg, #BE123C 0%, #9F1239 100%); box-shadow: 0 4px 0 #881337; }
+    .play-btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    body.eye-care .play-btn.ghost { background: #FCF8EE; border-color: #CBB991; box-shadow: 0 2px 0 #CBB991; }
+    .play-btn.sm { padding: 8px 13px; font-size: 13px; border-radius: 12px; min-height: 44px; }
+    .play-btn:disabled { opacity: 0.55; cursor: default; }
+    .file-upload-label { cursor: pointer; position: relative; }
+    .file-upload-label:focus-within { outline: 3px solid #0284C7; outline-offset: 2px; }
+
+    /* Modals */
+    .modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.64); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 780px; max-height: 90vh; background: #FFFDF9; border-radius: 26px; border: 3px solid #FFF; box-shadow: 0 24px 60px rgba(15,23,42,0.38); display: flex; flex-direction: column; overflow: hidden; }
+    body.eye-care .modal-card { background: #FCF8EE; border-color: #DFD4B8; }
+    .modal-head { padding: 15px 20px; color: #FFF; background: linear-gradient(125deg, #0369A1, #3730A3); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .modal-head h2 { margin: 0; font-size: 16.5px; font-weight: 900; }
+    .modal-head #m-close { flex-shrink: 0; white-space: nowrap; }
+    .modal-body { padding: 18px 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; }
+    .info-box { background: #F0F9FF; border: 1.5px solid #93C5FD; border-radius: 15px; padding: 12px 14px; font-size: 14px; color: #0C4A6E; line-height: 1.65; }
+    body.eye-care .info-box { background: #F5EEDB; border-color: #CBB991; color: #2D2A20; }
+    .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 14px; background: #FFF; }
+    body.eye-care .parent-row { background: #F5EEDB; border-color: #CBB991; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+    .shop-item { border: 2px solid var(--border); border-radius: 16px; padding: 12px; background: #FFF; display: flex; flex-direction: column; gap: 6px; justify-content: space-between; }
+    body.eye-care .shop-item { background: #F5EEDB; }
+    .pet-room {
+      border-radius: 20px; padding: 16px; text-align: center;
+      background: linear-gradient(180deg, #E0F2FE 0%, #DCFCE7 100%); border: 2px solid #047857;
+    }
+    .hm-grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; max-width: 440px; }
+    .hm-cell { aspect-ratio: 1; border-radius: 3px; background: #E2E8F0; }
+    .hm-cell.l1 { background: #BBF7D0; }
+    .hm-cell.l2 { background: #34D399; }
+    .hm-cell.l3 { background: #047857; }
+    .sync-area { width: 100%; min-height: 82px; border-radius: 14px; border: 2px solid #CBD5E1; padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 16px; background: #FFF; color: var(--ink); outline: none; }
+    body.eye-care .sync-area { background: #FCF8EE; border-color: #CBB991; }
+    .sync-area:focus { border-color: #0369A1; box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.16); }
+    .inp { border: 2px solid #CBD5E1; border-radius: 12px; padding: 9px 12px; font-size: 16px; font-weight: 700; min-height: 44px; background: #FFF; color: var(--ink); }
+    body.eye-care .inp { background: #FCF8EE; border-color: #CBB991; }
+    .toast-bar { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 120; background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28); }
+    .footer { margin-top: 32px; text-align: center; font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+
+    @media (max-width: 820px) { .quest-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .hero { padding: 19px; } .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; } .game-grid { grid-template-columns: 1fr; } .search-box { flex: 1 1 100%; } }
+    @media print {
+      body.modal-open #hub-app, .no-print, .toast-bar { display: none !important; }
+      body { background: #FFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .modal-bg { display: block !important; position: static; background: #FFF; padding: 0; }
+      .modal-card { display: block !important; max-width: none; max-height: none; overflow: visible !important; border: none; box-shadow: none; }
+      .modal-head { background: #FFF !important; color: #0F172A !important; border-bottom: 2px solid #0F172A; padding: 8px 0 12px; }
+      .modal-body { display: block !important; overflow: visible !important; padding: 12px 0; }
+      .parent-row, .info-box { break-inside: avoid; margin-bottom: 8px; }
+      .hm-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="hub-app"></div>
+  <div id="modal-root"></div>
+  <script>
+    const HUB_CATALOG = {"siteTitle":"奇幻学习探险乐园 · Study Hub","siteSubtitle":"小学 1–6 年级全学科可视化游戏化学习操作系统 · 多孩切换 · 萌宠与亲子激励 · 专注森林 · FSRS 记忆","subjects":[{"id":"all","label":"全部频道","icon":"🌈"},{"id":"grades","label":"1–6年级全科","icon":"🎒"},{"id":"method","label":"学霸方法","icon":"🧠"},{"id":"math","label":"数学思维馆","icon":"🔢"},{"id":"chinese","label":"语文书院","icon":"📜"},{"id":"english","label":"英语乐园","icon":"🇬🇧"},{"id":"coding","label":"编程实验室","icon":"💻"}],"games":[{"id":"grades16","slug":"grades","subject":"grades","grades":[1,2,3,4,5,6],"status":"live","badge":"1–6 年级核心主线 · 30 张图鉴集卡","icon":"🎒","title":"1–6 年级全学科闯关大本营","subtitle":"3 步互动微课 · 错因前置溯源 · 打怪连击 · 知识图鉴","desc":"覆盖 1–6 年级语文/数学/英语/编程 24 大模块 96 题：Duolingo 冒险路径、3 步互动 SVG 微课、知识大魔王 Boss 血条与单题聚焦连击、洋葱式错因前置溯源、30 张可翻转知识图鉴集卡，以及 1–2 年级大字语音读题/读选项！","tags":["3步互动微课","错因前置溯源","30张图鉴集卡","Boss连击闯关","低年级全语音"],"gradient":"linear-gradient(135deg, #047857 0%, #0369A1 100%)","storage":{"type":"grades16","key":"grades16_quest_v1","maxStars":96}},{"id":"methods","slug":"methods","subject":"method","grades":[1,2,3,4,5,6],"status":"live","badge":"脑科学工具箱 · 1–6 年级通用","icon":"🧠","title":"超级学霸方法实验室","subtitle":"Forest 专注森林 · Anki/FSRS 单卡回忆 · 费曼黑板 · 90天热力图","desc":"融合全球顶尖学习工具：Forest 式 4 阶段种树番茄钟与 8 款稀有树种图鉴、20-20-20 护眼倒计时、Anki/FSRS 错题单卡主动回忆算法、1–2 年级免打字口述费曼认证卡，以及 90 天成长热力图！","tags":["Forest专注森林","FSRS单卡记忆","费曼口述/精讲","90天热力图","12条习惯表"],"gradient":"linear-gradient(135deg, #0F766E 0%, #3730A3 100%)","storage":{"type":"methods","key":"methods_lab_v1","maxStars":12}},{"id":"math-lab","slug":"math-lab","subject":"math","grades":[1,2,3,4,5,6],"status":"live","badge":"1–6 年级数学 · 可视化教具 + PK","icon":"🧮","title":"1–6 年级数学教具 & 口算 PK 竞技场","subtitle":"6 大分龄教具 · 小猿式大键盘 PK 赛 · IXL SmartScore 举一反三","desc":"先探索规律再记公式！内置 G1 十格阵与仿真时钟、G2 乘法点阵与断尺、G3 分数披萨与周长面积画板、G4–6 动态线段图/方程天平/圆剪拼；配套 1–6 年级无限出题大键盘口算 PK（含草稿板）与 SmartScore 举一反三！","tags":["6大分龄教具","1-6年级口算PK","大键盘+草稿板","SmartScore","无限举一反三"],"gradient":"linear-gradient(135deg, #B45309 0%, #9A3412 100%)","storage":{"type":"mathlab","key":"math_lab_v1","maxStars":18}},{"id":"chinese-lab","slug":"chinese-lab","subject":"chinese","grades":[1,2,3,4,5,6],"status":"live","badge":"1–6 年级语文 · 描红 + 圈画 + 飞花令","icon":"✍️","title":"1–6 年级语文互动工坊","subtitle":"拼音磁吸拼读 · 田字格描红字帖 · 阅读圈画找依据 · 飞花令","desc":"把低到高年级语文变好玩：声母韵母磁吸拼读+四声过山车、Canvas 田字格手写描红与一键打印 A4 字帖、偏旁乐高拼字、叫叫式阅读「圈画找原文依据」、看图写话拼装器、跨年级古诗词飞花令与语文自动报听写机！","tags":["拼音磁吸拼读","田字格描红字帖","偏旁拼字","阅读圈画找依据","飞花令+报听写"],"gradient":"linear-gradient(135deg, #0F766E 0%, #B45309 100%)","storage":{"type":"chineselab","key":"chinese_lab_v1","maxStars":18}},{"id":"english-lab","slug":"english-lab","subject":"english","grades":[1,2,3,4,5,6],"status":"live","badge":"1–6 年级英语 · 2729 词 · 5 大教材融合","icon":"🎧","title":"1–6 年级英语全能实验室","subtitle":"5 大权威教材词库融合（低年级优先去重）· 180 句型 · 听写拼读熏听","desc":"全面覆盖国家中小学智慧教育平台 5 大主流教材（沪教牛津/人教新起点/人教PEP/外研/译林）1–6 年级共 2,729 个精校单词与 180 句核心句型！支持全版本融合（跨版本重复词严格归低年级去重）与单版本切换，打通分组点读连播、生词本、自动报听写、24 组自然拼读、4 图闪认、消消乐、12 篇分级熏听 AB 复读与录音对比！","tags":["2729词多版本融合","低年级优先去重","180句型口语挖空","自动报听写机","AB复读+录音对比"],"gradient":"linear-gradient(135deg, #0369A1 0%, #5B21B6 100%)","assets":["vocab-data.js","audio"],"storage":{"type":"englishlab","key":"english_lab_v1","maxStars":18}},{"id":"coding","slug":"coding","subject":"coding","grades":[1,2,3,4,5,6],"status":"live","badge":"1–6 年级少儿编程 · 积木 ↔ Python","icon":"🤖","title":"1–6 年级少儿编程实验室","subtitle":"G1–3 图标积木双视图 · 真 Debug 调试高亮 · Par 3 星 · 海龟动画","desc":"从一年级玩到六年级：1–3 年级用零识字图标积木拼搭并实时翻译成 Python；4–6 年级修复 4 大 Debug 迷宫（含 if 墙体传感器）争抢 Par 最短代码 3 星；带单步运行高亮、中文标点一键修复、海龟动画 PNG 导出与自建迷宫分享！","tags":["积木↔Python双视图","单步高亮调试","Par最短代码3星","海龟动画PNG","自建迷宫分享"],"gradient":"linear-gradient(135deg, #0E7490 0%, #3730A3 100%)","storage":{"type":"coding","key":"coding_quest_v1","maxStars":18}},{"id":"english5a","slug":"english5a","subject":"english","grades":[5],"status":"live","badge":"五上期末专馆 · 新版沪教牛津","icon":"🏝️","title":"五上英语 · 奇幻探险岛","subtitle":"8 座手绘海岛 · 10 位外教语音台 · 看图写话工坊","desc":"100% 对照新版沪教牛津五年级上册课本（Unit 1–8）：全屏探险大地图、选择打怪、1 字母容错填空、16 篇课文点读补全、看图/提示作文工坊、3D 单词闪卡、无级语速多外教语音台与单词流星雨。","tags":["选择打怪 56 题","填空锻造 48 题","课文点读 16 篇","看图作文 8 篇","10 位外教语音"],"gradient":"linear-gradient(135deg, #0369A1 0%, #4338CA 100%)","storage":{"type":"english5a","key":"oxford_quest_5a_v2","maxStars":32}},{"id":"english5a-guide","slug":"english5a-guide","subject":"english","grades":[5],"status":"live","badge":"五上配套宝典 · 支持一键打印","icon":"📘","title":"五上英语期末速查宝典 & 打印卷","subtitle":"全册词汇语法避坑 · 4 幅看图写话彩图 · 一键隐藏答案打印","desc":"把新版沪教牛津五上全册 8 单元核心四会词、语音考点、语法公式、专有名词速记卡、专项练习与 8 篇满分作文范文排版成便携网页书。支持点击英文慢速朗读、一键隐藏答案直接打印纯练习卷！","tags":["一键打印 / 存 PDF","隐藏答案做题","点词慢速朗读","专有名词速记卡"],"gradient":"linear-gradient(135deg, #0369A1 0%, #115E59 100%)"},{"id":"nce1","slug":"nce1","subject":"english","grades":[3,4,5,6],"status":"live","badge":"3–6 年级拓展 · 新概念第一册","icon":"🚀","title":"新概念一册 · 星际探险岛","subtitle":"词汇 · 语法 · 课文跟读 · 8 款街机奖励厅","desc":"系统闯关新概念英语第一册：词卡记忆、语法辨析、课文精读与语音跟读打卡，集满星星兑换游戏厅金币畅玩 8 款益智小游戏，自带错题本与家长管理。","tags":["新概念全册闯关","英语语音跟读","错题本强化","8 款奖励小游戏"],"gradient":"linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%)","storage":{"type":"nce1","key":"nce1_star_island_v1","maxStars":140}},{"id":"yuwen5a","slug":"yuwen5a","subject":"chinese","grades":[5],"status":"live","badge":"五上期末专馆 · 2026 修订版","icon":"🏮","title":"五上语文 · 墨韵探险城","subtitle":"25 课精讲 · 8 大园地 · 古诗文默写 · 看拼音写词","desc":"对照五年级上册语文教材（2026 修订版）：覆盖全册 8 单元 25 篇课文与 8 大语文园地，含考点精讲卡、看拼音写词、多音字排雷、古诗文默写译文与游戏厅激励。","tags":["25 课 + 8 园地","看拼音写词语","蓝字多音字排雷","古诗文默写译文"],"gradient":"linear-gradient(135deg, #0F766E 0%, #B45309 100%)","storage":{"type":"yuwen5a","key":"yuwen5a_2026_adventure_v1","maxStars":112}},{"id":"math5a","slug":"math5a","subject":"math","grades":[5],"status":"live","badge":"五上期末专馆 · 几何与计算","icon":"📐","title":"五上数学 · 几何与计算秘境","subtitle":"方程天平演示 · 多边形面积滑块 · 60 秒口算竞速","desc":"紧扣五年级上册数学期末重点：小数乘除简便运算、可交互式「等式天平实验室」、拖动底高实时图解平行四边形/三角形/梯形面积、植树与鸡兔同笼应用题，以及 60 秒小数口算极速挑战！","tags":["互动方程天平","面积动态滑块","应用题秘籍","60 秒口算竞速"],"gradient":"linear-gradient(135deg, #B45309 0%, #C2410C 100%)","storage":{"type":"math5a","key":"math5a_quest_v1","maxStars":20}}]};
+    const LAST_PLAYED_KEY = 'study_hub_last_played_v1';
+    const DAILY_KEY = 'study_hub_daily_v1';
+    const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
+    const HISTORY_KEY = 'study_hub_history_v1';
+    const PROFILES_KEY = 'study_hub_profiles_v1';
+
+    const ALL_STORAGE_KEYS = [
+      'grades16_quest_v1', 'methods_lab_v1', 'math_lab_v1', 'chinese_lab_v1', 'english_lab_v1',
+      'oxford_quest_5a_v2', 'yuwen5a_2026_adventure_v1', 'nce1_star_island_v1',
+      'coding_quest_v1', 'math5a_quest_v1',
+      DAILY_KEY, LAST_PLAYED_KEY, SHARED_EYE_KEY, HISTORY_KEY
+    ];
+
+    const GRADE_META = [
+      { g: 0, label: '全部年级', ico: '🌈', min: 20, tip: '' },
+      { g: 1, label: '一年级',   ico: '🌱', min: 15, tip: '低年级大字+语音读题+图标积木 · 每轮 15 分钟' },
+      { g: 2, label: '二年级',   ico: '🌿', min: 15, tip: '乘法点阵+田字格描红+拼音拼读 · 每轮 15 分钟' },
+      { g: 3, label: '三年级',   ico: '🌳', min: 20, tip: '分数披萨+阅读圈画+报听写 · 每轮 20 分钟' },
+      { g: 4, label: '四年级',   ico: '⛰️', min: 20, tip: '动态线段图+SmartScore+Python · 每轮 20 分钟' },
+      { g: 5, label: '五年级',   ico: '🚀', min: 25, tip: '拥有 4 大独立专馆 + 全部 1–6 年级实验室！' },
+      { g: 6, label: '六年级',   ico: '🏆', min: 25, tip: '小升初总攻 · FSRS 闪卡 + 费曼讲题 + 圆面积！' }
+    ];
+
+    const PET_ITEMS = [
+      { id: 'pet_panda', ico: '🐼', name: '语文小熊猫', cost: 0, kind: 'pet' },
+      { id: 'pet_owl',   ico: '🦉', name: '数学猫头鹰', cost: 40, kind: 'pet' },
+      { id: 'pet_eleph', ico: '🐘', name: '英语小象',   cost: 50, kind: 'pet' },
+      { id: 'pet_robo',  ico: '🤖', name: '编程机器狗', cost: 60, kind: 'pet' },
+      { id: 'dec_crown', ico: '👑', name: '学霸金皇冠', cost: 45, kind: 'decor' },
+      { id: 'dec_tele',  ico: '🔭', name: '星空望远镜', cost: 55, kind: 'decor' },
+      { id: 'dec_guitar',ico: '🎸', name: '音乐电吉他', cost: 65, kind: 'decor' },
+      { id: 'dec_rocket',ico: '🚀', name: '星际小火箭', cost: 80, kind: 'decor' }
+    ];
+
+    const DEFAULT_COUPONS = [
+      { id: 'cp_play',  ico: '🎮', title: '周末多玩 20 分钟心仪游戏', cost: 50 },
+      { id: 'cp_book',  ico: '📚', title: '自选购买一本心仪绘本/漫画', cost: 80 },
+      { id: 'cp_movie', ico: '🎬', title: '周五家庭电影之夜选片权', cost: 60 },
+      { id: 'cp_meal',  ico: '🍕', title: '周末当大厨指定家庭大餐', cost: 100 }
+    ];
+
+    const PLACEMENT_QS = [
+      { g: 1, s: 'math',    q: '【1年级数学】用凑十法算一算：8 + 7 等于多少？', opts: ['13', '14', '15', '16'], ans: 2 },
+      { g: 2, s: 'chinese', q: '【2年级语文】「欲穷千里目，更上一层楼」出自哪首诗？', opts: ['静夜思', '登鹳雀楼', '春晓', '望庐山瀑布'], ans: 1 },
+      { g: 3, s: 'math',    q: '【3年级数学】长 12 米、宽 8 米的长方形，周长是多少米？', opts: ['20 米', '40 米', '96 米', '32 米'], ans: 1 },
+      { g: 4, s: 'english', q: '【4年级英语】Look! The boys ______ football now.', opts: ['play', 'plays', 'is playing', 'are playing'], ans: 3 },
+      { g: 5, s: 'english', q: '【5年级英语】Next Friday, ______ a concert at school.', opts: ['there will have', 'there will be', 'there is have', 'there are'], ans: 1 },
+      { g: 6, s: 'math',    q: '【6年级数学】200 元衣服先涨 10% 再降 10%，现价是多少？', opts: ['200 元', '198 元', '202 元', '180 元'], ans: 1 }
+    ];
+
+    const SRS_OFFSETS = [1, 2, 4, 7, 15];
+    function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function safeNum(v) { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; }
+    function localTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function isValidYmd(s) {
+      if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+      const [y, m, day] = s.split('-').map(Number);
+      if (y < 1970 || y > 2100 || m < 1 || m > 12 || day < 1 || day > 31) return false;
+      const d = new Date(Date.UTC(y, m - 1, day));
+      return d.getUTCFullYear() === y && d.getUTCMonth() === m - 1 && d.getUTCDate() === day;
+    }
+    function addDaysYmd(ymd, days) {
+      const safe = isValidYmd(ymd) ? ymd : localTodayStr();
+      const [y, m, day] = safe.split('-').map(Number);
+      const d = new Date(Date.UTC(y, m - 1, day + days));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    }
+    function dayDiff(ymdA, ymdB) {
+      if (!isValidYmd(ymdA) || !isValidYmd(ymdB)) return null;
+      const [yA, mA, dA] = ymdA.split('-').map(Number), [yB, mB, dB] = ymdB.split('-').map(Number);
+      return Math.round((Date.UTC(yB, mB - 1, dB) - Date.UTC(yA, mA - 1, dA)) / 86400000);
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function showToast(msg) {
+      const old = document.querySelector('.toast-bar'); if (old) old.remove();
+      const el = document.createElement('div'); el.className = 'toast-bar'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2700);
+    }
+    function readSharedEyeCare(fb) {
+      try { const v = localStorage.getItem(SHARED_EYE_KEY); if (v === '1') return true; if (v === '0') return false; } catch (_) {}
+      return !!fb;
+    }
+    function writeSharedEyeCare(val) { try { localStorage.setItem(SHARED_EYE_KEY, val ? '1' : '0'); } catch (_) {} }
+
+    // Multi-Child Profile Manager (atomic snapshot swap; device-shared eye-care excluded; QuotaExceeded safe!)
+    const PROFILE_SWAP_KEYS = ALL_STORAGE_KEYS.filter(k => k !== SHARED_EYE_KEY);
+    function sanitizeProfilesObj(p) {
+      const def = { activeId: 'kid1', list: [{ id: 'kid1', name: '大宝', avatar: '👧', grade: 5 }, { id: 'kid2', name: '二宝', avatar: '👦', grade: 1 }], snapshots: {} };
+      if (!isPlainObj(p) || !Array.isArray(p.list)) return def;
+      const seen = new Set();
+      const cleanList = p.list.filter(isPlainObj).map((pr, idx) => {
+        const g = Number(pr.grade);
+        let id = (typeof pr.id === 'string' && pr.id.trim()) ? pr.id.trim().slice(0, 32) : ('kid_' + idx);
+        while (seen.has(id)) id += '_x';
+        seen.add(id);
+        return {
+          id,
+          name: String(pr.name || '小朋友').slice(0, 24),
+          avatar: String(pr.avatar || '🐣').slice(0, 4),
+          grade: (Number.isInteger(g) && g >= 1 && g <= 6) ? g : 1
+        };
+      });
+      if (!cleanList.length) return def;
+      const activeId = cleanList.some(x => x.id === p.activeId) ? p.activeId : cleanList[0].id;
+      const cleanSnaps = {};
+      if (isPlainObj(p.snapshots)) {
+        cleanList.forEach(pr => {
+          const sn = p.snapshots[pr.id];
+          if (isPlainObj(sn)) {
+            const inner = {};
+            PROFILE_SWAP_KEYS.forEach(k => {
+              if (typeof sn[k] !== 'string') return;
+              try { if (isPlainObj(JSON.parse(sn[k]))) inner[k] = sn[k]; } catch (_) {}
+            });
+            cleanSnaps[pr.id] = inner;
+          }
+        });
+      }
+      return { activeId, list: cleanList, snapshots: cleanSnaps };
+    }
+    function loadProfiles() {
+      try {
+        const raw = localStorage.getItem(PROFILES_KEY);
+        if (!raw) return sanitizeProfilesObj(null);
+        return sanitizeProfilesObj(JSON.parse(raw));
+      } catch (_) { return sanitizeProfilesObj(null); }
+    }
+    let profiles = loadProfiles();
+    function saveProfiles() {
+      try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); return true; }
+      catch (_) { return false; }
+    }
+    function snapshotCurrentInto(pid) {
+      const snap = {};
+      PROFILE_SWAP_KEYS.forEach(k => {
+        try { const v = localStorage.getItem(k); if (v != null) snap[k] = v; } catch (_) {}
+      });
+      profiles.snapshots[pid] = snap;
+      return saveProfiles();
+    }
+    function switchProfile(targetId) {
+      if (targetId === profiles.activeId) return;
+      const target = profiles.list.find(x => x.id === targetId);
+      if (!target) return;
+      if (!snapshotCurrentInto(profiles.activeId)) {
+        showToast('⚠️ 浏览器存储空间不足，已取消切换以保护当前孩子的存档！');
+        return;
+      }
+      try {
+        PROFILE_SWAP_KEYS.forEach(k => { localStorage.removeItem(k); });
+        const nextSnap = profiles.snapshots[targetId];
+        if (isPlainObj(nextSnap)) {
+          Object.entries(nextSnap).forEach(([k, v]) => {
+            if (PROFILE_SWAP_KEYS.includes(k) && typeof v === 'string') localStorage.setItem(k, v);
+          });
+        }
+      } catch (_) {
+        showToast('⚠️ 写入新档案时存储受限，请清理浏览器空间后重试');
+      }
+      profiles.activeId = targetId;
+      saveProfiles();
+      daily = loadDaily();
+      if (!daily.gradeTouched && !daily.selectedGrade && target.grade) { daily.selectedGrade = target.grade; saveDaily(); }
+      state.grade = daily.selectedGrade;
+      state.subject = 'all';
+      state.query = '';
+      state.parentUnlocked = false;
+      state.modal = null;
+      showToast(`👋 已切换到「${target.avatar} ${target.name}」的专属独立档案！`);
+      render();
+    }
+
+    function recordPortalHistory(deltaActs) {
+      try {
+        const today = localTodayStr();
+        const raw = localStorage.getItem(HISTORY_KEY);
+        let h = raw ? JSON.parse(raw) : {};
+        if (!isPlainObj(h)) h = {};
+        const cur = isPlainObj(h[today]) ? h[today] : { focusMin: 0, acts: 0 };
+        h[today] = { focusMin: Math.max(0, Math.floor(Number(cur.focusMin) || 0)), acts: Math.max(0, Math.floor(Number(cur.acts) || 0)) + deltaActs };
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+      } catch (_) {}
+    }
+
+    function pruneManualDone(obj) {
+      if (!isPlainObj(obj)) return {};
+      const cutoff = addDaysYmd(localTodayStr(), -7);
+      const out = {};
+      Object.entries(obj).forEach(([k, v]) => { if (isValidYmd(k) && k >= cutoff && isPlainObj(v)) out[k] = v; });
+      return out;
+    }
+
+    function loadDaily() {
+      const today = localTodayStr();
+      const d = {
+        streak: 0, prevStreak: 0, revivalOfferDate: '', lastRevivalDate: '',
+        freezes: 2, coins: 0, starsRewarded: null,
+        lastVisit: today, lastStreakDate: '',
+        selectedGrade: 0, gradeTouched: false, eyeCare: readSharedEyeCare(false), launchedDate: '', chestClaimedDate: '',
+        daySnap: null, manualDone: {},
+        treasurePass: null,
+        ownedPets: ['pet_panda'], activePet: 'pet_panda', ownedDecor: [],
+        coupons: DEFAULT_COUPONS.map(c => ({ ...c })), tickets: []
+      };
+      try {
+        const raw = localStorage.getItem(DAILY_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (isPlainObj(p)) {
+            d.streak = Math.floor(safeNum(p.streak));
+            d.prevStreak = Math.floor(safeNum(p.prevStreak));
+            d.revivalOfferDate = isValidYmd(p.revivalOfferDate) ? p.revivalOfferDate : '';
+            d.lastRevivalDate = isValidYmd(p.lastRevivalDate) ? p.lastRevivalDate : '';
+            d.freezes = p.freezes !== undefined ? Math.floor(safeNum(p.freezes)) : 2;
+            d.coins = Math.floor(safeNum(p.coins));
+            d.starsRewarded = (p.starsRewarded !== null && p.starsRewarded !== undefined && Number.isFinite(Number(p.starsRewarded))) ? Math.max(0, Math.floor(Number(p.starsRewarded))) : null;
+            d.lastVisit = isValidYmd(p.lastVisit) ? p.lastVisit : today;
+            d.lastStreakDate = isValidYmd(p.lastStreakDate) ? p.lastStreakDate : (d.streak > 0 && isValidYmd(p.lastVisit) ? p.lastVisit : '');
+            const sg = Number(p.selectedGrade);
+            d.selectedGrade = (Number.isInteger(sg) && sg >= 0 && sg <= 6) ? sg : 0;
+            d.gradeTouched = !!p.gradeTouched;
+            d.eyeCare = readSharedEyeCare(p.eyeCare);
+            d.launchedDate = isValidYmd(p.launchedDate) ? p.launchedDate : '';
+            d.chestClaimedDate = isValidYmd(p.chestClaimedDate) ? p.chestClaimedDate : '';
+            d.daySnap = isPlainObj(p.daySnap) && isValidYmd(p.daySnap.date) ? { date: p.daySnap.date, stars: safeNum(p.daySnap.stars), methodsCount: safeNum(p.daySnap.methodsCount), wrongStart: safeNum(p.daySnap.wrongStart) } : null;
+            d.manualDone = pruneManualDone(p.manualDone);
+            if (isPlainObj(p.treasurePass) && typeof p.treasurePass.month === 'string' && /^\d{4}-\d{2}$/.test(p.treasurePass.month)) {
+              d.treasurePass = {
+                month: p.treasurePass.month,
+                baseStars: Math.floor(safeNum(p.treasurePass.baseStars)),
+                claimedTiers: Array.isArray(p.treasurePass.claimedTiers) ? p.treasurePass.claimedTiers.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 15) : []
+              };
+            }
+            const validPetIds = new Set(PET_ITEMS.filter(x => x.kind === 'pet').map(x => x.id));
+            const validDecorIds = new Set(PET_ITEMS.filter(x => x.kind === 'decor').map(x => x.id));
+            d.ownedPets = Array.isArray(p.ownedPets) ? p.ownedPets.filter(id => validPetIds.has(id)) : [];
+            if (!d.ownedPets.includes('pet_panda')) d.ownedPets.unshift('pet_panda');
+            d.activePet = (typeof p.activePet === 'string' && d.ownedPets.includes(p.activePet)) ? p.activePet : 'pet_panda';
+            d.ownedDecor = Array.isArray(p.ownedDecor) ? p.ownedDecor.filter(id => validDecorIds.has(id)) : [];
+            // Strict sanitization of coupons & tickets (zero Stored XSS, zero negative-coin exploit!)
+            if (Array.isArray(p.coupons)) {
+              const cleanCpn = p.coupons.filter(isPlainObj).map(c => ({
+                id: String(c.id || ('cp_' + Math.random().toString(36).slice(2, 8))).slice(0, 32),
+                ico: String(c.ico || '🎁').slice(0, 4),
+                title: String(c.title || '自定义奖励').slice(0, 80),
+                cost: Math.max(10, Math.floor(safeNum(c.cost)) || 50)
+              }));
+              if (cleanCpn.length) d.coupons = cleanCpn;
+            }
+            d.tickets = Array.isArray(p.tickets) ? p.tickets.filter(isPlainObj).map(tk => ({
+              id: String(tk.id || ('tk_' + Math.random().toString(36).slice(2, 8))).slice(0, 32),
+              title: String(tk.title || '奖励券').slice(0, 80),
+              cost: Math.max(0, Math.floor(safeNum(tk.cost))),
+              date: isValidYmd(tk.date) ? tk.date : today,
+              used: !!tk.used
+            })) : [];
+
+            if (d.lastStreakDate && d.streak > 0) {
+              const diff = dayDiff(d.lastStreakDate, today);
+              if (diff !== null) {
+                if (diff < 0) d.lastStreakDate = today;
+                else if (diff > 1) {
+                  const missed = diff - 1;
+                  if (missed <= d.freezes) { d.freezes -= missed; d.lastStreakDate = addDaysYmd(today, -1); d._freezeUsed = missed; }
+                  else {
+                    const cooldownOk = !d.lastRevivalDate || (dayDiff(d.lastRevivalDate, today) || 0) >= 7;
+                    if (d.streak >= 3 && missed <= 3 && cooldownOk) { d.prevStreak = d.streak; d.revivalOfferDate = today; }
+                    else { d.prevStreak = 0; d.revivalOfferDate = ''; }
+                    d.streak = 0; d.lastStreakDate = '';
+                  }
+                }
+              }
+            }
+            // Expire stale revival offer if not today or streak already caught up
+            if (d.prevStreak > 0 && (d.revivalOfferDate !== today || d.streak >= d.prevStreak)) {
+              d.prevStreak = 0; d.revivalOfferDate = '';
+            }
+            d.lastVisit = today;
+          }
+        }
+        saveDailyObj(d);
+      } catch (_) {}
+      return d;
+    }
+
+    function saveDailyObj(d) {
+      try {
+        const clean = Object.assign({}, d); delete clean._freezeUsed;
+        clean.manualDone = pruneManualDone(clean.manualDone);
+        localStorage.setItem(DAILY_KEY, JSON.stringify(clean));
+      } catch (_) {}
+    }
+
+    let daily = loadDaily();
+    function saveDaily() { saveDailyObj(daily); }
+
+    const state = {
+      grade: daily.selectedGrade || 0, subject: 'all', query: '', modal: null, lastOpenerId: null,
+      shopTab: 'pets', parentUnlocked: false,
+      placeIdx: 0, placeScoreByG: {}, placeDone: false,
+      newKidName: '', newKidAvatar: '🐣', newKidGrade: 1,
+      newCpnTitle: '', newCpnCost: 60
+    };
+
+    function readGameProgress(game) {
+      if (!game.storage) return null;
+      const today = localTodayStr();
+      try {
+        const raw = localStorage.getItem(game.storage.key);
+        if (!raw) return { stars: 0, maxStars: game.storage.maxStars, wrong: 0, extra: '尚未开始', meta: {} };
+        const d = JSON.parse(raw);
+        if (!isPlainObj(d)) return { stars: 0, maxStars: game.storage.maxStars, wrong: 0, extra: '准备出发', meta: {} };
+
+        if (game.storage.type === 'grades16') {
+          const stars = Math.min(96, isPlainObj(d.stars) ? Object.values(d.stars).reduce((a, b) => a + Math.min(4, safeNum(b)), 0) : 0);
+          const wrong = isPlainObj(d.wrongBank) ? Object.keys(d.wrongBank).length : 0;
+          return { stars, maxStars: 96, wrong, extra: `⚡ XP ${safeNum(d.xp)} · ⭐ ${isPlainObj(d.reviewMarks) ? Object.keys(d.reviewMarks).length : 0} 待复习`, meta: { starsMap: isPlainObj(d.stars) ? d.stars : {} } };
+        }
+        if (game.storage.type === 'methods') {
+          const hByDate = isPlainObj(d.habitChecksByDate) ? d.habitChecksByDate : {};
+          const activeHabitDays = Object.values(hByDate).filter(v => isPlainObj(v) && Object.values(v).filter(Boolean).length >= 3).length;
+          const plans = Array.isArray(d.srsPlans) ? d.srsPlans.filter(isPlainObj) : [];
+          const fsrs = Array.isArray(d.fsrsCards) ? d.fsrsCards.filter(isPlainObj) : [];
+          const fsrsReps = fsrs.reduce((a, c) => a + Math.floor(safeNum(c.reps)), 0);
+          let srsChecks = 0, dueSrs = fsrs.filter(c => isValidYmd(c.dueDate) && c.dueDate <= today).length;
+          plans.forEach(plan => {
+            const cks = Array.isArray(plan.checks) ? plan.checks : [];
+            SRS_OFFSETS.forEach((off, idx) => {
+              if (cks[idx]) srsChecks++;
+              else if (isValidYmd(plan.startDate) && addDaysYmd(plan.startDate, off) <= today) dueSrs++;
+            });
+          });
+          const pomosDone = safeNum(d.pomosDone), focusMinutes = safeNum(d.focusMinutes), feynmanCount = Array.isArray(d.feynmanLogs) ? d.feynmanLogs.length : 0;
+          const stars = Math.min(12, pomosDone + feynmanCount + srsChecks + fsrsReps + activeHabitDays);
+          return {
+            stars, maxStars: 12, wrong: 0,
+            extra: dueSrs > 0 ? `🔥 ${dueSrs} 项到期复习 · 🌲 ${pomosDone} 棵树` : `🌲 ${pomosDone} 棵树 · 🎤 ${feynmanCount} 费曼`,
+            meta: { pomosDone, focusMinutes, srsChecks, fsrsReps, dueSrs, feynmanCount, habitChecksByDate: hByDate, totalCount: pomosDone + srsChecks + fsrsReps + feynmanCount, lastActivityDate: isValidYmd(d.lastActivityDate) ? d.lastActivityDate : '' }
+          };
+        }
+        if (game.storage.type === 'mathlab') {
+          const stars = Math.min(18, (isPlainObj(d.labsDone) ? Object.keys(d.labsDone).length : 0) + (isPlainObj(d.smartScore) ? Object.values(d.smartScore).filter(v => safeNum(v) >= 80).length : 0) + Math.min(6, safeNum(d.pkWins)));
+          return { stars, maxStars: 18, wrong: 0, extra: `🏆 ${safeNum(d.pkWins)} PK胜 · ⚡ XP ${safeNum(d.xp)}`, meta: {} };
+        }
+        if (game.storage.type === 'chineselab') {
+          const stars = Math.min(18, Math.min(6, isPlainObj(d.traced) ? Object.keys(d.traced).length : 0) + Math.min(6, isPlainObj(d.radicalsDone) ? Object.keys(d.radicalsDone).length : 0) + Math.min(3, isPlainObj(d.readDone) ? Object.keys(d.readDone).length : 0) + Math.min(3, safeNum(d.poetryWins)));
+          return { stars, maxStars: 18, wrong: 0, extra: `✍️ ${isPlainObj(d.traced) ? Object.keys(d.traced).length : 0} 字描红 · 🏮 ${safeNum(d.poetryWins)} 飞花令`, meta: {} };
+        }
+        if (game.storage.type === 'englishlab') {
+          const mast = isPlainObj(d.mastered) ? Object.keys(d.mastered).length : 0;
+          const stars = Math.min(18, Math.min(4, safeNum(d.dictDone)) + Math.min(6, isPlainObj(d.phonicsDone) ? Object.keys(d.phonicsDone).length : 0) + Math.min(4, Math.floor(safeNum(d.picScore) / 2)) + Math.min(4, safeNum(d.shadowCount) + (safeNum(d.matchBestSec) > 0 ? 1 : 0)) + Math.min(4, Math.floor(mast / 5)));
+          return { stars, maxStars: 18, wrong: 0, extra: `📖 ${mast} 词掌握 · 🎙️ ${safeNum(d.shadowCount)} 跟读 · ⚡ XP ${safeNum(d.xp)}`, meta: {} };
+        }
+        if (game.storage.type === 'english5a') {
+          let stars = 0;
+          for (let i = 1; i <= 8; i++) {
+            const id = 'u' + i;
+            if (isPlainObj(d.mcqCleared) && d.mcqCleared[id]) stars++;
+            if (isPlainObj(d.fillCleared) && d.fillCleared[id]) stars++;
+            if (isPlainObj(d.clozeCleared) && d.clozeCleared[id + '_c1'] && d.clozeCleared[id + '_c2']) stars++;
+            if (isPlainObj(d.writingDone) && d.writingDone[id]) stars++;
+          }
+          return { stars, maxStars: 32, wrong: isPlainObj(d.wrongBank) ? Object.keys(d.wrongBank).length : 0, extra: `💎 ${safeNum(d.gems)} · XP ${safeNum(d.xp)}`, meta: {} };
+        }
+        if (game.storage.type === 'yuwen5a' || game.storage.type === 'nce1') {
+          return { stars: Math.min(game.storage.maxStars, safeNum(d.starsTotal)), maxStars: game.storage.maxStars, wrong: isPlainObj(d.wrongBank) ? Object.keys(d.wrongBank).length : 0, extra: `🪙 ${safeNum(d.coins)} 金币`, meta: {} };
+        }
+        if (game.storage.type === 'coding') {
+          const stars = Math.min(18, isPlainObj(d.stars) ? Object.values(d.stars).reduce((a, b) => a + Math.min(3, safeNum(b)), 0) : 0);
+          return { stars, maxStars: 18, wrong: 0, extra: `⚡ XP ${safeNum(d.xp)}`, meta: {} };
+        }
+        if (game.storage.type === 'math5a') {
+          const stars = Math.min(20, isPlainObj(d.stars) ? Object.values(d.stars).reduce((a, b) => a + Math.min(4, safeNum(b)), 0) : 0);
+          return { stars, maxStars: 20, wrong: 0, extra: `⚡ 口算最高 ${safeNum(d.sprintBest)} 题`, meta: {} };
+        }
+      } catch (_) {}
+      return { stars: 0, maxStars: game.storage.maxStars, wrong: 0, extra: '准备出发', meta: {} };
+    }
+
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
+    function decodeUtf8Base64(b64) {
+      const cleaned = String(b64 || '').replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+      const bin = atob(cleaned), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function exportAllProgress() {
+      snapshotCurrentInto(profiles.activeId);
+      const dump = { version: 4, exportedAt: new Date().toISOString(), data: {} };
+      ALL_STORAGE_KEYS.forEach(k => {
+        try { const v = localStorage.getItem(k); if (v != null) dump.data[k] = v; } catch (_) {}
+      });
+      try {
+        const pv = localStorage.getItem(PROFILES_KEY);
+        if (pv != null) dump.profiles = pv;
+      } catch (_) {}
+      const jsonStr = JSON.stringify(dump);
+      return { code: 'STUDYHUB1:' + encodeUtf8Base64(jsonStr), jsonStr, keyCount: Object.keys(dump.data).length + (dump.profiles ? 1 : 0) };
+    }
+    function importAllProgress(rawText) {
+      const t = String(rawText || '').trim();
+      if (!t) throw new Error('请先粘贴同步码或上传 JSON 备份文件！');
+      let parsed;
+      try { parsed = JSON.parse(t.startsWith('STUDYHUB1:') ? decodeUtf8Base64(t.slice(10)) : t); }
+      catch (_) { throw new Error('同步码或 JSON 无法解析，请确认完整复制！'); }
+      if (!isPlainObj(parsed) || !isPlainObj(parsed.data)) throw new Error('备份格式不正确！');
+      const valid = [];
+      for (const [k, v] of Object.entries(parsed.data)) {
+        if (!ALL_STORAGE_KEYS.includes(k) || typeof v !== 'string') continue;
+        if (k === SHARED_EYE_KEY) { if (v === '0' || v === '1') valid.push([k, v]); continue; }
+        try { const obj = JSON.parse(v); if (isPlainObj(obj)) valid.push([k, v]); } catch (_) {}
+      }
+      if (!valid.length) throw new Error('未检测到有效学习存档！');
+      let cleanP = null;
+      if (typeof parsed.profiles === 'string') {
+        try { cleanP = sanitizeProfilesObj(JSON.parse(parsed.profiles)); }
+        catch (_) { throw new Error('备份中的多孩档案数据已损坏，已取消导入以保护现有进度！'); }
+      }
+      try {
+        PROFILE_SWAP_KEYS.forEach(k => localStorage.removeItem(k));
+        valid.forEach(([k, v]) => localStorage.setItem(k, v));
+        if (cleanP) localStorage.setItem(PROFILES_KEY, JSON.stringify(cleanP));
+      } catch (_) {
+        throw new Error('写入本机存储失败，请检查浏览器存储空间或隐私模式！');
+      }
+      profiles = loadProfiles();
+      snapshotCurrentInto(profiles.activeId);
+      daily = loadDaily(); state.grade = daily.selectedGrade || 0; state.subject = 'all';
+      return valid.length + (cleanP ? 1 : 0);
+    }
+
+    function recordLaunch(id) {
+      try {
+        localStorage.setItem(LAST_PLAYED_KEY, JSON.stringify({ id, ts: Date.now() }));
+        if (id !== 'methods') { daily.launchedDate = localTodayStr(); saveDaily(); }
+      } catch (_) {}
+    }
+    function getLastPlayed() {
+      try {
+        const p = JSON.parse(localStorage.getItem(LAST_PLAYED_KEY) || 'null');
+        return p ? (HUB_CATALOG.games.find(g => g.id === p.id && g.status === 'live') || null) : null;
+      } catch (_) { return null; }
+    }
+
+    function buildRadarSvg(axes) {
+      const cx = 150, cy = 130, rMax = 80;
+      const pt = (i, r) => {
+        const a = (i * 60 - 90) * Math.PI / 180;
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+      };
+      const cleanAxes = axes.map(ax => ({
+        label: String(ax.label || ''),
+        pct: Math.max(0, Math.min(100, Number.isFinite(Number(ax.pct)) ? Math.round(Number(ax.pct)) : 0))
+      }));
+      const rings = [0.33, 0.66, 1].map(f => `<polygon points="${cleanAxes.map((_, i) => pt(i, rMax * f).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#CBD5E1" stroke-width="1"></polygon>`).join('');
+      const spokes = cleanAxes.map((ax, i) => {
+        const [x, y] = pt(i, rMax), [lx, ly] = pt(i, rMax + 26);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#CBD5E1" stroke-width="1"></line><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">${esc(ax.label)} ${ax.pct}%</text>`;
+      }).join('');
+      const dataPoly = cleanAxes.map((ax, i) => pt(i, Math.max(12, (ax.pct / 100) * rMax)).map(n => n.toFixed(1)).join(',')).join(' ');
+      return `<svg width="300" height="260" viewBox="0 0 300 260" style="max-width:100%;height:auto;" aria-label="6轴成长能力雷达图">${rings}${spokes}<polygon points="${dataPoly}" fill="rgba(4,120,87,0.28)" stroke="#047857" stroke-width="2.5"></polygon></svg>`;
+    }
+
+    function closeModal() {
+      const opener = state.lastOpenerId;
+      state.modal = null;
+      state.parentUnlocked = false;
+      document.body.classList.remove('modal-open');
+      renderModal({}, 0, 0);
+      if (opener) { const el = document.getElementById(opener); if (el) el.focus(); }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.modal) { e.preventDefault(); closeModal(); } });
+
+    function renderModal(progressMap, totalStars, totalWrong) {
+      const host = document.getElementById('modal-root');
+      document.body.classList.toggle('modal-open', !!state.modal);
+      if (!state.modal) { host.innerHTML = ''; return; }
+
+      if (state.modal === 'profiles') {
+        host.innerHTML = `
+          <div class="modal-bg" id="m-bg"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head"><h2 id="modal-title">👧👦 多孩家庭档案切换（完全独立存档！）</h2><button type="button" class="play-btn sm ghost" id="m-close">关闭 ✕</button></div>
+            <div class="modal-body">
+              <div class="info-box">同一台 iPad / 电脑可为家里每个孩子建立独立学习档案，切换瞬间完整隔离全部 11 个学习馆的星星、金币、年级与错题本！</div>
+              ${profiles.list.map(pr => `
+                <div class="parent-row">
+                  <div style="font-size:15.5px;font-weight:900;">${esc(pr.avatar)} ${esc(pr.name)} · ${pr.grade} 年级 ${pr.id === profiles.activeId ? '<span style="color:#047857;font-size:13px;">（当前使用中）</span>' : ''}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="play-btn sm ${pr.id === profiles.activeId ? 'ghost' : 'blue'}" data-sw-prof="${esc(pr.id)}" ${pr.id === profiles.activeId ? 'disabled' : ''}>${pr.id === profiles.activeId ? '✓ 当前' : '切换 →'}</button>
+                    <button type="button" class="play-btn sm ghost" data-edit-prof="${esc(pr.id)}" aria-label="编辑${esc(pr.name)}资料">✏️ 改名</button>
+                    ${profiles.list.length > 1 ? `<button type="button" class="play-btn sm ghost" data-del-prof="${esc(pr.id)}" aria-label="删除${esc(pr.name)}档案">🗑️</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+              <div style="border-top:2px dashed var(--border);padding-top:12px;">
+                <div style="font-weight:900;font-size:14px;margin-bottom:8px;">➕ 添加新孩子档案：</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input id="nk-name" class="inp" aria-label="孩子昵称" style="flex:1;min-width:130px;" placeholder="昵称（如：小宝）" value="${esc(state.newKidName)}" />
+                  <select id="nk-av" class="inp" aria-label="选择头像" style="width:90px;">${['🐣','👧','👦','🐻','🦊','🐰'].map(a => `<option value="${a}" ${state.newKidAvatar===a?'selected':''}>${a}</option>`).join('')}</select>
+                  <select id="nk-g" class="inp" aria-label="选择年级" style="width:110px;">${[1,2,3,4,5,6].map(g => `<option value="${g}" ${state.newKidGrade===g?'selected':''}>${g} 年级</option>`).join('')}</select>
+                  <button type="button" class="play-btn sm amber" id="btn-add-kid">创建并切换</button>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        `;
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') closeModal(); });
+        document.querySelectorAll('[data-sw-prof]').forEach(b => b.addEventListener('click', () => switchProfile(b.dataset.swProf)));
+        document.querySelectorAll('[data-edit-prof]').forEach(b => b.addEventListener('click', () => {
+          const pr = profiles.list.find(x => x.id === b.dataset.editProf); if (!pr) return;
+          const nn = window.prompt('输入新昵称：', pr.name);
+          if (nn && nn.trim()) {
+            pr.name = nn.trim().slice(0, 24);
+            const ng = window.prompt('输入年级（1-6）：', String(pr.grade));
+            const gNum = parseInt(ng, 10);
+            if (gNum >= 1 && gNum <= 6) pr.grade = gNum;
+            saveProfiles(); render();
+            showToast(`✅ 已更新为「${pr.avatar} ${pr.name} · ${pr.grade}年级」`);
+          }
+        }));
+        document.querySelectorAll('[data-del-prof]').forEach(b => b.addEventListener('click', () => {
+          if (profiles.list.length <= 1) { showToast('至少需要保留 1 个孩子档案哦！'); return; }
+          const id = b.dataset.delProf;
+          const pr = profiles.list.find(x => x.id === id);
+          if (!pr || !window.confirm(`确认删除「${pr.name}」的本地独立档案？删除后无法恢复！`)) return;
+          const wasActive = id === profiles.activeId;
+          const next = wasActive ? profiles.list.find(x => x.id !== id) : null;
+          profiles.list = profiles.list.filter(x => x.id !== id);
+          delete profiles.snapshots[id];
+          if (wasActive && next) {
+            try {
+              PROFILE_SWAP_KEYS.forEach(k => localStorage.removeItem(k));
+              const nextSnap = profiles.snapshots[next.id];
+              if (isPlainObj(nextSnap)) {
+                Object.entries(nextSnap).forEach(([k, v]) => {
+                  if (PROFILE_SWAP_KEYS.includes(k) && typeof v === 'string') localStorage.setItem(k, v);
+                });
+              }
+            } catch (_) {}
+            profiles.activeId = next.id;
+            saveProfiles();
+            daily = loadDaily();
+            if (!daily.gradeTouched && !daily.selectedGrade && next.grade) { daily.selectedGrade = next.grade; saveDaily(); }
+            state.grade = daily.selectedGrade;
+            state.subject = 'all';
+            state.query = '';
+            state.parentUnlocked = false;
+            state.modal = null;
+          } else {
+            saveProfiles();
+          }
+          render();
+          showToast(`已删除「${pr.name}」的档案`);
+        }));
+        document.getElementById('nk-name').addEventListener('input', e => { state.newKidName = e.target.value; });
+        document.getElementById('nk-av').addEventListener('change', e => { state.newKidAvatar = e.target.value; });
+        document.getElementById('nk-g').addEventListener('change', e => { state.newKidGrade = Number(e.target.value); });
+        document.getElementById('btn-add-kid').addEventListener('click', () => {
+          const nm = state.newKidName.trim(); if (!nm) { showToast('请输入孩子昵称！'); return; }
+          const id = 'kid_' + Date.now();
+          profiles.list.push({ id, name: nm.slice(0, 24), avatar: state.newKidAvatar, grade: state.newKidGrade });
+          state.newKidName = ''; saveProfiles(); switchProfile(id);
+        });
+        document.getElementById('m-close').focus();
+        return;
+      }
+
+      if (state.modal === 'shop') {
+        const activePetObj = PET_ITEMS.find(x => x.id === daily.activePet) || PET_ITEMS[0];
+        const decors = PET_ITEMS.filter(x => x.kind === 'decor' && daily.ownedDecor.includes(x.id));
+        const petStage = totalStars >= 80 ? 'Lv.3 传说学霸形态 ✨' : totalStars >= 30 ? 'Lv.2 进阶闪耀形态 🌟' : 'Lv.1 萌芽成长形态 🌱';
+        const parentLockHtml = `
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;justify-content:space-between;">
+            <span>🔒 家长验证锁（保护奖励创建与券包核销）：请算出 <b>17 × 6 = ?</b></span>
+            <div style="display:flex;gap:6px;">
+              <input id="p-lock-ans" class="inp" aria-label="家长算术锁答案" style="width:96px;" placeholder="答案" />
+              <button type="button" class="play-btn sm blue" id="btn-p-unlock">解锁</button>
+            </div>
+          </div>
+        `;
+        host.innerHTML = `
+          <div class="modal-bg" id="m-bg"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head" style="background:linear-gradient(125deg,#92400E,#B45309);"><h2 id="modal-title">🐾 学霸萌宠屋 &amp; 🎟️ 亲子奖励兑换券商店（🪙 ${daily.coins} 金币）</h2><button type="button" class="play-btn sm ghost" id="m-close">关闭 ✕</button></div>
+            <div class="modal-body">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="play-btn sm ${state.shopTab === 'pets' ? 'amber' : 'ghost'}" data-stab="pets">🐾 萌宠屋 &amp; 护盾</button>
+                <button type="button" class="play-btn sm ${state.shopTab === 'coupons' ? 'amber' : 'ghost'}" data-stab="coupons">🎟️ 亲子现实兑换券</button>
+                <button type="button" class="play-btn sm ${state.shopTab === 'tickets' ? 'amber' : 'ghost'}" data-stab="tickets">🧾 已兑换券包 (${daily.tickets.length})</button>
+              </div>
+
+              ${state.shopTab === 'pets' ? `
+                <div class="pet-room">
+                  <div style="font-size:13px;font-weight:900;color:#065F46;">🏡 我的学霸萌宠小屋 · ${petStage}（装饰：${decors.map(d => d.ico).join(' ') || '暂无，去下方选购'}）</div>
+                  <div style="font-size:62px;line-height:1.2;margin:6px 0;">${activePetObj.ico}</div>
+                  <div style="font-size:16px;font-weight:900;color:#0F172A;">当前伙伴：${esc(activePetObj.name)}（拿满 30/80 颗星自动进化！）</div>
+                </div>
+                <div class="parent-row" style="background:#E0F2FE;border-color:#0369A1;">
+                  <div><strong>🧊 断签冰霜护盾（当前持有 ×${daily.freezes}）</strong><div style="font-size:12.5px;color:#0C4A6E;">漏打卡一天自动保护连胜火焰不断！</div></div>
+                  <button type="button" class="play-btn sm blue" id="btn-buy-freeze">🪙 100 补买护盾</button>
+                </div>
+                <div class="shop-grid">
+                  ${PET_ITEMS.map(it => {
+                    const owned = it.kind === 'pet' ? daily.ownedPets.includes(it.id) : daily.ownedDecor.includes(it.id);
+                    const equipped = it.kind === 'pet' && daily.activePet === it.id;
+                    const disabled = equipped || (it.kind === 'decor' && owned);
+                    return `<div class="shop-item">
+                      <div style="text-align:center;"><div style="font-size:36px;">${it.ico}</div><div style="font-weight:900;">${esc(it.name)}</div><div style="font-size:12px;color:var(--ink-sub);">${it.kind === 'pet' ? '伴学宠物' : '小屋装饰'}</div></div>
+                      <button type="button" class="play-btn sm ${disabled ? 'ghost' : (owned ? '' : 'amber')}" data-buy-pet="${it.id}" ${disabled ? 'disabled' : ''}>${equipped ? '✓ 陪伴中' : (owned ? (it.kind === 'pet' ? '切换陪伴' : '✓ 已摆放') : `🪙 ${it.cost} 解锁`)}</button>
+                    </div>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              ${state.shopTab === 'coupons' ? `
+                <div class="info-box">💡 全站任意学科每新拿 1 颗星自动奖励 <b>+5 金币</b>！攒够金币即可兑换现实奖励，家长可凭算术锁上下架自家专属奖励！</div>
+                <div class="shop-grid">
+                  ${daily.coupons.map(c => {
+                    const cost = Math.max(10, Math.floor(safeNum(c.cost)));
+                    return `
+                      <div class="shop-item">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                          <div><div style="font-size:30px;">${esc(c.ico || '🎁')}</div><div style="font-weight:900;font-size:14.5px;">${esc(c.title)}</div></div>
+                          ${state.parentUnlocked ? `<button type="button" class="play-btn sm ghost" style="padding:4px 8px;min-width:44px;" data-del-cpn="${esc(c.id)}" aria-label="下架${esc(c.title)}">🗑️</button>` : ''}
+                        </div>
+                        <button type="button" class="play-btn sm amber" data-redeem-cpn="${esc(c.id)}">🎟️ ${cost} 金币兑换</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="parent-row">
+                  ${!state.parentUnlocked
+                    ? parentLockHtml
+                    : `<div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;align-items:center;"><input id="cpn-t" class="inp" aria-label="自定义亲子奖励名称" style="flex:1;min-width:160px;" placeholder="自定义亲子奖励（如：去公园划船）" value="${esc(state.newCpnTitle)}" /><input id="cpn-c" class="inp" aria-label="兑换所需金币" type="number" min="10" step="10" style="width:96px;" value="${Math.floor(safeNum(state.newCpnCost) || 60)}" /><button type="button" class="play-btn sm" id="btn-add-cpn">➕ 上架奖励</button></div>`}
+                </div>
+              ` : ''}
+
+              ${state.shopTab === 'tickets' ? `
+                ${!state.parentUnlocked && daily.tickets.some(t => !t.used) ? `<div class="parent-row">${parentLockHtml}</div>` : ''}
+                ${daily.tickets.length === 0 ? `<div class="info-box">还没有已兑换的奖励券，攒金币去「🎟️ 亲子现实兑换券」挑一个吧！</div>` : daily.tickets.map(tk => `
+                  <div class="parent-row" style="border-color:${tk.used ? '#CBD5E1' : '#D97706'};background:${tk.used ? '#F8FAFC' : '#FFFBEB'};">
+                    <div><strong>🎟️ ${esc(tk.title)}</strong><div style="font-size:12px;color:var(--ink-sub);">兑换日期：${esc(tk.date)} · 消耗 🪙 ${Math.floor(safeNum(tk.cost))}</div></div>
+                    <button type="button" class="play-btn sm ${tk.used ? 'ghost' : ''}" data-use-tk="${esc(tk.id)}" ${(tk.used || !state.parentUnlocked) ? 'disabled' : ''}>${tk.used ? '✅ 家长已兑现' : (state.parentUnlocked ? '家长点此核销 ✓' : '🔒 需先解锁家长锁')}</button>
+                  </div>
+                `).join('')}
+              ` : ''}
+            </div>
+          </div></div>
+        `;
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') closeModal(); });
+        document.querySelectorAll('[data-stab]').forEach(b => b.addEventListener('click', () => { state.shopTab = b.dataset.stab; renderModal(progressMap, totalStars, totalWrong); }));
+        const bf = document.getElementById('btn-buy-freeze');
+        if (bf) bf.addEventListener('click', () => {
+          if (daily.coins < 100) { showToast('需要 100 金币，闯关拿星或领宝箱吧！'); return; }
+          daily.coins -= 100; daily.freezes += 1; saveDaily(); render();
+          showToast('🧊 成功补购 1 枚断签冰霜护盾！');
+        });
+        document.querySelectorAll('[data-buy-pet]').forEach(b => b.addEventListener('click', () => {
+          const it = PET_ITEMS.find(x => x.id === b.dataset.buyPet); if (!it) return;
+          const owned = it.kind === 'pet' ? daily.ownedPets.includes(it.id) : daily.ownedDecor.includes(it.id);
+          if (owned) { if (it.kind === 'pet') { daily.activePet = it.id; saveDaily(); render(); } return; }
+          if (daily.coins < it.cost) { showToast(`还差 ${it.cost - daily.coins} 金币哦，继续闯关拿星！`); return; }
+          daily.coins -= it.cost;
+          if (it.kind === 'pet') { daily.ownedPets.push(it.id); daily.activePet = it.id; }
+          else daily.ownedDecor.push(it.id);
+          saveDaily(); render(); showToast(`🎉 欢迎「${it.name}」加入你的学霸萌宠屋！`);
+        }));
+        document.querySelectorAll('[data-redeem-cpn]').forEach(b => b.addEventListener('click', () => {
+          const c = daily.coupons.find(x => x.id === b.dataset.redeemCpn); if (!c) return;
+          const cost = Math.max(10, Math.floor(safeNum(c.cost)));
+          if (daily.coins < cost) { showToast(`需要 ${cost} 金币，目前有 ${daily.coins} 金币！`); return; }
+          daily.coins -= cost;
+          daily.tickets.unshift({ id: 'tk_' + Date.now(), title: c.title, cost, date: localTodayStr(), used: false });
+          saveDaily(); state.shopTab = 'tickets'; render(); showToast(`🎟️ 兑换成功！快把券包拿给爸爸妈妈解锁核销吧！`);
+        }));
+        document.querySelectorAll('[data-del-cpn]').forEach(b => b.addEventListener('click', () => {
+          if (!state.parentUnlocked) return;
+          daily.coupons = daily.coupons.filter(x => x.id !== b.dataset.delCpn);
+          saveDaily(); renderModal(progressMap, totalStars, totalWrong); showToast('已下架该奖励项');
+        }));
+        const pu = document.getElementById('btn-p-unlock');
+        if (pu) pu.addEventListener('click', () => {
+          const ans = (document.getElementById('p-lock-ans') || {}).value;
+          if (String(ans).trim() === '102') { state.parentUnlocked = true; renderModal(progressMap, totalStars, totalWrong); showToast('🔓 家长管理锁已解锁！'); }
+          else showToast('算术验证不对哦，请爸爸妈妈来算一算！');
+        });
+        const ct = document.getElementById('cpn-t'), cc = document.getElementById('cpn-c');
+        if (ct) ct.addEventListener('input', e => { state.newCpnTitle = e.target.value; });
+        if (cc) cc.addEventListener('input', e => { state.newCpnCost = Math.max(10, Math.floor(Number(e.target.value) || 50)); });
+        const ac = document.getElementById('btn-add-cpn');
+        if (ac) ac.addEventListener('click', () => {
+          if (!state.parentUnlocked) return;
+          const t = state.newCpnTitle.trim(); if (!t) { showToast('请输入奖励名称！'); return; }
+          daily.coupons.unshift({ id: 'cp_' + Date.now(), ico: '🌟', title: t.slice(0, 80), cost: Math.max(10, Math.floor(safeNum(state.newCpnCost) || 60)) });
+          state.newCpnTitle = ''; saveDaily(); renderModal(progressMap, totalStars, totalWrong); showToast('✨ 已上架新亲子奖励！');
+        });
+        document.querySelectorAll('[data-use-tk]').forEach(b => b.addEventListener('click', () => {
+          if (!state.parentUnlocked) { showToast('请先由家长解开算术锁再核销！'); return; }
+          const tk = daily.tickets.find(x => x.id === b.dataset.useTk);
+          if (tk && !tk.used) { tk.used = true; saveDaily(); renderModal(progressMap, totalStars, totalWrong); showToast('✅ 奖励券已核销归档！'); }
+        }));
+        document.getElementById('m-close').focus();
+        return;
+      }
+
+      if (state.modal === 'placement') {
+        const q = PLACEMENT_QS[state.placeIdx];
+        let recGrade = 1;
+        if (state.placeDone) {
+          // Contiguous + total-correct placement (1 lucky G6 guess never places a 1st grader in G6!)
+          const correctCnt = Object.values(state.placeScoreByG).filter(Boolean).length;
+          let contiguous = 0;
+          for (let g = 1; g <= 6; g++) { if (state.placeScoreByG[g]) contiguous = g; else break; }
+          recGrade = Math.max(1, Math.min(6, Math.max(contiguous, correctCnt)));
+        }
+        host.innerHTML = `
+          <div class="modal-bg" id="m-bg"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head" style="background:linear-gradient(125deg,#047857,#0369A1);"><h2 id="modal-title">🧭 90 秒 1–6 年级入学摸底分班小测</h2><button type="button" class="play-btn sm ghost" id="m-close">关闭 ✕</button></div>
+            <div class="modal-body">
+              ${!state.placeDone ? `
+                <div style="font-size:13px;font-weight:900;color:#0369A1;">进度：第 ${state.placeIdx + 1} / ${PLACEMENT_QS.length} 题（从一年级测到六年级，自动定级！）</div>
+                <div style="font-size:18px;font-weight:900;">${esc(q.q)}</div>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+                  ${q.opts.map((o, oi) => `<button type="button" class="play-btn ghost" style="justify-content:flex-start;" data-pl-opt="${oi}">${'ABCD'[oi]}. ${esc(o)}</button>`).join('')}
+                </div>
+              ` : `
+                <div class="pet-room">
+                  <div style="font-size:44px;">🎓</div>
+                  <div style="font-size:20px;font-weight:900;color:#064E3B;">摸底定级完成！最推荐你从【${recGrade} 年级】出发！</div>
+                  <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
+                    ${[1,2,3,4,5,6].map(g => `<span style="padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:900;background:${state.placeScoreByG[g] ? '#DCFCE7;color:#064E3B' : '#FFE4E6;color:#881337'};">${g}年级 ${state.placeScoreByG[g] ? '✅' : '❌'}</span>`).join('')}
+                  </div>
+                  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+                    <button type="button" class="play-btn amber" id="btn-apply-grade" data-rg="${recGrade}">🚀 锁定 ${recGrade} 年级并在首页开启！</button>
+                    <a class="play-btn blue" id="btn-jump-grade" data-rg="${recGrade}" href="./grades/?g=${recGrade}">🎒 直接进入 ${recGrade} 年级闯关 →</a>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div></div>
+        `;
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') closeModal(); });
+        document.querySelectorAll('[data-pl-opt]').forEach(b => b.addEventListener('click', () => {
+          const ok = Number(b.dataset.plOpt) === q.ans;
+          state.placeScoreByG[q.g] = ok;
+          if (state.placeIdx + 1 < PLACEMENT_QS.length) state.placeIdx++;
+          else state.placeDone = true;
+          renderModal(progressMap, totalStars, totalWrong);
+        }));
+        const applyRecGrade = (g) => {
+          state.grade = g; daily.selectedGrade = g; daily.gradeTouched = true; saveDaily();
+          const curK = profiles.list.find(x => x.id === profiles.activeId);
+          if (curK) { curK.grade = g; saveProfiles(); }
+        };
+        const ag = document.getElementById('btn-apply-grade');
+        if (ag) ag.addEventListener('click', () => {
+          applyRecGrade(Number(ag.dataset.rg)); state.modal = null; render();
+          showToast(`🎯 已根据摸底结果为你切换到 ${state.grade} 年级学习路径！`);
+        });
+        const jg = document.getElementById('btn-jump-grade');
+        if (jg) jg.addEventListener('click', () => {
+          applyRecGrade(Number(jg.dataset.rg)); recordLaunch('grades16');
+        });
+        document.getElementById('m-close').focus();
+        return;
+      }
+
+      if (state.modal === 'backup') {
+        const exp = exportAllProgress();
+        host.innerHTML = `
+          <div class="modal-bg" id="m-bg"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head"><h2 id="modal-title">📦 全站多孩与学习进度存档 &amp; 跨设备迁移</h2><button type="button" class="play-btn sm ghost" id="m-close">关闭 ✕</button></div>
+            <div class="modal-body">
+              <div class="info-box">全站 11 大互动馆、萌宠屋、奖励券、专注森林、FSRS 闪卡与 90 天热力图全部保存在本机浏览器中；复制同步码即可一键搬家到 iPad / 手机！</div>
+              <div>
+                <div style="font-weight:900;font-size:14px;margin-bottom:6px;">📤 第一步：导出当前档案（检测到 ${exp.keyCount} 项存档）</div>
+                <textarea class="sync-area" id="sync-export" aria-label="导出的全站进度同步码" readonly>${esc(exp.code)}</textarea>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                  <button type="button" class="play-btn sm blue" id="btn-copy-sync">📋 一键复制同步码</button>
+                  <button type="button" class="play-btn sm ghost" id="btn-dl-sync">⬇️ 下载 .json 备份文件</button>
+                </div>
+              </div>
+              <hr style="border:none;border-top:2px dashed #CBD5E1;margin:2px 0;"/>
+              <div>
+                <div style="font-weight:900;font-size:14px;margin-bottom:6px;">📥 第二步：在新设备恢复进度</div>
+                <textarea class="sync-area" id="sync-import" aria-label="粘贴要恢复的同步码" placeholder="粘贴 STUDYHUB1:... 同步码..."></textarea>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;">
+                  <button type="button" class="play-btn sm amber" id="btn-do-import">✨ 立刻恢复全科进度</button>
+                  <label class="play-btn sm ghost file-upload-label">📂 从 .json 文件导入<input type="file" id="sync-file" class="sr-only" accept=".json,application/json"/></label>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        `;
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') closeModal(); });
+        document.getElementById('btn-copy-sync').addEventListener('click', () => {
+          const el = document.getElementById('sync-export'); el.select();
+          if (navigator.clipboard) navigator.clipboard.writeText(el.value).catch(() => document.execCommand('copy')); else document.execCommand('copy');
+          showToast(`✅ 已复制全站 ${exp.keyCount} 项存档同步码！`);
+        });
+        document.getElementById('btn-dl-sync').addEventListener('click', () => {
+          const blob = new Blob([exp.jsonStr], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = url; a.download = `study-hub-backup-${localTodayStr()}.json`; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('⬇️ 已下载全站进度备份文件！');
+        });
+        document.getElementById('btn-do-import').addEventListener('click', () => {
+          try { const cnt = importAllProgress(document.getElementById('sync-import').value); state.modal = null; render(); showToast(`🎉 成功恢复 ${cnt} 项学习进度！`); }
+          catch (err) { showToast('❌ ' + err.message); }
+        });
+        document.getElementById('sync-file').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+          const r = new FileReader(); r.onload = () => { try { const cnt = importAllProgress(r.result); state.modal = null; render(); showToast(`🎉 已从文件恢复 ${cnt} 项进度！`); } catch (err) { showToast('❌ ' + err.message); } };
+          r.readAsText(file);
+        });
+        document.getElementById('m-close').focus();
+        return;
+      }
+
+      if (state.modal === 'parent') {
+        const mProg = (progressMap.methods && progressMap.methods.meta) || { pomosDone: 0, focusMinutes: 0, srsChecks: 0, dueSrs: 0, feynmanCount: 0, habitChecksByDate: {} };
+        const g16Map = (progressMap.grades16 && progressMap.grades16.meta && progressMap.grades16.meta.starsMap) || {};
+        const sumG16Subj = sid => [1,2,3,4,5,6].reduce((acc, g) => acc + Math.min(4, safeNum(g16Map[`g${g}_${sid}`])), 0);
+        const cnPct = Math.min(100, Math.round((sumG16Subj('chinese') + ((progressMap['chinese-lab'] || {}).stars || 0) + ((progressMap.yuwen5a || {}).stars || 0)) / 24 * 100));
+        const maPct = Math.min(100, Math.round((sumG16Subj('math') + ((progressMap['math-lab'] || {}).stars || 0) + ((progressMap.math5a || {}).stars || 0)) / 24 * 100));
+        const enPct = Math.min(100, Math.round((sumG16Subj('english') + ((progressMap['english-lab'] || {}).stars || 0) + ((progressMap.english5a || {}).stars || 0) + ((progressMap.nce1 || {}).stars || 0)) / 24 * 100));
+        const coPct = Math.min(100, Math.round((sumG16Subj('coding') + ((progressMap.coding || {}).stars || 0)) / 18 * 100));
+        const foPct = Math.min(100, Math.round((mProg.pomosDone / 6) * 100));
+        const fePct = Math.min(100, Math.round((mProg.feynmanCount / 5) * 100));
+        const radarSvg = buildRadarSvg([
+          { label: '语文', pct: cnPct }, { label: '数学', pct: maPct }, { label: '英语', pct: enPct },
+          { label: '编程', pct: coPct }, { label: '专注', pct: foPct }, { label: '费曼', pct: fePct }
+        ]);
+        let hist = {};
+        try {
+          const parsedH = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+          if (isPlainObj(parsedH)) hist = parsedH;
+        } catch (_) {}
+        const hbMap = isPlainObj(mProg.habitChecksByDate) ? mProg.habitChecksByDate : {};
+        const today = localTodayStr();
+        const days60 = Array.from({ length: 60 }, (_, i) => addDaysYmd(today, -(59 - i)));
+        const curKid = profiles.list.find(x => x.id === profiles.activeId) || profiles.list[0];
+
+        host.innerHTML = `
+          <div class="modal-bg" id="m-bg"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-head" style="background:linear-gradient(125deg,#0F766E,#0369A1);">
+              <h2 id="modal-title">📊 ${esc(curKid.avatar)} ${esc(curKid.name)} · 家长伴学成长周报（支持打印 A4）</h2>
+              <div style="display:flex;gap:8px;" class="no-print">
+                <button type="button" class="play-btn sm amber" id="btn-print-report">🖨️ 打印 A4 周报</button>
+                <button type="button" class="play-btn sm ghost" id="m-close">关闭 ✕</button>
+              </div>
+            </div>
+            <div class="modal-body">
+              <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;">
+                ${radarSvg}
+                <div style="flex:1;min-width:240px;">
+                  <div class="info-box" style="margin-bottom:10px;">
+                    <b>📊 成长总览：</b>累计 <b>⭐ ${totalStars} 颗星</b> · 连胜 <b>🔥 ${daily.streak} 天</b> · 荣誉金币 <b>🪙 ${daily.coins}</b> · 待消灭错题 <b style="color:${totalWrong > 0 ? '#BE123C' : '#047857'};">${totalWrong} 题</b><br/>
+                    <b>🧠 方法习惯：</b>种树番茄 <b>${mProg.pomosDone}</b> 棵（${mProg.focusMinutes} 分钟） · 费曼讲题 <b>${mProg.feynmanCount}</b> 讲 · 到期复习 <b>${mProg.dueSrs}</b> 项
+                  </div>
+                  <div style="font-size:12.5px;font-weight:900;color:var(--ink-sub);margin-bottom:4px;">🟩 近 60 天专注与全站活跃热力图：</div>
+                  <div class="hm-grid">${days60.map(d => {
+                    const hd = isPlainObj(hist[d]) ? hist[d] : {};
+                    const hbCnt = isPlainObj(hbMap[d]) ? Object.values(hbMap[d]).filter(Boolean).length : 0;
+                    const fm = Math.max(0, Math.floor(Number(hd.focusMin) || 0));
+                    const ac = Math.max(0, Math.floor(Number(hd.acts) || 0));
+                    const s = fm / 10 + ac + hbCnt * 0.5;
+                    return `<div class="hm-cell ${s>=4?'l3':s>=2?'l2':s>0?'l1':''}" title="${esc(d)}：专注 ${fm} 分 · 活动 ${ac} 次 · 打卡 ${hbCnt} 项"></div>`;
+                  }).join('')}</div>
+                </div>
+              </div>
+              ${HUB_CATALOG.games.filter(g => g.storage).map(g => {
+                const p = progressMap[g.id];
+                const pct = p ? Math.min(100, Math.round((p.stars / p.maxStars) * 100)) : 0;
+                return `<div class="parent-row"><div><strong>${g.icon} ${esc(g.title)}</strong><div style="font-size:12.5px;color:var(--ink-sub);">⭐ ${p.stars}/${p.maxStars}（${pct}%） · ${p.wrong > 0 ? `📕 ${p.wrong} 错题 · ` : ''}${esc(p.extra)}</div></div><a class="play-btn sm ghost no-print" href="./${esc(g.slug)}/">查看 →</a></div>`;
+              }).join('')}
+            </div>
+          </div></div>
+        `;
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') closeModal(); });
+        document.getElementById('btn-print-report').addEventListener('click', () => window.print());
+        document.getElementById('m-close').focus();
+      }
+    }
+
+    let latestCtx = { progressMap: {}, totalStars: 0, totalWrong: 0 };
+    function renderGridAndTabsOnly() {
+      const { progressMap } = latestCtx;
+      const q = state.query.trim().toLowerCase();
+      const gradeFilteredBase = HUB_CATALOG.games.filter(g => state.grade === 0 || !Array.isArray(g.grades) || g.grades.includes(state.grade));
+      const filtered = gradeFilteredBase.filter(g => {
+        if (state.subject !== 'all' && g.subject !== state.subject) return false;
+        if (!q) return true;
+        return `${g.title} ${g.subtitle} ${g.desc} ${g.badge} ${(g.tags || []).join(' ')}`.toLowerCase().includes(q);
+      });
+      const countBySubject = sid => sid === 'all' ? gradeFilteredBase.length : gradeFilteredBase.filter(g => g.subject === sid).length;
+
+      const tabsEl = document.getElementById('hub-subject-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = HUB_CATALOG.subjects.map(s => `
+          <button type="button" class="subj-tab ${state.subject === s.id ? 'active' : ''}" role="tab" aria-selected="${state.subject === s.id}" data-subj="${s.id}">
+            <span>${s.icon}</span><span>${esc(s.label)}</span><span class="subj-count">${countBySubject(s.id)}</span>
+          </button>
+        `).join('');
+        tabsEl.querySelectorAll('[data-subj]').forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.subj; renderGridAndTabsOnly(); }));
+      }
+      const gridEl = document.getElementById('hub-grid-root');
+      if (!gridEl) return;
+      const directSubj = { chinese: 'chinese', math: 'math', english: 'english', coding: 'coding' }[state.subject];
+      gridEl.innerHTML = filtered.length === 0 ? `
+        <div style="grid-column:1/-1;background:var(--surface);border:2px dashed #CBD5E1;border-radius:22px;padding:34px;text-align:center;">
+          <div style="font-size:34px;margin-bottom:6px;">🧭</div>
+          <div style="font-size:16px;font-weight:900;margin-bottom:10px;">当前筛选条件下暂无学习馆</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            ${state.grade > 0 && directSubj ? `<a class="play-btn sm" href="./grades/?g=${state.grade}&s=${directSubj}" data-launch="grades16">🎒 去 ${state.grade} 年级全科馆学本学科 →</a>` : ''}
+            ${state.subject !== 'all' ? `<button type="button" class="play-btn sm blue" id="btn-reset-subj">查看本年级全部频道</button>` : ''}
+            <button type="button" class="play-btn sm ghost" id="btn-reset-filters">显示全部 11 大互动馆</button>
+          </div>
+        </div>
+      ` : filtered.map(g => {
+        const p = progressMap[g.id];
+        const pct = p ? Math.min(100, Math.round((p.stars / p.maxStars) * 100)) : 0;
+        const isGuide = !g.storage;
+        const targetHref = (g.id === 'grades16' && state.grade > 0) ? `./${esc(g.slug)}/?g=${state.grade}` : (g.id === 'coding' && state.grade >= 1 && state.grade <= 3 ? `./${esc(g.slug)}/?mode=blocks` : `./${esc(g.slug)}/`);
+        return `
+          <article class="game-card">
+            <div class="card-banner" style="background:${g.gradient};">
+              <div class="card-icon">${g.icon}</div>
+              <div style="min-width:0;flex:1;">
+                <span class="card-badge">${esc(g.badge)}</span>
+                <h2 class="card-title">${esc(g.title)}</h2>
+                <div class="card-sub">${esc(g.subtitle)}</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">${esc(g.desc)}</p>
+              <div class="tag-row">${(g.tags || []).map(t => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>
+              ${p ? `<div class="prog-box"><div class="prog-head"><span>⭐ 进度 ${p.stars}/${p.maxStars}（${pct}%）</span><span>${p.wrong > 0 ? `📕 ${p.wrong} 错题 · ` : ''}${esc(p.extra)}</span></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div></div>`
+                : `<div class="prog-box" style="font-size:12.5px;font-weight:800;color:#0369A1;">🖨️ 便携在线讲义 &amp; 可打印练习卷 · 支持隐藏答案</div>`}
+              <div class="card-foot"><span class="route-hint">/${esc(g.slug)}/</span><a class="play-btn ${isGuide ? 'blue' : ''}" href="${targetHref}" data-launch="${esc(g.id)}">${isGuide ? '📖 打开宝典' : '🚀 立刻进入'}</a></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      gridEl.querySelectorAll('[data-launch]').forEach(a => a.addEventListener('click', () => recordLaunch(a.dataset.launch)));
+      const rs = document.getElementById('btn-reset-subj'); if (rs) rs.addEventListener('click', () => { state.subject = 'all'; renderGridAndTabsOnly(); });
+      const rf = document.getElementById('btn-reset-filters'); if (rf) rf.addEventListener('click', () => { state.grade = 0; state.subject = 'all'; state.query = ''; daily.selectedGrade = 0; saveDaily(); render(); });
+    }
+
+    function render() {
+      document.body.classList.toggle('eye-care', !!daily.eyeCare);
+      const today = localTodayStr();
+      const liveGames = HUB_CATALOG.games.filter(g => g.status === 'live');
+      const progressMap = {};
+      let totalStars = 0, totalWrong = 0;
+      liveGames.forEach(g => { const p = readGameProgress(g); progressMap[g.id] = p; if (p) { totalStars += p.stars; totalWrong += p.wrong; } });
+      latestCtx = { progressMap, totalStars, totalWrong };
+
+      // Cross-app monotonic star -> coin sync (+5 coins per newly earned star across all 10 apps!)
+      if (daily.starsRewarded === null) {
+        daily.starsRewarded = totalStars;
+        saveDaily();
+      } else if (totalStars > daily.starsRewarded) {
+        const diffStars = totalStars - daily.starsRewarded;
+        daily.starsRewarded = totalStars;
+        daily.coins = (daily.coins || 0) + diffStars * 5;
+        saveDaily();
+        recordPortalHistory(1);
+        showToast(`🪙 跨馆同步：新获 ${diffStars} 颗学习星，自动奖励 +${diffStars * 5} 荣誉金币！`);
+      }
+
+      const mMeta = (progressMap.methods && progressMap.methods.meta) || { pomosDone: 0, srsChecks: 0, dueSrs: 0, feynmanCount: 0, totalCount: 0, lastActivityDate: '' };
+      if (!daily.daySnap || daily.daySnap.date !== today) {
+        daily.daySnap = { date: today, stars: totalStars, methodsCount: mMeta.totalCount, wrongStart: totalWrong };
+        saveDaily();
+      } else {
+        let ch = false;
+        if (totalStars < daily.daySnap.stars) { daily.daySnap.stars = totalStars; ch = true; }
+        if (mMeta.totalCount < daily.daySnap.methodsCount) { daily.daySnap.methodsCount = mMeta.totalCount; ch = true; }
+        if (ch) saveDaily();
+      }
+
+      const manualToday = (daily.manualDone && daily.manualDone[today]) || {};
+      const q1Done = !!(daily.launchedDate === today || totalStars > daily.daySnap.stars || manualToday.q1);
+      const q2Done = !!(mMeta.lastActivityDate === today || mMeta.totalCount > daily.daySnap.methodsCount || manualToday.q2);
+      const q3Done = !!manualToday.q3 || (totalWrong > 0 ? (totalWrong < daily.daySnap.wrongStart) : (daily.daySnap.wrongStart > 0));
+      const questsCompleted = [q1Done, q2Done, q3Done].filter(Boolean).length;
+
+      if (questsCompleted >= 1 && daily.lastStreakDate !== today) {
+        if (daily.lastStreakDate && dayDiff(daily.lastStreakDate, today) === 1) daily.streak += 1;
+        else daily.streak = 1;
+        daily.lastStreakDate = today; saveDaily();
+      }
+
+      const chestClaimed = daily.chestClaimedDate === today;
+      const wrongGame = liveGames.find(g => progressMap[g.id] && progressMap[g.id].wrong > 0);
+      const lastGame = getLastPlayed();
+      const selGradeMeta = GRADE_META.find(x => x.g === state.grade) || GRADE_META[0];
+      const curKid = profiles.list.find(x => x.id === profiles.activeId) || profiles.list[0];
+      const activePet = PET_ITEMS.find(x => x.id === daily.activePet) || PET_ITEMS[0];
+
+      // One-Tap Smart Daily Adventure Recommendation (due FSRS > wrong items > weakest subject in grades16 > last played)
+      const targetG = state.grade || curKid.grade || 1;
+      const g16StarsMap = (progressMap.grades16 && progressMap.grades16.meta && progressMap.grades16.meta.starsMap) || {};
+      const subjNames = { chinese: '语文', math: '数学', english: '英语', coding: '编程' };
+      const weakSubj = ['chinese', 'math', 'english', 'coding'].find(sid => safeNum(g16StarsMap[`g${targetG}_${sid}`]) < 4);
+      let oneTap = weakSubj
+        ? { label: `闯关 ${targetG} 年级 · ${subjNames[weakSubj]}主线`, href: `./grades/?g=${targetG}&s=${weakSubj}`, reason: '30 秒分步互动微课 + 收集知识图鉴卡！', id: 'grades16' }
+        : (lastGame
+          ? { label: `继续探索：${lastGame.title}`, href: `./${lastGame.slug}/`, reason: '本年级主线已满星，继续挑战专项互动馆！', id: lastGame.id }
+          : { label: `进入 ${targetG} 年级全科闯关`, href: `./grades/?g=${targetG}`, reason: '30 秒分步互动微课 + 收集知识图鉴卡！', id: 'grades16' });
+      if (mMeta.dueSrs > 0) oneTap = { label: `清空今日 ${mMeta.dueSrs} 项 FSRS 记忆闪卡`, href: './methods/?tab=srs', reason: '趁遗忘临界点 3 分钟锁住长期记忆！', id: 'methods' };
+      else if (totalWrong > 0 && wrongGame) {
+        const wCnt = progressMap[wrongGame.id].wrong;
+        oneTap = {
+          label: `击败「${wrongGame.title}」${wCnt} 道错题`,
+          href: `./${wrongGame.slug}/${wrongGame.id === 'grades16' ? '?mode=wrong' : ''}`,
+          reason: wrongGame.id === 'grades16' ? '错题间隔回炉答对拿双倍 +20 XP！' : '趁热复盘错题，彻底消灭知识盲区！',
+          id: wrongGame.id
+        };
+      }
+
+      // 15-Tier Monthly Treasure Pass with automatic YYYY-MM rollover & claimable milestone rewards!
+      const curMonth = today.slice(0, 7);
+      if (!daily.treasurePass || daily.treasurePass.month !== curMonth) {
+        daily.treasurePass = { month: curMonth, baseStars: totalStars, claimedTiers: [] };
+        saveDaily();
+      }
+      const monthStars = Math.max(0, totalStars - daily.treasurePass.baseStars);
+      const trackTier = Math.min(15, Math.floor(monthStars / 5));
+      const trackPct = Math.min(100, Math.round(((monthStars % 5) / 5) * 100));
+      let nextClaimTier = 0;
+      for (let t = 1; t <= trackTier; t++) {
+        if (!daily.treasurePass.claimedTiers.includes(t)) { nextClaimTier = t; break; }
+      }
+
+      document.getElementById('hub-app').innerHTML = `
+        <header class="hero ${daily.streak >= 7 ? 'milestone-gold' : ''}">
+          <div class="hero-left">
+            <div class="hero-top-row">
+              <button type="button" class="profile-pill" id="btn-open-profiles">${esc(curKid.avatar)} ${esc(curKid.name)} · ${curKid.grade}年级 ▾ 切换</button>
+              <span class="hero-kicker">${activePet.ico} 伴学萌宠：${esc(activePet.name)} ${daily.streak >= 7 ? '· 👑 7天连胜金框' : ''}</span>
+            </div>
+            <h1>🌟 ${esc(HUB_CATALOG.siteTitle)}</h1>
+            <p>${esc(HUB_CATALOG.siteSubtitle)}</p>
+            <div class="hero-actions">
+              <button type="button" class="hero-pill-btn gold" id="btn-open-shop">🐾 萌宠屋 &amp; 🎟️ 奖励兑换 (${daily.coins}币)</button>
+              <button type="button" class="hero-pill-btn" id="btn-open-parent">📊 家长成长周报 &amp; 雷达</button>
+              <button type="button" class="hero-pill-btn" id="btn-open-placement">🧭 90秒摸底定级</button>
+              <button type="button" class="hero-pill-btn" id="btn-open-backup">📦 进度同步迁移</button>
+              <button type="button" class="hero-pill-btn" aria-pressed="${!!daily.eyeCare}" id="btn-toggle-eye">${daily.eyeCare ? '☀️ 晴空模式' : '🌿 护眼暖纸'}</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box"><div class="stat-num">${liveGames.length}</div><div class="stat-label">互动学习馆</div></div>
+            <div class="stat-box"><div class="stat-num">⭐ ${totalStars}</div><div class="stat-label">全学科星星</div></div>
+            <div class="stat-box"><div class="stat-num">🔥 ${daily.streak}天</div><div class="stat-label">学习连胜</div></div>
+            <div class="stat-box"><div class="stat-num" style="color:${totalWrong > 0 ? '#FDA4AF' : '#6EE7B7'};">${totalWrong}</div><div class="stat-label">待消灭错题</div></div>
+          </div>
+        </header>
+
+        <section class="quest-panel" aria-label="一键探险与每日任务">
+          <div class="one-tap-bar">
+            <div>
+              <div style="font-size:12.5px;font-weight:900;color:#065F46;">🚀 智能编排 · 零选择困难一键开玩</div>
+              <div style="font-size:16px;font-weight:900;color:#0F172A;">${esc(oneTap.label)} <span style="font-size:13px;font-weight:700;color:#065F46;">（${esc(oneTap.reason)}）</span></div>
+            </div>
+            <a class="play-btn" href="${esc(oneTap.href)}" data-launch="${esc(oneTap.id)}">▶ 一键开启今日探险 →</a>
+          </div>
+
+          ${daily.prevStreak >= 3 && daily.revivalOfferDate === today && daily.streak < daily.prevStreak ? `
+            <div class="revival-bar">
+              <span>🩹 今日限时断签复活挑战：你曾保持过 ${daily.prevStreak} 天连胜！今天完成 2 项任务即可立刻一键恢复连胜！</span>
+              <button type="button" class="play-btn sm rose" id="btn-revive-streak" ${questsCompleted < 2 ? 'disabled' : ''}>${questsCompleted >= 2 ? '🔥 立刻复活连胜！' : `还差 ${2 - questsCompleted} 项任务`}</button>
+            </div>
+          ` : ''}
+
+          <div class="quest-top">
+            <div class="streak-badges">
+              <strong style="font-size:15px;">🎯 今日 3 项微任务（${questsCompleted}/3）</strong>
+              <span class="streak-pill">🔥 连胜 ${daily.streak} 天</span>
+              <span class="streak-pill ice">🧊 护盾 ×${daily.freezes}</span>
+              <button type="button" class="streak-pill coin" id="btn-coin-shop-shortcut">🪙 ${daily.coins} 金币 · 去花掉 →</button>
+              ${mMeta.dueSrs > 0 ? `<a class="streak-pill due" href="./methods/?tab=srs" data-launch="methods">⏰ 到期复习 ${mMeta.dueSrs} 项 →</a>` : ''}
+            </div>
+            <button type="button" class="play-btn sm ${chestClaimed ? 'ghost' : 'amber'}" id="btn-claim-chest" ${chestClaimed || questsCompleted < 2 ? 'disabled' : ''}>
+              ${chestClaimed ? '✅ 今日宝箱已领' : (questsCompleted >= 2 ? '🎁 领今日宝箱 (+50 金币)' : '完成 2 项开宝箱')}
+            </button>
+          </div>
+
+          <div class="quest-grid">
+            <div class="quest-item ${q1Done ? 'done' : ''}">
+              <div><div class="q-title">${q1Done ? '✅' : '1️⃣'} 学科闯关热身</div><div class="q-sub">今日在任意学科馆拿星或玩教具</div></div>
+              ${q1Done ? '<span class="done-tag">已达成</span>' : `<a class="play-btn sm blue" href="./grades/${state.grade > 0 ? '?g=' + state.grade : ''}" data-launch="grades16">去闯关</a>`}
+            </div>
+            <div class="quest-item ${q2Done ? 'done' : ''}">
+              <div><div class="q-title">${q2Done ? '✅' : '2️⃣'} 专注森林 / FSRS 打卡</div><div class="q-sub">${mMeta.dueSrs > 0 ? `今日到期 ${mMeta.dueSrs} 项记忆卡！` : '种 1 棵树或刷 1 张 FSRS/费曼卡'}</div></div>
+              ${q2Done ? '<span class="done-tag">已达成</span>' : `<a class="play-btn sm" href="./methods/${mMeta.dueSrs > 0 ? '?tab=srs' : ''}" data-launch="methods">去方法馆</a>`}
+            </div>
+            <div class="quest-item ${q3Done ? 'done' : ''}">
+              <div><div class="q-title">${q3Done ? '✅' : '3️⃣'} 错题清零 / 睡前复盘</div><div class="q-sub">${totalWrong > 0 ? `当前还有 ${totalWrong} 道错题待击败` : '零错题！点右侧完成口头复盘'}</div></div>
+              ${q3Done ? '<span class="done-tag">已达成</span>' : (totalWrong > 0 && wrongGame ? `<a class="play-btn sm amber" href="./${esc(wrongGame.slug)}/${wrongGame.id === 'grades16' ? '?mode=wrong' : ''}" data-launch="${esc(wrongGame.id)}">📕 修错题 (${progressMap[wrongGame.id].wrong})</a>` : `<button type="button" class="play-btn sm ghost" data-manual-q="q3">✓ 我已复盘</button>`)}
+            </div>
+          </div>
+
+          <div class="treasure-bar">
+            <span>🏅 ${esc(curMonth)} 月度寻宝通行证 · 第 <b>${trackTier} / 15</b> 阶（本月 +${monthStars}★）</span>
+            <div class="prog-track" style="flex:1;min-width:140px;"><div class="prog-fill" style="width:${trackTier >= 15 ? 100 : trackPct}%;background:linear-gradient(90deg,#D97706,#F59E0B);"></div></div>
+            ${nextClaimTier > 0
+              ? `<button type="button" class="play-btn sm amber" id="btn-claim-tier" data-tier="${nextClaimTier}">🎁 领第 ${nextClaimTier} 阶奖励 (+20币${nextClaimTier % 5 === 0 ? '+1护盾' : ''})</button>`
+              : `<span>${trackTier >= 15 ? '👑 本月已登顶满阶传奇！' : `再拿 ${5 - (monthStars % 5)} 颗星升下一阶`}</span>`}
+          </div>
+        </section>
+
+        <section class="grade-bar-box" aria-label="按年级筛选">
+          <div class="grade-bar-head">
+            <strong style="font-size:14.5px;">🎒 选择你的年级（1–6 年级全学段全感官适配）：</strong>
+            <span style="font-size:13px;color:var(--ink-sub);font-weight:700;">${state.grade > 0 ? esc(selGradeMeta.tip) : '可按年级筛选，或浏览全部 11 大互动学习馆'}</span>
+          </div>
+          <div class="grade-pills">
+            ${GRADE_META.map(gm => `<button type="button" class="grade-pill ${state.grade === gm.g ? 'active' : ''}" aria-pressed="${state.grade === gm.g}" data-grade="${gm.g}"><span>${gm.ico}</span><span>${esc(gm.label)}</span></button>`).join('')}
+          </div>
+          ${state.grade > 0 ? `
+            <div class="grade-cta-banner">
+              <div>
+                <div style="font-size:15px;font-weight:900;color:#064E3B;">${selGradeMeta.ico} ${esc(selGradeMeta.label)}专属直通车 · 全科互动 + 可视化实验室</div>
+                <div style="font-size:13px;color:#065F46;font-weight:700;">已匹配${state.grade <= 2 ? '大字+全语音+图标积木+' : ''}每轮 ${selGradeMeta.min} 分钟科学专注节奏！</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="play-btn" href="./grades/?g=${state.grade}" data-launch="grades16">🚀 进入${esc(selGradeMeta.label)}主线大本营 →</a>
+                <a class="play-btn blue" href="./math-lab/?g=${state.grade}" data-launch="math-lab">🧮 数学教具/PK</a>
+                <a class="play-btn amber" href="./methods/?min=${selGradeMeta.min}" data-launch="methods">🌲 开 ${selGradeMeta.min} 分种树</a>
+              </div>
+            </div>
+          ` : ''}
+        </section>
+
+        ${lastGame ? `
+          <div class="recent-bar">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;border-radius:14px;background:${lastGame.gradient};display:grid;place-items:center;font-size:23px;">${lastGame.icon}</div>
+              <div><div style="font-size:12px;font-weight:900;color:#0369A1;">🕒 最近学习 · 一键接着玩</div><div style="font-size:15.5px;font-weight:900;">${esc(lastGame.title)}</div></div>
+            </div>
+            <a class="play-btn amber" href="./${esc(lastGame.slug)}/" data-launch="${esc(lastGame.id)}">▶ 继续探险 →</a>
+          </div>
+        ` : ''}
+
+        <div class="toolbar">
+          <div class="subject-tabs" id="hub-subject-tabs" role="tablist" aria-label="按学科频道筛选"></div>
+          <div class="search-box"><span class="search-ico">🔍</span><input type="search" id="hub-search" aria-label="搜索学习馆、年级或知识点" placeholder="搜索年级、教具、听写、描红、FSRS..." value="${esc(state.query)}" /></div>
+        </div>
+
+        <main class="game-grid" id="hub-grid-root"></main>
+
+        <footer class="footer">
+          ☁️ 由 Cloudflare Pages 全球加速托管 · 100% 免费零体力锁 · 支持多孩独立存档、A4 成长周报打印与一键同步码跨设备迁移
+        </footer>
+      `;
+
+      document.getElementById('btn-open-profiles').addEventListener('click', () => { state.lastOpenerId = 'btn-open-profiles'; state.modal = 'profiles'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-open-shop').addEventListener('click', () => { state.lastOpenerId = 'btn-open-shop'; state.shopTab = 'pets'; state.modal = 'shop'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-coin-shop-shortcut').addEventListener('click', () => { state.lastOpenerId = 'btn-coin-shop-shortcut'; state.modal = 'shop'; state.shopTab = 'coupons'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-open-parent').addEventListener('click', () => { state.lastOpenerId = 'btn-open-parent'; state.modal = 'parent'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-open-placement').addEventListener('click', () => { state.lastOpenerId = 'btn-open-placement'; state.placeIdx = 0; state.placeScoreByG = {}; state.placeDone = false; state.modal = 'placement'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-open-backup').addEventListener('click', () => { state.lastOpenerId = 'btn-open-backup'; state.modal = 'backup'; renderModal(progressMap, totalStars, totalWrong); });
+      document.getElementById('btn-toggle-eye').addEventListener('click', () => {
+        daily.eyeCare = !daily.eyeCare; writeSharedEyeCare(daily.eyeCare); saveDaily();
+        document.body.classList.toggle('eye-care', !!daily.eyeCare);
+        const btn = document.getElementById('btn-toggle-eye'); if (btn) { btn.setAttribute('aria-pressed', String(!!daily.eyeCare)); btn.textContent = daily.eyeCare ? '☀️ 晴空模式' : '🌿 护眼暖纸'; }
+      });
+
+      const revBtn = document.getElementById('btn-revive-streak');
+      if (revBtn) revBtn.addEventListener('click', () => {
+        if (questsCompleted < 2 || daily.revivalOfferDate !== today) return;
+        daily.streak = daily.prevStreak + 1; daily.prevStreak = 0; daily.revivalOfferDate = ''; daily.lastRevivalDate = today; daily.lastStreakDate = today; saveDaily(); render();
+        showToast(`🔥 断签复活成功！已恢复并推进到 ${daily.streak} 天超强连胜！`);
+      });
+
+      const tierBtn = document.getElementById('btn-claim-tier');
+      if (tierBtn) tierBtn.addEventListener('click', () => {
+        const t = Number(tierBtn.dataset.tier);
+        if (!Number.isInteger(t) || t < 1 || t > trackTier || daily.treasurePass.claimedTiers.includes(t)) return;
+        daily.treasurePass.claimedTiers.push(t);
+        daily.coins = (daily.coins || 0) + 20;
+        if (t % 5 === 0) daily.freezes = (daily.freezes || 0) + 1;
+        saveDaily(); recordPortalHistory(1); render();
+        showToast(`🎉 领取月度通行证第 ${t} 阶奖励：+20 金币${t % 5 === 0 ? ' + 1 枚断签护盾' : ''}！`);
+      });
+
+      const claimBtn = document.getElementById('btn-claim-chest');
+      if (claimBtn) claimBtn.addEventListener('click', () => {
+        if (daily.chestClaimedDate === today || questsCompleted < 2) return;
+        daily.chestClaimedDate = today; daily.coins = (daily.coins || 0) + 50; saveDaily(); recordPortalHistory(1); render();
+        showToast('🎁 领取今日学霸宝箱 +50 荣誉金币！快去萌宠屋或亲子奖励商店花掉吧！');
+      });
+
+      document.querySelectorAll('[data-manual-q]').forEach(b => b.addEventListener('click', () => {
+        if (!isPlainObj(daily.manualDone)) daily.manualDone = {};
+        if (!isPlainObj(daily.manualDone[today])) daily.manualDone[today] = {};
+        daily.manualDone[today][b.dataset.manualQ] = true; saveDaily(); recordPortalHistory(1); render();
+        showToast('✅ 今日复盘打卡完成！');
+      }));
+
+      document.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => {
+        state.grade = parseInt(b.dataset.grade, 10) || 0;
+        daily.selectedGrade = state.grade;
+        daily.gradeTouched = true;
+        saveDaily();
+        if (state.grade >= 1 && state.grade <= 6) {
+          const curK = profiles.list.find(x => x.id === profiles.activeId);
+          if (curK) { curK.grade = state.grade; saveProfiles(); }
+        }
+        if (state.subject !== 'all' && !HUB_CATALOG.games.some(g => (state.grade === 0 || !Array.isArray(g.grades) || g.grades.includes(state.grade)) && g.subject === state.subject)) state.subject = 'all';
+        render();
+      }));
+      const searchEl = document.getElementById('hub-search');
+      if (searchEl) {
+        let composing = false;
+        searchEl.addEventListener('compositionstart', () => { composing = true; });
+        searchEl.addEventListener('compositionend', e => { composing = false; state.query = e.target.value; renderGridAndTabsOnly(); });
+        searchEl.addEventListener('input', e => { if (composing) return; state.query = e.target.value; renderGridAndTabsOnly(); });
+      }
+      document.querySelectorAll('[data-launch]').forEach(a => a.addEventListener('click', () => recordLaunch(a.dataset.launch)));
+      renderGridAndTabsOnly();
+      renderModal(progressMap, totalStars, totalWrong);
+    }
+
+    window.addEventListener('pageshow', () => { profiles = loadProfiles(); daily = loadDaily(); state.grade = daily.selectedGrade || 0; render(); });
+    window.addEventListener('storage', e => { if (ALL_STORAGE_KEYS.includes(e.key) || e.key === PROFILES_KEY) { profiles = loadProfiles(); daily = loadDaily(); state.grade = daily.selectedGrade || 0; render(); } });
+    if (daily._freezeUsed) showToast(`🧊 断签护盾自动生效（消耗 ${daily._freezeUsed} 枚）！成功保住了你的学习连胜！`);
+    render();
+  </script>
+</body>
+</html>

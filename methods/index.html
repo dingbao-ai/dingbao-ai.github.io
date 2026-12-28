@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超级学霸方法实验室（专注森林 · FSRS 闪卡 · 费曼黑板 · 热力图） · Study Hub</title>
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #ECFDF5 0%, #FFFDF7 48%, #EFF6FF 100%);
+      --card: #FFFFFF; --ink: #0F172A; --sub: #475569; --muted: #475569; --border: #E2E8F0;
+      --primary: #0F766E; --primary-dark: #115E59; --amber: #D97706; --indigo: #4338CA; --rose: #BE123C;
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    body.eye-care {
+      --bg: linear-gradient(160deg, #F3EBD6 0%, #F7F1E1 52%, #EDE2C8 100%);
+      --card: #FCF8EE; --border: #DFD4B8; --sub: #4B4435; --muted: #524B3B;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 2px; }
+    .hero :focus-visible, .tab-btn.active:focus-visible { outline-color: #FDE047; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink); background: var(--bg); background-attachment: fixed; line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 96px; }
+    .hero {
+      border-radius: 26px; padding: 20px 24px; color: #FFF; margin-bottom: 16px;
+      background: linear-gradient(128deg, #0F766E 0%, #0369A1 52%, #3730A3 100%);
+      box-shadow: 0 18px 40px -14px rgba(15, 118, 110, 0.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(21px, 3.2vw, 28px); font-weight: 900; line-height: 1.2; }
+    .hero p { margin: 0; font-size: 13.5px; color: #E0F2FE; font-weight: 600; max-width: 620px; }
+    .hero-top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hstat {
+      min-width: 92px; padding: 10px 13px; border-radius: 16px; text-align: center;
+      background: rgba(15, 23, 42, 0.3); border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+    .hstat-n { font-size: 21px; font-weight: 900; color: #FDE047; line-height: 1.1; }
+    .hstat-l { font-size: 12px; color: #E0F2FE; font-weight: 700; margin-top: 3px; }
+    .eye-toggle {
+      border: 1.5px solid rgba(255, 255, 255, 0.42); background: rgba(15, 23, 42, 0.34);
+      color: #FFF; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 800;
+      cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .mini-pomo-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; min-height: 44px;
+      border-radius: 999px; background: #FEF3C7; color: #78350F; border: 2px solid #F59E0B;
+      font-size: 13px; font-weight: 900; cursor: pointer; font-variant-numeric: tabular-nums;
+    }
+
+    .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      border: 2px solid var(--border); background: var(--card); color: var(--sub);
+      border-radius: 18px; padding: 12px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+      font-size: 14px; font-weight: 900; transition: all 0.15s ease; min-height: 54px;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #0F766E, #0369A1); border-color: transparent; color: #FFF; }
+    .due-badge { padding: 2px 8px; border-radius: 999px; background: #BE123C; color: #FFF; font-size: 12px; font-weight: 900; }
+    .tab-btn.active .due-badge { background: #FEF3C7; color: #78350F; }
+
+    .card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 22px;
+      padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18.5px; font-weight: 900; }
+    .card-sub { margin: 0 0 14px; font-size: 14px; color: var(--sub); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .btn {
+      border: none; border-radius: 14px; padding: 10px 18px; font-size: 14px; font-weight: 900;
+      color: #FFF; background: linear-gradient(180deg, #0F766E, #115E59);
+      box-shadow: 0 4px 0 #134E4A; cursor: pointer; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn.blue { background: linear-gradient(180deg, #0369A1, #1D4ED8); box-shadow: 0 4px 0 #1E3A8A; }
+    .btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
+    .btn.rose { background: linear-gradient(180deg, #BE123C, #9F1239); box-shadow: 0 4px 0 #881337; }
+    .btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    body.eye-care .btn.ghost { background: #FCF8EE; border-color: #CBB991; box-shadow: 0 2px 0 #CBB991; }
+    .btn.sm { padding: 8px 13px; font-size: 13px; min-height: 44px; border-radius: 12px; }
+    .btn.icon-only { min-width: 44px; min-height: 44px; padding: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    body.eye-care .chip:not(.active) { background: #FCF8EE; border-color: #CBB991; }
+    .chip.active { background: #CCFBF1; border-color: #0F766E; color: #115E59; }
+    body.eye-care .chip.active { background: #E3EDD7; border-color: #0F766E; color: #115E59; }
+
+    .inp, .sel, .txt {
+      width: 100%; border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px 13px;
+      font-size: 16px; font-weight: 700; color: var(--ink); background: #FFF; outline: none;
+      font-family: inherit; min-height: 46px;
+    }
+    body.eye-care .inp, body.eye-care .sel, body.eye-care .txt { background: #FCF8EE; border-color: #CBB991; }
+    .inp:focus, .sel:focus, .txt:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14); }
+    .txt { min-height: 88px; resize: vertical; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 900; color: var(--sub); margin-bottom: 5px; }
+
+    /* Forest Pomodoro Ring */
+    .pomo-stage { display: flex; flex-direction: column; align-items: center; padding: 8px 6px; }
+    .ring-box { position: relative; width: 244px; height: 244px; margin: 8px auto 14px; }
+    .ring-box svg.ring-svg { transform: rotate(-90deg); width: 244px; height: 244px; }
+    .ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .pomo-time { font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; }
+    .pomo-label { font-size: 12.5px; font-weight: 800; color: var(--sub); margin-top: 2px; }
+    .forest-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
+      background: linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%);
+      border: 2px solid #047857; border-radius: 18px; padding: 12px; min-height: 92px;
+    }
+    body.eye-care .forest-grid { background: #E3EDD7; }
+    .tree-slot {
+      background: rgba(255,255,255,0.78); border-radius: 13px; padding: 7px 4px;
+      text-align: center; font-size: 11.5px; font-weight: 800; color: #064E3B;
+    }
+    .tree-slot.dead { background: rgba(254,226,226,0.8); color: #881337; }
+    .eyecare-box {
+      background: #ECFDF5; border: 2px solid #34D399; border-radius: 18px; padding: 14px 16px;
+      color: #064E3B; font-size: 14px; line-height: 1.7;
+    }
+    body.eye-care .eyecare-box { background: #EAEEDB; border-color: #84A98C; color: #1B4332; }
+    .eye-break-prompt {
+      margin-top: 14px; padding: 15px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, #FEF3C7, #DCFCE7); border: 2px solid #059669;
+      color: #064E3B; width: 100%; text-align: center;
+    }
+
+    /* FSRS Flashcard & SRS Calendar */
+    .fsrs-card {
+      border: 2.5px solid #0369A1; border-radius: 20px; padding: 20px;
+      background: linear-gradient(180deg, #F0F9FF 0%, var(--card) 100%);
+      text-align: center; margin-bottom: 14px;
+    }
+    body.eye-care .fsrs-card { background: #F5EEDB; border-color: #0F766E; }
+    .fsrs-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .srs-plan {
+      border: 2px solid var(--border); border-radius: 18px; padding: 14px 16px;
+      background: #F8FAFC; margin-bottom: 12px;
+    }
+    body.eye-care .srs-plan { background: #F5EEDB; }
+    .srs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .srs-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .srs-node {
+      border: 2px solid #CBD5E1; background: #FFF; border-radius: 14px; padding: 10px 8px;
+      text-align: center; cursor: pointer; min-height: 76px;
+    }
+    body.eye-care .srs-node:not(.done):not(.due):not(.overdue) { background: #FCF8EE; border-color: #CBB991; }
+    .srs-node.done { background: #DCFCE7; border-color: #047857; color: #064E3B; }
+    .srs-node.due { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .srs-node.overdue { background: #FFE4E6; border-color: #BE123C; color: #881337; }
+
+    /* Feynman & Heatmap */
+    .oral-panel { border: 2px solid #F59E0B; border-radius: 18px; padding: 14px 16px; background: #FFFBEB; margin-bottom: 14px; }
+    body.eye-care .oral-panel { background: #F5ECD2; }
+    .cert-card {
+      border: 3px double #B45309; border-radius: 22px; padding: 18px 20px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFDF7 60%, #FEF3C7 100%);
+      color: #451A03; margin-bottom: 12px;
+    }
+    .cert-seal { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #92400E; color: #FFF; font-size: 12px; font-weight: 900; margin-bottom: 6px; }
+    .habit-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 13px; min-height: 48px;
+      border-radius: 14px; border: 1.5px solid var(--border); background: #FFF; cursor: pointer; font-size: 14px; font-weight: 700;
+    }
+    body.eye-care .habit-item:not(.checked) { background: #FCF8EE; border-color: #CBB991; }
+    .habit-item.checked { background: #ECFDF5; border-color: #047857; color: #064E3B; }
+    body.eye-care .habit-item.checked { background: #E3EDD7; }
+    .habit-item input { width: 20px; height: 20px; accent-color: #047857; flex-shrink: 0; }
+    .hm-grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; max-width: 540px; }
+    .hm-cell { aspect-ratio: 1; border-radius: 4px; background: #E2E8F0; }
+    .hm-cell.l1 { background: #BBF7D0; }
+    .hm-cell.l2 { background: #34D399; }
+    .hm-cell.l3 { background: #047857; }
+    .stage-card { border: 2px solid var(--border); border-radius: 20px; padding: 16px; background: #FFF; }
+    body.eye-care .stage-card { background: #FCF8EE; }
+    .stage-pill { display: inline-block; font-size: 12.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px; color: #FFF; margin-bottom: 8px; }
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    @media (max-width: 780px) { .tab-bar { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3, .fsrs-btns { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; } }
+    @media (max-width: 600px) { .srs-steps { grid-template-columns: repeat(2, 1fr); } .srs-node:last-child { grid-column: 1 / -1; } }
+    @media print {
+      .hero, .hero-stats, .tab-bar, .no-print, .feynman-form-col, #study-hub-topnav { display: none !important; }
+      body { background: #FFF !important; }
+      .grid-2 { grid-template-columns: 1fr !important; }
+      .card, .cert-card { box-shadow: none; break-inside: avoid; }
+      .hm-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Study Hub Unified Top Breadcrumb & Quick-Switch Bar -->
+<style>
+  #study-hub-topnav {
+    position: sticky; top: 0;
+    z-index: 45;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.eye-care #study-hub-topnav {
+    background: rgba(247, 240, 222, 0.97);
+    border-bottom-color: #D2C099;
+    color: #2C2416;
+  }
+  .sh-top-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+  .sh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sh-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #1E293B;
+    color: #FFFFFF !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .sh-home-btn:hover { background: #0F172A; transform: translateY(-1px); }
+  .sh-home-btn:focus-visible, .sh-qlink:focus-visible, .sh-eye-btn:focus-visible, .sh-crumb a:focus-visible {
+    outline: 3px solid #0369A1;
+    outline-offset: 2px;
+  }
+  .sh-crumb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  body.eye-care .sh-crumb { color: #5C4E37; }
+  .sh-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369A1;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 4px 6px;
+  }
+  .sh-crumb a:hover { text-decoration: underline; }
+  body.eye-care .sh-crumb a { color: #075985; }
+  .sh-crumb-sep { color: #64748B; font-weight: 900; }
+  body.eye-care .sh-crumb-sep { color: #5C4E37; }
+  .sh-crumb-cur {
+    color: #0F172A;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.eye-care .sh-crumb-cur { color: #2C2416; }
+  .sh-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sh-qnav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .sh-qlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .sh-qlink:hover { background: #E2E8F0; border-color: #94A3B8; }
+  body.eye-care .sh-qlink:not(.sh-active) {
+    background: #FCF8EE;
+    border-color: #CBB991;
+    color: #2C2416 !important;
+  }
+  .sh-qlink.sh-active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF !important;
+  }
+  .sh-eye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.eye-care .sh-eye-btn {
+    background: #14532D;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  @media (max-width: 760px) {
+    .sh-top-inner { padding: 6px 10px; gap: 6px; }
+    .sh-qnav { display: none; }
+    .sh-crumb { font-size: 12.5px; }
+    .sh-home-btn { padding: 8px 11px; font-size: 13px; }
+  }
+  @media print {
+    #study-hub-topnav { display: none !important; }
+  }
+  
+</style>
+<header id="study-hub-topnav" role="banner">
+  <div class="sh-top-inner">
+    <div class="sh-left">
+      <a class="sh-home-btn" href="/" aria-label="返回奇幻学习探险乐园首页">← 返回首页</a>
+      <nav aria-label="面包屑导航">
+        <ol class="sh-crumb">
+          <li><a href="/">🏠 奇幻学习乐园</a></li>
+          <li class="sh-crumb-sep" aria-hidden="true">›</li>
+          <li class="sh-crumb-cur" aria-current="page"><span>🧠</span><span>超级学霸方法实验室</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink" href="/chinese-lab/">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink sh-active" href="/methods/" aria-current="page">🧠 方法</a></nav>
+      <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var KEY = 'study_hub_eye_care_v1';
+  var btn = document.getElementById('sh-top-eye');
+  function applyEye() {
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(_) {}
+    document.body.classList.toggle('eye-care', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '🌿 暖纸' : '☀️ 护眼';
+    }
+  }
+  applyEye();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = !document.body.classList.contains('eye-care');
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch(_) {}
+      applyEye();
+      window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+    });
+  }
+  window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
+  window.addEventListener('pageshow', applyEye);
+  window.addEventListener('studyhub-eye-change', applyEye);
+})();
+</script>
+
+  <div class="wrap" id="app"></div>
+  <script>
+    const STORAGE_KEY = 'methods_lab_v1';
+    const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
+    const SHARED_LAST_KEY = 'study_hub_last_played_v1';
+    const DAILY_KEY = 'study_hub_daily_v1';
+    const HISTORY_KEY = 'study_hub_history_v1';
+    const GRADES_KEY = 'grades16_quest_v1';
+    const EXTRA_WRONG_APPS = [
+      { key: 'oxford_quest_5a_v2', label: '五上英语探险岛', href: '/english5a/' },
+      { key: 'yuwen5a_2026_adventure_v1', label: '五上语文墨韵城', href: '/yuwen5a/' },
+      { key: 'nce1_star_island_v1', label: '新概念一册星际岛', href: '/nce1/' }
+    ];
+    const SRS_OFFSETS = [
+      { days: 1, label: '次日巩固' }, { days: 2, label: '2天锚定' },
+      { days: 4, label: '4天拦截' }, { days: 7, label: '周末闭环' }, { days: 15, label: '长期固化' }
+    ];
+    const TREE_SPECIES = [
+      { id: 'pine',    ico: '🌲', name: '青松',     cost: 0 },
+      { id: 'sakura',  ico: '🌸', name: '樱花树',   cost: 30 },
+      { id: 'bamboo',  ico: '🎋', name: '翠竹',     cost: 40 },
+      { id: 'cactus',  ico: '🌵', name: '仙人掌',   cost: 40 },
+      { id: 'maple',   ico: '🍁', name: '红枫树',   cost: 50 },
+      { id: 'sunflw',  ico: '🌻', name: '向日葵',   cost: 50 },
+      { id: 'xmas',    ico: '🎄', name: '圣诞松',   cost: 60 },
+      { id: 'star',    ico: '✨', name: '星空魔树', cost: 80 }
+    ];
+    const POMO_PRESETS = [
+      { id: 'g12', label: '🌱 1–2年级 · 15分钟', sec: 15 * 60, isReal: true,  note: '低年级黄金专注长度，种下一棵小树并开启 20-20-20 护眼远眺！' },
+      { id: 'g34', label: '🌳 3–4年级 · 20分钟', sec: 20 * 60, isReal: true,  note: '中年级爬坡节奏，刚好种 1 棵树 + 完成 1 个微课与错题回炉！' },
+      { id: 'g56', label: '🚀 5–6年级 · 25分钟', sec: 25 * 60, isReal: true,  note: '标准高年级番茄工作法，攻克整块阅读/方程/作文！' },
+      { id: 'eye', label: '👁️ 护眼远眺操 · 5分钟', sec: 5 * 60, isReal: false, note: '20-20-20 护眼放松，远眺 6 米外绿植缓慢眨眼。' },
+      { id: 'demo', label: '⚡ 30秒快速体验', sec: 30, isReal: false, note: '体验小树生长与完成音效（体验模式不计入正式番茄统计）。' }
+    ];
+    const FEYNMAN_SAMPLES = [
+      { grade: '一年级', subject: '数学', topic: '凑十法怎么秒算 8 + 7？' },
+      { grade: '二年级', subject: '数学', topic: '为什么断尺量铅笔要用终点减起点？' },
+      { grade: '三年级', subject: '语文', topic: '比喻句和拟人句到底怎么一眼分清？' },
+      { grade: '四年级', subject: '数学', topic: '乘法分配律怎么巧算 48×73 + 48×27？' },
+      { grade: '五年级', subject: '英语', topic: '为什么「明天有音乐会」要写 There will be 而不是 have？' },
+      { grade: '六年级', subject: '数学', topic: '商品先涨价 10% 再降价 10%，为什么变便宜了？' }
+    ];
+    const ORAL_AUDIENCES = ['👨‍👩‍👧 爸爸妈妈', '🧸 毛绒玩偶', '🪞 镜子里的自己', '🐶 家里小宠物'];
+    const ORAL_STEPS = [
+      { id: 's1', text: '我用自己的大白话把题目/知识点讲了一遍（不照着念）' },
+      { id: 's2', text: '我举了一个生活中的小例子，或者画了小图帮助听懂' },
+      { id: 's3', text: '听众听懂点点头啦（或自己复述 1 句避坑口诀）' }
+    ];
+    const HABITS = [
+      { id: 'h1', band: '每日启动', text: '开始学习前清空桌面，只留当前学科用品与水杯' },
+      { id: 'h2', band: '每日启动', text: '按年级开 15/20/25 分钟专注森林种树，结束立刻远眺护眼' },
+      { id: 'h3', band: '英语方法', text: '每天 10 分钟磨耳朵 + 用「自动报听写机」核对核心词' },
+      { id: 'h4', band: '语文方法', text: '阅读先圈画原文依据再答题，古诗先讲画面意思再飞花令' },
+      { id: 'h5', band: '数学方法', text: '难题先画线段图/玩可视化教具，写完必做单位与验算双检查' },
+      { id: 'h6', band: '编程思维', text: '先用中文说清步骤和循环规律，再动手写代码单步调试' },
+      { id: 'h7', band: '错题闭环', text: '当天错题不抄题海，用 FSRS 闪卡主动回忆直到秒懂' },
+      { id: 'h8', band: '错题闭环', text: '按艾宾浩斯节奏在 1/2/4/7/15 天复盘到期计划' },
+      { id: 'h9', band: '费曼输出', text: '每天挑 1 道难题当小老师讲给爸妈或玩偶听' },
+      { id: 'h10', band: '费曼输出', text: '讲完总结 1 句避坑口诀记进荣誉墙' },
+      { id: 'h11', band: '作息护眼', text: '严格执行 20-20-20 护眼法，保持一拳一尺一寸坐姿' },
+      { id: 'h12', band: '作息护眼', text: '睡前 15 分钟复盘今日 3 个收获，早睡养脑！' }
+    ];
+
+    function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function localTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function isValidYmd(s) {
+      if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+      const [y, m, day] = s.split('-').map(Number);
+      if (y < 1970 || y > 2100 || m < 1 || m > 12 || day < 1 || day > 31) return false;
+      const d = new Date(Date.UTC(y, m - 1, day));
+      return d.getUTCFullYear() === y && d.getUTCMonth() === m - 1 && d.getUTCDate() === day;
+    }
+    function addDaysLocal(ymd, days) {
+      const safe = isValidYmd(ymd) ? ymd : localTodayStr();
+      const [y, m, day] = safe.split('-').map(Number);
+      const d = new Date(Date.UTC(y, m - 1, day + days));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function showToast(msg) {
+      const old = document.querySelector('.toast'); if (old) old.remove();
+      const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2700);
+    }
+
+    // Shared Coins bridge with Portal
+    function getPortalCoins() {
+      try {
+        const d = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+        if (!isPlainObj(d)) return 0;
+        return Number.isFinite(Number(d.coins)) ? Math.max(0, Math.floor(Number(d.coins))) : 0;
+      } catch (_) { return 0; }
+    }
+    function spendPortalCoins(cost) {
+      if (!Number.isFinite(cost) || cost < 0) return false;
+      try {
+        const d = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+        if (!isPlainObj(d)) return false;
+        const cur = Number.isFinite(Number(d.coins)) ? Math.floor(Number(d.coins)) : 0;
+        if (cur < cost) return false;
+        d.coins = cur - Math.floor(cost);
+        localStorage.setItem(DAILY_KEY, JSON.stringify(d));
+        return true;
+      } catch (_) { return false; }
+    }
+    function touchLastPlayed() {
+      try { localStorage.setItem(SHARED_LAST_KEY, JSON.stringify({ id: 'methods', ts: Date.now() })); } catch (_) {}
+    }
+    function recordHistory(deltaFocusMin, deltaActivity) {
+      try {
+        const today = localTodayStr();
+        let h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+        if (!isPlainObj(h)) h = {};
+        if (!isPlainObj(h[today])) h[today] = { focusMin: 0, acts: 0 };
+        h[today].focusMin = (Number(h[today].focusMin) || 0) + (deltaFocusMin || 0);
+        h[today].acts = (Number(h[today].acts) || 0) + (deltaActivity || 0);
+        // Keep compact 180-day history (not 7-day!)
+        const cut = addDaysLocal(today, -180);
+        Object.keys(h).forEach(k => { if (!isValidYmd(k) || k < cut) delete h[k]; });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+      } catch (_) {}
+    }
+    function readHistory() {
+      try { const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return isPlainObj(h) ? h : {}; } catch (_) { return {}; }
+    }
+
+    function readSharedEyeCare(fb) {
+      try { const v = localStorage.getItem(SHARED_EYE_KEY); if (v === '1') return true; if (v === '0') return false; } catch (_) {}
+      return !!fb;
+    }
+    function writeSharedEyeCare(val) { try { localStorage.setItem(SHARED_EYE_KEY, val ? '1' : '0'); } catch (_) {} }
+
+    function normalizePlan(p) {
+      if (!isPlainObj(p)) return null;
+      const checks = Array.isArray(p.checks) ? p.checks.slice(0, 5).map(Boolean) : [false,false,false,false,false];
+      while (checks.length < 5) checks.push(false);
+      const rewarded = Array.isArray(p.rewarded) ? p.rewarded.slice(0, 5).map(Boolean) : checks.slice();
+      while (rewarded.length < 5) rewarded.push(false);
+      return {
+        id: String(p.id || ('srs_' + Math.random().toString(36).slice(2, 8))),
+        subject: String(p.subject || '综合'),
+        topic: String(p.topic || '未命名知识点'),
+        startDate: isValidYmd(p.startDate) ? p.startDate : localTodayStr(),
+        checks, rewarded,
+        sourceKey: typeof p.sourceKey === 'string' ? p.sourceKey : '',
+        href: (typeof p.href === 'string' && /^\/[a-z0-9/_=?&.-]*$/i.test(p.href) && !p.href.startsWith('//')) ? p.href : ''
+      };
+    }
+
+    function normalizeFsrsCard(c) {
+      if (!isPlainObj(c)) return null;
+      const stab = Number(c.stability);
+      const diff = Number(c.difficulty);
+      const reps = Number(c.reps);
+      return {
+        id: String(c.id || ('fc_' + Math.random().toString(36).slice(2, 8))),
+        subject: String(c.subject || '综合').slice(0, 30),
+        front: String(c.front || '').slice(0, 300),
+        back: String(c.back || '').slice(0, 400),
+        href: (typeof c.href === 'string' && /^\/[a-z0-9/_=?&.-]*$/i.test(c.href) && !c.href.startsWith('//')) ? c.href : '',
+        stability: Number.isFinite(stab) && stab > 0 ? Math.min(365, Math.max(1, +stab.toFixed(2))) : 1,
+        difficulty: Number.isFinite(diff) ? +Math.min(10, Math.max(1, diff)).toFixed(2) : 5,
+        reps: Number.isFinite(reps) ? Math.max(0, Math.floor(reps)) : 0,
+        dueDate: isValidYmd(c.dueDate) ? c.dueDate : localTodayStr()
+      };
+    }
+
+    function defaultStore() {
+      return {
+        pomosDone: 0, focusMinutes: 0, eyeBreaksDone: 0, xp: 0, lastActivityDate: '',
+        unlockedTrees: ['pine'], activeTree: 'pine', forestLog: [],
+        fsrsCards: [
+          { id: 'fc_demo_1', subject: '英语', front: '表示“下周五将会有一场音乐会”，用 There will be 还是 There will have？', back: '必须用 There will be（或 There is going to be），绝不能用 have！', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() },
+          { id: 'fc_demo_2', subject: '数学', front: '一件商品先涨价 10% 再降价 10%，现价和原价相比怎么变？', back: '变便宜了！因为第二次单位“1”变大（1.1×0.9=0.99），现价是原价的 99%。', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() }
+        ],
+        srsPlans: [{
+          id: 'starter_1', subject: '英语', topic: '示例：五上 Unit 1–2 重点单词与将来时',
+          startDate: localTodayStr(), checks: [false,false,false,false,false], rewarded: [false,false,false,false,false],
+          sourceKey: 'starter_1', href: '/english5a/'
+        }],
+        feynmanLogs: [], habitChecksByDate: {}, eyeCare: false
+      };
+    }
+
+    function loadStore() {
+      const def = defaultStore();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { def.eyeCare = readSharedEyeCare(false); return def; }
+        const p = JSON.parse(raw);
+        if (!isPlainObj(p)) { def.eyeCare = readSharedEyeCare(false); return def; }
+        const cut = addDaysLocal(localTodayStr(), -180);
+        const hMap = {};
+        if (isPlainObj(p.habitChecksByDate)) {
+          Object.entries(p.habitChecksByDate).forEach(([k, v]) => { if (isValidYmd(k) && k >= cut && isPlainObj(v)) hMap[k] = v; });
+        }
+        const validTreeIds = new Set(TREE_SPECIES.map(t => t.id));
+        const unlocked = Array.isArray(p.unlockedTrees) ? p.unlockedTrees.filter(id => typeof id === 'string' && validTreeIds.has(id)) : [];
+        if (!unlocked.includes('pine')) unlocked.unshift('pine');
+        const activeTree = (typeof p.activeTree === 'string' && unlocked.includes(p.activeTree)) ? p.activeTree : 'pine';
+        const cleanForest = Array.isArray(p.forestLog) ? p.forestLog.filter(isPlainObj).slice(0, 60).map(t => ({
+          id: String(t.id || ('tr_' + Math.random().toString(36).slice(2, 8))),
+          date: isValidYmd(t.date) ? t.date : '',
+          min: Number.isFinite(Number(t.min)) ? Math.max(0, Math.floor(Number(t.min))) : 0,
+          ico: String(t.ico || '🌲').slice(0, 4),
+          name: String(t.name || '树苗').slice(0, 20),
+          subj: String(t.subj || '专注').slice(0, 20),
+          alive: !!t.alive
+        })) : [];
+        return {
+          pomosDone: Number.isFinite(Number(p.pomosDone)) ? Math.max(0, Math.floor(Number(p.pomosDone))) : 0,
+          focusMinutes: Number.isFinite(Number(p.focusMinutes)) ? Math.max(0, Math.floor(Number(p.focusMinutes))) : 0,
+          eyeBreaksDone: Number.isFinite(Number(p.eyeBreaksDone)) ? Math.max(0, Math.floor(Number(p.eyeBreaksDone))) : 0,
+          xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0,
+          lastActivityDate: isValidYmd(p.lastActivityDate) ? p.lastActivityDate : '',
+          unlockedTrees: unlocked,
+          activeTree,
+          forestLog: cleanForest,
+          fsrsCards: Array.isArray(p.fsrsCards) ? p.fsrsCards.map(normalizeFsrsCard).filter(Boolean) : def.fsrsCards,
+          srsPlans: Array.isArray(p.srsPlans) ? p.srsPlans.map(normalizePlan).filter(Boolean) : def.srsPlans,
+          feynmanLogs: Array.isArray(p.feynmanLogs) ? p.feynmanLogs.filter(isPlainObj) : [],
+          habitChecksByDate: hMap,
+          eyeCare: readSharedEyeCare(p.eyeCare)
+        };
+      } catch (_) { def.eyeCare = readSharedEyeCare(false); return def; }
+    }
+
+    const store = loadStore();
+    function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {} }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramTab = params.get('tab');
+    const paramMin = parseInt(params.get('min'), 10);
+    const paramG = parseInt(params.get('g'), 10);
+    const paramS = params.get('s');
+    const paramTopic = params.get('topic') || '';
+    const GRADE_NAMES = ['', '一年级', '二年级', '三年级', '四年级', '五年级', '六年级'];
+    const SUBJ_MAP = { chinese: '语文', math: '数学', english: '英语', coding: '编程' };
+
+    let initialPreset = POMO_PRESETS[1];
+    if (paramMin === 15) initialPreset = POMO_PRESETS[0];
+    else if (paramMin === 20) initialPreset = POMO_PRESETS[1];
+    else if (paramMin === 25) initialPreset = POMO_PRESETS[2];
+
+    const ui = {
+      tab: ['pomo', 'srs', 'feynman', 'roadmap'].includes(paramTab) ? paramTab : 'pomo',
+      presetId: initialPreset.id, totalSec: initialPreset.sec, remainSec: initialPreset.sec, endAt: 0,
+      focusSubj: '数学', running: false, timerHandle: null,
+      showEyeBreakPrompt: false, eye20Sec: 20, eye20Running: false, eye20Handle: null, noiseOn: false,
+      fsrsFlipped: false, fsrsFrontIn: '', fsrsBackIn: '', fsrsSubjIn: '语文', showAllCards: false,
+      oralMode: (paramG === 1 || paramG === 2), oralAudience: ORAL_AUDIENCES[0], oralChecks: {},
+      oralSec: 30, oralRunning: false, oralHandle: null,
+      feynmanForm: { grade: (paramG >= 1 && paramG <= 6) ? GRADE_NAMES[paramG] : '五年级', subject: Object.prototype.hasOwnProperty.call(SUBJ_MAP, paramS) ? SUBJ_MAP[paramS] : '英语', topic: paramTopic.slice(0, 60), explain: '', gap: '', mnemonic: '' },
+      srsForm: { subject: '数学', topic: '', startDate: localTodayStr() }
+    };
+
+    function syncEyeLive() {
+      store.eyeCare = readSharedEyeCare(store.eyeCare);
+      document.body.classList.toggle('eye-care', !!store.eyeCare);
+      const btn = document.getElementById('btn-eye');
+      if (btn) { btn.setAttribute('aria-pressed', String(!!store.eyeCare)); btn.textContent = store.eyeCare ? '☀️ 切回晴空亮白' : '🌿 开启护眼暖纸模式'; }
+    }
+    window.addEventListener('storage', e => { if (!e || e.key === SHARED_EYE_KEY) syncEyeLive(); });
+    window.addEventListener('pageshow', syncEyeLive);
+    window.addEventListener('studyhub-eye-change', syncEyeLive);
+
+    // Web Audio
+    let audioCtx = null, noiseNode = null, noiseFilter = null, noiseGain = null;
+    function ensureAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playChime() {
+      try {
+        const ctx = ensureAudioCtx(); if (!ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + idx * 0.13;
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.36);
+        });
+      } catch (_) {}
+    }
+    function stopNoise() {
+      ui.noiseOn = false;
+      if (noiseNode) { try { noiseNode.stop(); } catch (_) {} try { noiseNode.disconnect(); } catch (_) {} noiseNode = null; }
+      if (noiseFilter) { try { noiseFilter.disconnect(); } catch (_) {} noiseFilter = null; }
+      if (noiseGain) { try { noiseGain.disconnect(); } catch (_) {} noiseGain = null; }
+    }
+    function toggleNoise() {
+      if (ui.noiseOn) { stopNoise(); showToast('🔇 已关闭森林微雨白噪音'); render(); return; }
+      try {
+        const ctx = ensureAudioCtx(); if (!ctx) return;
+        stopNoise();
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < data.length; i++) { const w = Math.random() * 2 - 1; data[i] = ((last + 0.02 * w) / 1.02) * 1.8; last = data[i]; }
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 520;
+        const gain = ctx.createGain(); gain.gain.value = 0.08;
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start();
+        noiseNode = src; noiseFilter = filter; noiseGain = gain; ui.noiseOn = true;
+        showToast('🌧️ 已开启轻柔森林微雨白噪音！'); render();
+      } catch (_) { stopNoise(); }
+    }
+
+    function clearPomoTimer() { if (ui.timerHandle !== null) { clearInterval(ui.timerHandle); ui.timerHandle = null; } ui.running = false; }
+    function clearEye20Timer() { if (ui.eye20Handle !== null) { clearInterval(ui.eye20Handle); ui.eye20Handle = null; } ui.eye20Running = false; }
+    function clearOralTimer() { if (ui.oralHandle !== null) { clearInterval(ui.oralHandle); ui.oralHandle = null; } ui.oralRunning = false; }
+    function cleanupAll() {
+      clearPomoTimer(); clearEye20Timer(); clearOralTimer(); stopNoise();
+      try { if (audioCtx && audioCtx.state !== 'closed') audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    }
+    window.addEventListener('beforeunload', cleanupAll);
+    window.addEventListener('pagehide', cleanupAll);
+
+    function formatMMSS(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+
+    function treeStageIcon(pct) {
+      const sp = TREE_SPECIES.find(t => t.id === store.activeTree) || TREE_SPECIES[0];
+      if (pct >= 0.85) return sp.ico;
+      if (pct >= 0.5) return '🌿';
+      if (pct >= 0.2) return '🌱';
+      return '🌰';
+    }
+
+    function updateTimerDomOnly() {
+      const txt = formatMMSS(ui.remainSec);
+      const timeEl = document.getElementById('pomo-time-val');
+      const miniEl = document.getElementById('mini-pomo-time');
+      const ringEl = document.getElementById('pomo-ring-fg');
+      const treeEl = document.getElementById('pomo-tree-ico');
+      const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
+      if (timeEl) timeEl.textContent = txt;
+      if (miniEl) miniEl.textContent = txt;
+      if (treeEl) treeEl.textContent = treeStageIcon(pct);
+      if (ringEl) {
+        const circ = 2 * Math.PI * 106;
+        ringEl.setAttribute('stroke-dashoffset', String(circ * (1 - pct)));
+      }
+    }
+
+    function abandonIfElapsed() {
+      const preset = POMO_PRESETS.find(x => x.id === ui.presetId);
+      const elapsedPct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
+      if (preset && preset.isReal && elapsedPct >= 0.2 && ui.remainSec > 0) {
+        store.forestLog.unshift({ id: 'dead_' + Date.now(), date: localTodayStr(), min: Math.max(1, Math.round((ui.totalSec - ui.remainSec) / 60)), ico: '🪵', name: '枯枝', subj: ui.focusSubj, alive: false });
+        store.forestLog = store.forestLog.slice(0, 60);
+        saveStore();
+        showToast('🪵 中途放弃留下了一根小枯枝，下次一定要坚持到小树长大哦！');
+      }
+      clearPomoTimer(); clearEye20Timer(); stopNoise();
+      ui.showEyeBreakPrompt = false;
+    }
+
+    function startPomo() {
+      if (ui.running) return;
+      ui.showEyeBreakPrompt = false; clearEye20Timer();
+      if (ui.remainSec <= 0) ui.remainSec = ui.totalSec;
+      ui.endAt = Date.now() + ui.remainSec * 1000;
+      ui.running = true;
+      ui.timerHandle = setInterval(() => {
+        ui.remainSec = Math.max(0, Math.ceil((ui.endAt - Date.now()) / 1000));
+        updateTimerDomOnly();
+        if (ui.remainSec <= 0) {
+          clearPomoTimer(); stopNoise(); playChime();
+          const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[0];
+          const sp = TREE_SPECIES.find(t => t.id === store.activeTree) || TREE_SPECIES[0];
+          if (preset.isReal) {
+            const mins = Math.round(preset.sec / 60);
+            store.pomosDone += 1; store.focusMinutes += mins; store.xp += 25;
+            store.lastActivityDate = localTodayStr();
+            store.forestLog.unshift({ id: 'tr_' + Date.now(), date: localTodayStr(), min: mins, ico: sp.ico, name: sp.name, subj: ui.focusSubj, alive: true });
+            store.forestLog = store.forestLog.slice(0, 60);
+            recordHistory(mins, 1);
+            touchLastPlayed();
+            ui.showEyeBreakPrompt = true; ui.eye20Sec = 20;
+            saveStore();
+            showToast(`🌳 成功种下 1 棵「${sp.name}」！+25 XP！快开启 20 秒护眼远眺！`);
+          } else if (preset.id === 'eye') {
+            store.eyeBreaksDone += 1; store.xp += 5; store.lastActivityDate = localTodayStr();
+            saveStore(); showToast('👁️ 5 分钟护眼放松完成！+5 XP！');
+          } else {
+            showToast('⚡ 30 秒种树体验完成！正式学习请选择 15/20/25 分钟番茄钟哦！');
+          }
+          render();
+        }
+      }, 500);
+      render();
+    }
+
+    // FSRS-inspired DSR single-card scheduler (strictly bounded 1..365 days, zero overflow)
+    function rateFsrsCard(cardId, grade) {
+      const card = store.fsrsCards.find(c => c.id === cardId);
+      if (!card) return;
+      let nextDays = 1;
+      if (grade === 1) {
+        card.stability = Math.min(365, Math.max(1, +(card.stability * 0.45).toFixed(2)));
+        card.difficulty = +Math.min(10, card.difficulty + 1.2).toFixed(2);
+        nextDays = 1;
+      } else if (grade === 2) {
+        card.stability = Math.min(365, Math.max(1, +(card.stability * 0.85).toFixed(2)));
+        card.difficulty = +Math.min(10, card.difficulty + 0.35).toFixed(2);
+        nextDays = Math.max(1, Math.min(3, Math.round(card.stability)));
+      } else if (grade === 3) {
+        card.stability = Math.min(365, Math.max(2, +(card.stability * (2.2 - card.difficulty * 0.08)).toFixed(2)));
+        card.difficulty = +Math.max(1, card.difficulty - 0.3).toFixed(2);
+        nextDays = Math.min(365, Math.max(2, Math.round(card.stability)));
+      } else {
+        card.stability = Math.min(365, Math.max(4, +(card.stability * (2.9 - card.difficulty * 0.06)).toFixed(2)));
+        card.difficulty = +Math.max(1, card.difficulty - 0.8).toFixed(2);
+        nextDays = Math.min(365, Math.max(4, Math.round(card.stability)));
+      }
+      card.reps += 1;
+      card.dueDate = addDaysLocal(localTodayStr(), nextDays);
+      store.xp += 10;
+      store.lastActivityDate = localTodayStr();
+      recordHistory(0, 1);
+      touchLastPlayed();
+      ui.fsrsFlipped = false;
+      saveStore();
+      showToast(`🧠 FSRS 算法已排期：下次复习在 ${nextDays} 天后（${card.dueDate.slice(5)}）！+10 XP`);
+      render();
+    }
+
+    function syncGradesWrongIntoFsrs(silent) {
+      let added = 0;
+      try {
+        const raw = localStorage.getItem(GRADES_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (isPlainObj(d) && isPlainObj(d.wrongBank)) {
+            Object.entries(d.wrongBank).forEach(([qid, info]) => {
+              const cid = 'g16_' + qid;
+              if (store.fsrsCards.some(c => c.id === cid)) return;
+              const safeInfo = isPlainObj(info) ? info : {};
+              const title = safeInfo.title ? String(safeInfo.title) : qid;
+              const gr = safeInfo.grade ? `${safeInfo.grade}年级错题` : '错题回忆';
+              store.fsrsCards.unshift({
+                id: cid, subject: gr,
+                front: `【错题回忆】${title} —— 先在脑中说出解题关键与正确答案！`,
+                back: '回到 1–6 年级错题回炉专场实战验证修复，答对可拿双倍 +20 XP！',
+                href: '/grades/?mode=wrong',
+                stability: 1, difficulty: 6, reps: 0, dueDate: localTodayStr()
+              });
+              added++;
+            });
+          }
+        }
+      } catch (_) {}
+      if (added > 0) {
+        ui.fsrsFlipped = false;
+        saveStore();
+        if (!silent) { showToast(`✨ 已把 ${added} 道错题拆成单卡加入 FSRS 主动回忆队列！`); render(); }
+      } else if (!silent) {
+        showToast('当前错题都已在 FSRS 闪卡队列中啦，也可以在下方自定义添加新闪卡！');
+      }
+    }
+
+    function readImportCandidates() {
+      const items = [];
+      try {
+        const raw = localStorage.getItem(GRADES_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (isPlainObj(d)) {
+            const wb = isPlainObj(d.wrongBank) ? Object.entries(d.wrongBank) : [];
+            if (wb.length > 0) {
+              const titles = wb.slice(0, 3).map(([id, v]) => (isPlainObj(v) && v.title) ? v.title : id).join('；');
+              items.push({ sourceKey: `g16_wrong_${wb.map(([id]) => id).sort().join(',')}`, subject: '1–6年级错题', label: `1–6 年级错题本 (${wb.length} 题)`, topic: `1–6年级错题回炉：${titles}`, href: '/grades/?mode=wrong' });
+            }
+            const rm = isPlainObj(d.reviewMarks) ? Object.entries(d.reviewMarks) : [];
+            if (rm.length > 0) {
+              const titles = rm.slice(0, 3).map(([id, v]) => (isPlainObj(v) && v.title) ? v.title : id).join('；');
+              items.push({ sourceKey: `g16_review_${rm.map(([id]) => id).sort().join(',')}`, subject: '1–6年级易错标记', label: `1–6 年级待复习标记 (${rm.length} 题)`, topic: `1–6年级重点复盘：${titles}`, href: '/grades/?mode=review' });
+            }
+          }
+        }
+      } catch (_) {}
+      EXTRA_WRONG_APPS.forEach(app => {
+        try {
+          const d = JSON.parse(localStorage.getItem(app.key) || 'null');
+          const cnt = isPlainObj(d) && isPlainObj(d.wrongBank) ? Object.keys(d.wrongBank).length : 0;
+          if (cnt > 0) items.push({ sourceKey: `${app.key}_wrong_${cnt}`, subject: app.label.slice(0, 4), label: `${app.label} 错题 (${cnt} 题)`, topic: `${app.label} 错题本复盘（${cnt} 道）`, href: app.href });
+        } catch (_) {}
+      });
+      return items;
+    }
+
+    function countDueSrs() {
+      const today = localTodayStr();
+      let due = store.fsrsCards.filter(c => c.dueDate <= today).length;
+      store.srsPlans.forEach(plan => {
+        SRS_OFFSETS.forEach((off, idx) => {
+          if (!plan.checks[idx] && addDaysLocal(plan.startDate, off.days) <= today) due += 1;
+        });
+      });
+      return due;
+    }
+
+    function renderPomoTab() {
+      const preset = POMO_PRESETS.find(p => p.id === ui.presetId) || POMO_PRESETS[0];
+      const circ = 2 * Math.PI * 106;
+      const pct = ui.totalSec > 0 ? (ui.totalSec - ui.remainSec) / ui.totalSec : 0;
+      const isPausedMid = !ui.running && ui.remainSec < ui.totalSec && ui.remainSec > 0;
+      const coins = getPortalCoins();
+
+      return `
+        <div class="grid-2">
+          <section class="card">
+            <h2>🌲 Forest 专注森林 &amp; 分龄番茄钟</h2>
+            <p class="card-sub">专注种树不走神：倒计时同步生长 4 阶段小树，提前放弃会留下枯枝哦！可用首页金币解锁稀有树种！</p>
+            <div class="chip-row">
+              ${POMO_PRESETS.map(p => `<button type="button" class="chip ${ui.presetId === p.id ? 'active' : ''}" aria-pressed="${ui.presetId === p.id}" data-preset="${p.id}">${esc(p.label)}</button>`).join('')}
+            </div>
+            <div class="chip-row">
+              <span style="font-size:13px;font-weight:900;align-self:center;color:var(--sub);">专注学科：</span>
+              ${['语文','数学','英语','编程','综合'].map(s => `<button type="button" class="chip ${ui.focusSubj === s ? 'active' : ''}" data-fsubj="${s}">${s}</button>`).join('')}
+            </div>
+
+            <div class="pomo-stage">
+              <div class="ring-box">
+                <svg class="ring-svg" viewBox="0 0 244 244" aria-label="番茄钟进度环">
+                  <circle cx="122" cy="122" r="106" fill="none" stroke="#E2E8F0" stroke-width="14"></circle>
+                  <circle id="pomo-ring-fg" cx="122" cy="122" r="106" fill="none" stroke="#0F766E" stroke-width="14" stroke-linecap="round"
+                    stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${(circ * (1 - pct)).toFixed(2)}"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div id="pomo-tree-ico" style="font-size:48px;line-height:1;margin-bottom:4px;">${treeStageIcon(pct)}</div>
+                  <div class="pomo-time" id="pomo-time-val">${formatMMSS(ui.remainSec)}</div>
+                  <div class="pomo-label">${ui.running ? '🌱 小树正在茁壮成长...' : (isPausedMid ? '⏸ 已暂停' : '🌰 选棵树种起跑吧')}</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                ${ui.running
+                  ? `<button type="button" class="btn amber" id="btn-pomo-pause">⏸ 暂停</button>`
+                  : `<button type="button" class="btn" id="btn-pomo-start">${isPausedMid ? '▶ 继续专注' : '▶ 开始种树专注'}</button>`}
+                <button type="button" class="btn ghost" id="btn-pomo-reset">↺ 重置</button>
+                <button type="button" class="btn ${ui.noiseOn ? 'blue' : 'ghost'}" aria-pressed="${ui.noiseOn}" id="btn-pomo-noise">${ui.noiseOn ? '🌧️ 森林微雨：开' : '🎧 专注微雨声'}</button>
+              </div>
+
+              ${ui.showEyeBreakPrompt ? `
+                <div class="eye-break-prompt">
+                  <div style="font-size:16px;font-weight:900;margin-bottom:6px;">🌿 树苗种成啦！立刻保护明亮双眼</div>
+                  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                    ${ui.eye20Running
+                      ? `<span class="btn sm blue">👁️ 远眺倒计时 <strong id="eye20-sec">${ui.eye20Sec}</strong> 秒...</span>`
+                      : `<button type="button" class="btn sm" id="btn-start-eye20">👁️ 开启 20 秒远眺倒计时 (+5 XP)</button>`}
+                    <button type="button" class="btn sm amber" id="btn-switch-eye5">切到 5 分钟护眼操</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>🌳 我的专注森林图鉴 &amp; 树种商店（可用金币：🪙 ${coins}）</h2>
+            <p class="card-sub">${esc(preset.note)}</p>
+            <div class="chip-row">
+              ${TREE_SPECIES.map(sp => {
+                const owned = store.unlockedTrees.includes(sp.id);
+                const act = store.activeTree === sp.id;
+                return `<button type="button" class="chip ${act ? 'active' : ''}" data-tree="${sp.id}">${sp.ico} ${sp.name}${owned ? (act ? ' ✓' : '') : ` (🪙${sp.cost})`}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="forest-grid" style="margin-bottom:14px;">
+              ${store.forestLog.length === 0 ? `<div style="grid-column:1/-1;text-align:center;align-self:center;font-weight:800;color:#065F46;">🌱 完成你的第一颗正式番茄钟，种下第一棵专属大树吧！</div>` : store.forestLog.slice(0, 12).map(t => `
+                <div class="tree-slot ${t.alive ? '' : 'dead'}">
+                  <div style="font-size:28px;line-height:1.1;">${t.alive ? esc(t.ico) : '🪵'}</div>
+                  <div>${esc(t.subj || '专注')} ${Math.floor(Number(t.min) || 0)}m</div>
+                  <div style="font-size:10.5px;opacity:0.8;">${esc(String(t.date || '').slice(5))}</div>
+                </div>
+              `).join('')}
+            </div>
+            ${store.forestLog.length > 12 ? `<div style="font-size:12.5px;color:var(--sub);font-weight:800;margin-bottom:10px;">🌳 森林总记录：共 ${store.forestLog.length} 株（上方展示最近 12 株）</div>` : ''}
+
+            <div class="eyecare-box">
+              <strong>🌿 20-20-20 护眼 3 步操：</strong>每轮结束望向 6 米外远处 20 秒 + 缓慢眨眼 10 次 + 喝温水！<br/>
+              🏆 累计正式番茄 <b>${store.pomosDone}</b> 棵 · 高质量专注 <b>${store.focusMinutes}</b> 分钟 · 护眼打卡 <b>${store.eyeBreaksDone}</b> 次！
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSrsTab() {
+      const today = localTodayStr();
+      const dueCards = store.fsrsCards.filter(c => c.dueDate <= today);
+      const curCard = dueCards[0] || null;
+      const candidates = readImportCandidates();
+
+      return `
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 style="margin:0;">🃏 Anki / FSRS 单卡主动回忆队列（今日到期 ${dueCards.length} 张 / 共 ${store.fsrsCards.length} 张）</h2>
+            <button type="button" class="btn sm amber" id="btn-sync-fsrs">🔗 从错题本一键拆入闪卡</button>
+          </div>
+          <p class="card-sub">比固定日程更聪明！每道错题独立成卡：先在脑中回想 → 翻看答案 → 按掌握度自评，FSRS 算法自动加密难题、放宽秒懂题！</p>
+
+          ${curCard ? `
+            <div class="fsrs-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span style="font-size:12.5px;font-weight:900;color:#0369A1;">[${esc(curCard.subject)}] · 已复习 ${curCard.reps} 次 · 记忆稳定度 ${curCard.stability} 天</span>
+                <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(curCard.id)}" aria-label="删除当前闪卡">🗑️</button>
+              </div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:14px;">${esc(curCard.front)}</div>
+              ${!ui.fsrsFlipped ? `
+                <button type="button" class="btn blue" id="btn-fsrs-flip">👁️ 我想好了，翻看答案！</button>
+              ` : `
+                <div style="padding:12px 15px;border-radius:14px;background:#DCFCE7;border:1.5px solid #047857;color:#064E3B;font-size:15.5px;font-weight:800;margin-bottom:10px;">
+                  <div>💡 参考解析：${esc(curCard.back)}</div>
+                  ${curCard.href ? `<div style="margin-top:8px;"><a class="btn sm blue" href="${esc(curCard.href)}">🎯 去错题本实战修复 →</a></div>` : ''}
+                </div>
+                <div style="font-size:13px;font-weight:900;color:var(--sub);">刚才你想起来了吗？如实自评（FSRS 自动排期）：</div>
+                <div class="fsrs-btns">
+                  <button type="button" class="btn rose" data-frate="1">😵 忘了 (1天后)</button>
+                  <button type="button" class="btn amber" data-frate="2">🤔 模糊 (加密)</button>
+                  <button type="button" class="btn" data-frate="3">🙂 稳了 (延长)</button>
+                  <button type="button" class="btn blue" data-frate="4">⚡ 秒懂 (长间隔)</button>
+                </div>
+              `}
+            </div>
+          ` : `
+            <div style="text-align:center;padding:20px;border-radius:18px;background:#ECFDF5;border:2px solid #047857;color:#064E3B;font-weight:900;margin-bottom:14px;">
+              🎉 太赞了！今日到期的 FSRS 主动回忆闪卡全部清空！
+            </div>
+          `}
+
+          <div class="grid-3" style="align-items:end;margin-top:8px;">
+            <div class="field" style="margin:0;"><label for="fc-subj">学科分类</label><select id="fc-subj" class="sel">${['语文','数学','英语','编程','自建闪卡'].map(s => `<option value="${s}" ${ui.fsrsSubjIn === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div class="field" style="margin:0;"><label for="fc-front">自建闪卡 · 正面问题</label><input id="fc-front" class="inp" type="text" placeholder="如：三角形面积公式反求高要先做什么？" value="${esc(ui.fsrsFrontIn)}" /></div>
+            <div class="field" style="margin:0;"><label for="fc-back">自建闪卡 · 背面答案</label><input id="fc-back" class="inp" type="text" placeholder="如：先乘 2 再除以底（h = 2S ÷ a）" value="${esc(ui.fsrsBackIn)}" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn blue" id="btn-add-fc">➕ 加入 FSRS 闪卡</button>
+            <button type="button" class="btn sm ghost" id="btn-toggle-fclist">${ui.showAllCards ? '收起全部闪卡清单 ▲' : `🗂️ 管理全部闪卡 (${store.fsrsCards.length}张) ▼`}</button>
+          </div>
+          ${ui.showAllCards ? `
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+              ${store.fsrsCards.length === 0 ? '<div style="color:var(--sub);font-weight:700;">暂无闪卡</div>' : store.fsrsCards.map(c => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);">
+                  <div style="min-width:0;flex:1;">
+                    <span style="font-size:12px;font-weight:900;color:#0369A1;">[${esc(c.subject)}]</span>
+                    <strong style="font-size:13.5px;">${esc(c.front)}</strong>
+                    <div style="font-size:12px;color:var(--sub);">下次到期：${esc(c.dueDate)} · 已复习 ${c.reps} 次</div>
+                  </div>
+                  <button type="button" class="btn sm ghost icon-only" data-del-fc="${esc(c.id)}" aria-label="删除闪卡">🗑️</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+
+        <section class="card">
+          <h2>📅 艾宾浩斯 1-2-4-7-15 天章节日程看板（共 ${store.srsPlans.length} 项）</h2>
+          ${candidates.length > 0 ? `
+            <div style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <strong style="font-size:13.5px;color:#78350F;">🔗 全站待复习一键导入：</strong>
+              ${candidates.map((c, ci) => {
+                const exists = store.srsPlans.some(p => p.sourceKey && p.sourceKey === c.sourceKey);
+                return `<button type="button" class="btn sm ${exists ? 'ghost' : 'amber'}" data-import-cand="${ci}" ${exists ? 'disabled' : ''}>${exists ? '✅ 已导入：' : '✨ '}${esc(c.label)}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <div class="grid-3" style="align-items:end;margin-bottom:14px;">
+            <div class="field" style="margin:0;"><label for="srs-subj">学科</label><select id="srs-subj" class="sel">${['语文','数学','英语','编程','全科综合'].map(s => `<option value="${s}" ${ui.srsForm.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div class="field" style="margin:0;"><label for="srs-topic">学习主题</label><input id="srs-topic" class="inp" type="text" placeholder="如：Unit 3 单词 / 乘法分配律" value="${esc(ui.srsForm.topic)}" /></div>
+            <div class="field" style="margin:0;"><label for="srs-date">起始日期</label><input id="srs-date" class="inp" type="date" value="${esc(ui.srsForm.startDate)}" /></div>
+          </div>
+          <button type="button" class="btn blue" id="btn-add-srs" style="margin-bottom:14px;">➕ 生成 5 节点艾宾浩斯计划</button>
+
+          ${store.srsPlans.map(plan => `
+            <div class="srs-plan">
+              <div class="srs-head">
+                <div>
+                  <span style="padding:2px 9px;border-radius:999px;background:#E0F2FE;color:#0369A1;font-size:12px;font-weight:900;margin-right:6px;">${esc(plan.subject)}</span>
+                  <strong>${esc(plan.topic)}</strong>
+                  <span style="font-size:12px;color:var(--muted);margin-left:8px;">起始 ${esc(plan.startDate)} · ${plan.checks.filter(Boolean).length}/5</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${plan.href ? `<a class="btn sm blue" href="${esc(plan.href)}">🎯 去练习 →</a>` : ''}
+                  <button type="button" class="btn sm ghost" data-reset-srs="${esc(plan.id)}">🔄 重置</button>
+                  <button type="button" class="btn sm ghost icon-only" data-del-srs="${esc(plan.id)}" aria-label="删除计划">🗑️</button>
+                </div>
+              </div>
+              <div class="srs-steps">
+                ${SRS_OFFSETS.map((off, idx) => {
+                  const td = addDaysLocal(plan.startDate, off.days), ck = !!plan.checks[idx];
+                  const cls = ck ? 'srs-node done' : (td === today ? 'srs-node due' : (td < today ? 'srs-node overdue' : 'srs-node'));
+                  return `<button type="button" class="${cls}" aria-pressed="${ck}" data-toggle-srs="${esc(plan.id)}" data-idx="${idx}"><div style="font-size:12px;font-weight:900;">+${off.days}天</div><div style="font-size:14px;font-weight:900;">${esc(td.slice(5))}</div><div style="font-size:11.5px;font-weight:800;">${ck ? '✅ 已巩固' : td === today ? '🔥 今日必复' : td < today ? '⚡ 补复习' : '⏳ 待复习'}</div></button>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function renderFeynmanTab() {
+      const f = ui.feynmanForm;
+      const oralDoneCnt = ORAL_STEPS.filter(s => ui.oralChecks[s.id]).length;
+      return `
+        <div class="grid-2">
+          <section class="card feynman-form-col">
+            <h2>🎤 费曼「我是小老师」讲题黑板</h2>
+            <p class="card-sub">以教代学：能给低年级小朋友讲清楚，才说明 100% 彻底掌握！</p>
+            <div class="chip-row">
+              <button type="button" class="chip ${!ui.oralMode ? 'active' : ''}" id="btn-mode-write">✍️ 3–6年级 · 书面精讲</button>
+              <button type="button" class="chip ${ui.oralMode ? 'active' : ''}" id="btn-mode-oral">🗣️ 1–2年级 · 免打字口述</button>
+            </div>
+            <div class="chip-row">
+              ${FEYNMAN_SAMPLES.map((s, idx) => `<button type="button" class="chip" data-fsample="${idx}">${esc(s.grade)} · ${esc(s.topic.slice(0, 12))}…</button>`).join('')}
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field"><label for="f-grade">年级</label><select id="f-grade" class="sel">${['一年级','二年级','三年级','四年级','五年级','六年级'].map(g => `<option value="${g}" ${f.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+              <div class="field"><label for="f-subj">学科</label><select id="f-subj" class="sel">${['语文','数学','英语','编程'].map(s => `<option value="${s}" ${f.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            </div>
+            <div class="field"><label for="f-topic">第 1 步 · 讲题主题：</label><input id="f-topic" class="inp" type="text" placeholder="今天我要讲的知识点或错题..." value="${esc(f.topic)}" /></div>
+            ${ui.oralMode ? `
+              <div class="oral-panel">
+                <div style="font-weight:900;font-size:15px;color:#78350F;margin-bottom:8px;">🗣️ 挑一位小听众，大声讲 30 秒即可领证！</div>
+                <div class="chip-row">${ORAL_AUDIENCES.map(a => `<button type="button" class="chip ${ui.oralAudience === a ? 'active' : ''}" data-oral-aud="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" class="btn sm ${ui.oralRunning ? 'rose' : 'blue'}" id="btn-oral-timer">${ui.oralRunning ? `⏸ 正在开讲 (<span id="oral-sec-val">${ui.oralSec}</span>秒)` : '🎙️ 开始 30 秒开讲计时'}</button>
+                  <button type="button" class="btn sm ghost" id="btn-oral-reset">↺ 重置</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+                  ${ORAL_STEPS.map(st => `<label class="habit-item ${ui.oralChecks[st.id] ? 'checked' : ''}"><input type="checkbox" data-oral-step="${st.id}" ${ui.oralChecks[st.id] ? 'checked' : ''} /><span>${esc(st.text)}</span></label>`).join('')}
+                </div>
+                <div class="field" style="margin:0;"><label for="f-mnemonic">可选 · 写一句口诀留念：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
+              </div>
+              <button type="button" class="btn amber" id="btn-save-feynman">🏅 完成口述（已勾 <span id="oral-cnt-val">${oralDoneCnt}</span>/3）颁发认证卡 (+30 XP)</button>
+            ` : `
+              <div class="field"><label for="f-explain">第 2 步 · 大白话讲解（至少 8 字）：</label><textarea id="f-explain" class="txt" placeholder="像讲故事一样写出思路...">${esc(f.explain)}</textarea></div>
+              <div class="field"><label for="f-gap">第 3 步 · 自查卡壳点：</label><input id="f-gap" class="inp" type="text" value="${esc(f.gap)}" /></div>
+              <div class="field"><label for="f-mnemonic">第 4 步 · 一句学霸口诀：</label><input id="f-mnemonic" class="inp" type="text" value="${esc(f.mnemonic)}" /></div>
+              <button type="button" class="btn amber" id="btn-save-feynman">🏅 颁发「费曼小老师认证卡」(+30 XP)</button>
+            `}
+          </section>
+
+          <section class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <h2 style="margin:0;">🏅 我的小老师讲题荣誉墙（${store.feynmanLogs.length} 讲）</h2>
+              ${store.feynmanLogs.length > 0 ? `<button type="button" class="btn sm blue no-print" id="btn-print-certs">🖨️ 打印认证卡</button>` : ''}
+            </div>
+            ${store.feynmanLogs.length === 0 ? `<div style="text-align:center;padding:28px;color:var(--sub);font-weight:800;">🎓 完成左侧费曼讲题，解锁你的第一张金色认证卡！</div>` : store.feynmanLogs.map(item => `
+              <div class="cert-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div><span class="cert-seal">🎓 费曼小老师 · ${esc(item.grade)} ${esc(item.subject)}${item.oral ? ' · 口述通关' : ''}</span><div style="font-size:16px;font-weight:900;margin-bottom:6px;">${esc(item.topic)}</div></div>
+                  <button type="button" class="btn sm ghost icon-only no-print" aria-label="删除认证卡" data-del-feynman="${esc(item.id)}">✕</button>
+                </div>
+                <div style="font-size:14px;margin-bottom:6px;"><b>🗣️ 精讲记录：</b>${esc(item.explain)}</div>
+                ${item.gap ? `<div style="font-size:13.5px;color:#9A3412;"><b>🔍 卡壳自查：</b>${esc(item.gap)}</div>` : ''}
+                ${item.mnemonic ? `<div style="font-size:13.5px;font-weight:900;color:#92400E;background:rgba(255,255,255,0.75);padding:6px 10px;border-radius:10px;margin-top:6px;">💎 口诀：${esc(item.mnemonic)}</div>` : ''}
+              </div>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderRoadmapTab() {
+      const today = localTodayStr();
+      const todayHabits = store.habitChecksByDate[today] || {};
+      const checkedCount = HABITS.filter(h => todayHabits[h.id]).length;
+      const hist = readHistory();
+      const days90 = Array.from({ length: 90 }, (_, i) => addDaysLocal(today, -(89 - i)));
+      const activeDays = days90.filter(d => {
+        const hd = hist[d];
+        const hb = store.habitChecksByDate[d];
+        return (hd && ((hd.focusMin || 0) > 0 || (hd.acts || 0) > 0)) || (hb && Object.values(hb).some(Boolean));
+      }).length;
+
+      return `
+        <section class="card">
+          <h2>🟩 90 天专注与习惯成长热力图（近 90 天活跃 ${activeDays} 天）</h2>
+          <p class="card-sub">借鉴番茄 ToDo 长期可视激励：每一次种树、FSRS 刷卡、费曼讲题与习惯打卡都会点亮一颗绿色星格，坚持的力量看得见！</p>
+          <div class="hm-grid" aria-label="近 90 天学习热力图">
+            ${days90.map(d => {
+              const hd = isPlainObj(hist[d]) ? hist[d] : {};
+              const focusMin = Math.max(0, Math.floor(Number(hd.focusMin) || 0));
+              const acts = Math.max(0, Math.floor(Number(hd.acts) || 0));
+              const hbCnt = store.habitChecksByDate[d] ? Object.values(store.habitChecksByDate[d]).filter(Boolean).length : 0;
+              const score = focusMin / 10 + acts + hbCnt * 0.5;
+              const cls = score >= 4 ? 'hm-cell l3' : score >= 2 ? 'hm-cell l2' : score > 0 ? 'hm-cell l1' : 'hm-cell';
+              return `<div class="${cls}" title="${esc(d)}：专注 ${focusMin} 分 · 活动 ${acts} 次 · 打卡 ${hbCnt} 项"></div>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--sub);font-weight:800;">
+            <span>${esc(days90[0])} → ${esc(days90[days90.length - 1])}</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">浅到深：<span class="hm-cell" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l1" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l2" style="width:12px;height:12px;display:inline-block;"></span><span class="hm-cell l3" style="width:12px;height:12px;display:inline-block;"></span></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>🗺️ 小学 1–6 年级分龄成长路线图</h2>
+          <div class="grid-3">
+            <div class="stage-card" style="border-color:#047857;"><span class="stage-pill" style="background:#047857;">🌱 1–2 年级 · 启蒙期</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 15 分钟森林种树 + 护眼远眺</li><li>十格阵/时钟 + 拼音磁吸/田字格描红 + 图标积木</li><li>家长角色：<b>温柔教练</b></li></ul></div>
+            <div class="stage-card" style="border-color:#0369A1;"><span class="stage-pill" style="background:#0369A1;">🌳 3–4 年级 · 分水岭</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 20 分钟番茄钟 + FSRS 单卡错题消灭</li><li>分数披萨/线段图 + 阅读圈画 + 自动报听写</li><li>家长角色：<b>学习导航员</b></li></ul></div>
+            <div class="stage-card" style="border-color:#B45309;"><span class="stage-pill" style="background:#92400E;">🚀 5–6 年级 · 飞跃期</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;"><li>每轮 25 分钟深度攻坚 + 费曼讲题认证</li><li>SmartScore 举一反三 + AB 句盲听 + Python 调试</li><li>家长角色：<b>成长合伙人</b></li></ul></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div><h2 style="margin:0;">✅ 今日超级学霸好习惯 12 条自查表（${esc(today)} 已打卡 ${checkedCount}/12）</h2></div>
+            <button type="button" class="btn sm blue no-print" id="btn-print-habits">🖨️ 打印习惯清单</button>
+          </div>
+          <div class="grid-2">
+            ${HABITS.map(h => `<label class="habit-item ${todayHabits[h.id] ? 'checked' : ''}"><input type="checkbox" data-habit="${h.id}" ${todayHabits[h.id] ? 'checked' : ''} /><span><strong style="color:#0369A1;">[${esc(h.band)}]</strong> ${esc(h.text)}</span></label>`).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      document.body.classList.toggle('eye-care', !!store.eyeCare);
+      const dueSrs = countDueSrs();
+      document.getElementById('app').innerHTML = `
+        <header class="hero">
+          <div>
+            <h1>🧠 超级学霸方法实验室 · Study Methods Lab</h1>
+            <p>Forest 专注种树森林 · Anki/FSRS 单卡错题记忆 · 费曼口述/精讲黑板 · 90 天成长热力图</p>
+            <div class="hero-top-actions no-print">
+              <button type="button" class="eye-toggle" aria-pressed="${!!store.eyeCare}" id="btn-eye">${store.eyeCare ? '☀️ 切回晴空亮白' : '🌿 开启护眼暖纸模式'}</button>
+              ${ui.running && ui.tab !== 'pomo' ? `<button type="button" class="mini-pomo-pill" id="btn-jump-pomo">🌲 种树专注中 <span id="mini-pomo-time">${formatMMSS(ui.remainSec)}</span> →</button>` : ''}
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-n">🌲 ${store.pomosDone}</div><div class="hstat-l">种成大树</div></div>
+            <div class="hstat"><div class="hstat-n">🃏 ${store.fsrsCards.length}</div><div class="hstat-l">FSRS 闪卡</div></div>
+            <div class="hstat"><div class="hstat-n">🎤 ${store.feynmanLogs.length}</div><div class="hstat-l">费曼讲题</div></div>
+            <div class="hstat"><div class="hstat-n">⚡ ${store.xp}</div><div class="hstat-l">方法 XP</div></div>
+          </div>
+        </header>
+
+        <nav class="tab-bar no-print" role="tablist" aria-label="学习方法工具">
+          <button type="button" class="tab-btn ${ui.tab === 'pomo' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'pomo'}" data-tab="pomo">🌲 专注森林番茄钟</button>
+          <button type="button" class="tab-btn ${ui.tab === 'srs' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'srs'}" data-tab="srs"><span>🃏 FSRS &amp; 艾宾浩斯</span>${dueSrs > 0 ? `<span class="due-badge">🔥 ${dueSrs}</span>` : ''}</button>
+          <button type="button" class="tab-btn ${ui.tab === 'feynman' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'feynman'}" data-tab="feynman">🎤 费曼讲题黑板</button>
+          <button type="button" class="tab-btn ${ui.tab === 'roadmap' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'roadmap'}" data-tab="roadmap">🟩 90天热力图 &amp; 路线</button>
+        </nav>
+
+        <main>
+          ${ui.tab === 'pomo' ? renderPomoTab() : ''}
+          ${ui.tab === 'srs' ? renderSrsTab() : ''}
+          ${ui.tab === 'feynman' ? renderFeynmanTab() : ''}
+          ${ui.tab === 'roadmap' ? renderRoadmapTab() : ''}
+        </main>
+      `;
+
+      document.getElementById('btn-eye').addEventListener('click', () => {
+        store.eyeCare = !store.eyeCare; writeSharedEyeCare(store.eyeCare); saveStore();
+        document.body.classList.toggle('eye-care', !!store.eyeCare);
+        const btn = document.getElementById('btn-eye');
+        if (btn) { btn.setAttribute('aria-pressed', String(!!store.eyeCare)); btn.textContent = store.eyeCare ? '☀️ 切回晴空亮白' : '🌿 开启护眼暖纸模式'; }
+        window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: !!store.eyeCare }));
+      });
+      const jp = document.getElementById('btn-jump-pomo');
+      if (jp) jp.addEventListener('click', () => { clearOralTimer(); ui.tab = 'pomo'; render(); });
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.tab !== 'feynman') clearOralTimer();
+        ui.tab = b.dataset.tab; render();
+      }));
+
+      if (ui.tab === 'pomo') {
+        document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+          abandonIfElapsed();
+          const p = POMO_PRESETS.find(x => x.id === b.dataset.preset);
+          if (p) { ui.presetId = p.id; ui.totalSec = p.sec; ui.remainSec = p.sec; render(); }
+        }));
+        document.querySelectorAll('[data-fsubj]').forEach(b => b.addEventListener('click', () => { ui.focusSubj = b.dataset.fsubj; render(); }));
+        document.querySelectorAll('[data-tree]').forEach(b => b.addEventListener('click', () => {
+          const sp = TREE_SPECIES.find(x => x.id === b.dataset.tree);
+          if (!sp) return;
+          if (store.unlockedTrees.includes(sp.id)) { store.activeTree = sp.id; saveStore(); render(); return; }
+          if (spendPortalCoins(sp.cost)) {
+            store.unlockedTrees.push(sp.id); store.activeTree = sp.id; saveStore();
+            showToast(`🎉 已花费 ${sp.cost} 荣誉金币解锁稀有树种「${sp.name}」！`); render();
+          } else { showToast(`需要 ${sp.cost} 荣誉金币（去首页完成每日微任务领宝箱赚金币吧！）`); }
+        }));
+        const sb = document.getElementById('btn-pomo-start'), pb = document.getElementById('btn-pomo-pause'), rb = document.getElementById('btn-pomo-reset'), nb = document.getElementById('btn-pomo-noise');
+        if (sb) sb.addEventListener('click', startPomo);
+        if (pb) pb.addEventListener('click', () => { clearPomoTimer(); render(); });
+        if (rb) rb.addEventListener('click', () => {
+          abandonIfElapsed();
+          ui.remainSec = ui.totalSec; render();
+        });
+        if (nb) nb.addEventListener('click', toggleNoise);
+        const e20 = document.getElementById('btn-start-eye20');
+        if (e20) e20.addEventListener('click', () => {
+          clearEye20Timer(); ui.eye20Sec = 20; ui.eye20Running = true;
+          ui.eye20Handle = setInterval(() => {
+            ui.eye20Sec = Math.max(0, ui.eye20Sec - 1);
+            const el = document.getElementById('eye20-sec'); if (el) el.textContent = String(ui.eye20Sec);
+            if (ui.eye20Sec <= 0) { clearEye20Timer(); playChime(); store.eyeBreaksDone++; store.xp += 5; saveStore(); ui.showEyeBreakPrompt = false; showToast('🌿 20 秒远眺护眼打卡成功！+5 XP'); render(); }
+          }, 1000);
+          render();
+        });
+        const e5 = document.getElementById('btn-switch-eye5');
+        if (e5) e5.addEventListener('click', () => { clearPomoTimer(); clearEye20Timer(); ui.showEyeBreakPrompt = false; const p = POMO_PRESETS.find(x => x.id === 'eye'); ui.presetId = p.id; ui.totalSec = p.sec; ui.remainSec = p.sec; startPomo(); });
+      }
+
+      if (ui.tab === 'srs') {
+        const flip = document.getElementById('btn-fsrs-flip');
+        if (flip) flip.addEventListener('click', () => { ui.fsrsFlipped = true; render(); });
+        const today = localTodayStr();
+        const curCard = store.fsrsCards.find(c => c.dueDate <= today);
+        document.querySelectorAll('[data-frate]').forEach(b => b.addEventListener('click', () => { if (curCard) rateFsrsCard(curCard.id, Number(b.dataset.frate)); }));
+        const syncF = document.getElementById('btn-sync-fsrs');
+        if (syncF) syncF.addEventListener('click', () => syncGradesWrongIntoFsrs(false));
+        const fsEl = document.getElementById('fc-subj'), ff = document.getElementById('fc-front'), fb = document.getElementById('fc-back');
+        if (fsEl) fsEl.addEventListener('change', e => { ui.fsrsSubjIn = e.target.value; });
+        if (ff) ff.addEventListener('input', e => { ui.fsrsFrontIn = e.target.value; });
+        if (fb) fb.addEventListener('input', e => { ui.fsrsBackIn = e.target.value; });
+        const addFc = document.getElementById('btn-add-fc');
+        if (addFc) addFc.addEventListener('click', () => {
+          const fr = ui.fsrsFrontIn.trim(), bk = ui.fsrsBackIn.trim();
+          if (!fr || !bk) { showToast('请把正面问题和背面答案都填完整哦！'); return; }
+          store.fsrsCards.unshift({ id: 'fc_' + Date.now(), subject: ui.fsrsSubjIn || '自建闪卡', front: fr, back: bk, href: '', stability: 1, difficulty: 5, reps: 0, dueDate: localTodayStr() });
+          ui.fsrsFrontIn = ''; ui.fsrsBackIn = ''; ui.fsrsFlipped = false; store.xp += 10; saveStore(); touchLastPlayed();
+          showToast('🃏 已添加新闪卡到 FSRS 主动回忆队列！+10 XP'); render();
+        });
+        const togFc = document.getElementById('btn-toggle-fclist');
+        if (togFc) togFc.addEventListener('click', () => { ui.showAllCards = !ui.showAllCards; render(); });
+        document.querySelectorAll('[data-del-fc]').forEach(b => b.addEventListener('click', () => {
+          store.fsrsCards = store.fsrsCards.filter(c => c.id !== b.dataset.delFc);
+          ui.fsrsFlipped = false;
+          saveStore(); showToast('已删除该张闪卡'); render();
+        }));
+
+        const subjEl = document.getElementById('srs-subj'), topicEl = document.getElementById('srs-topic'), dateEl = document.getElementById('srs-date');
+        if (subjEl) subjEl.addEventListener('change', e => { ui.srsForm.subject = e.target.value; });
+        if (topicEl) topicEl.addEventListener('input', e => { ui.srsForm.topic = e.target.value; });
+        if (dateEl) { const sd = e => { ui.srsForm.startDate = e.target.value; }; dateEl.addEventListener('change', sd); dateEl.addEventListener('input', sd); }
+        const addS = document.getElementById('btn-add-srs');
+        if (addS) addS.addEventListener('click', () => {
+          const topic = (ui.srsForm.topic || '').trim();
+          if (!topic) { showToast('请输入复习主题！'); return; }
+          const startDate = isValidYmd(ui.srsForm.startDate) ? ui.srsForm.startDate : localTodayStr();
+          store.srsPlans.unshift({ id: 'srs_' + Date.now(), subject: ui.srsForm.subject, topic, startDate, checks: [false,false,false,false,false], rewarded: [false,false,false,false,false], sourceKey: '', href: '' });
+          ui.srsForm.topic = ''; store.xp += 10; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); saveStore();
+          showToast('📅 已生成 5 节点艾宾浩斯计划！+10 XP'); render();
+        });
+        const cands = readImportCandidates();
+        document.querySelectorAll('[data-import-cand]').forEach(b => b.addEventListener('click', () => {
+          const c = cands[Number(b.dataset.importCand)];
+          if (!c || store.srsPlans.some(p => p.sourceKey === c.sourceKey)) return;
+          store.srsPlans.unshift({ id: 'srs_imp_' + Date.now(), subject: c.subject, topic: c.topic, startDate: localTodayStr(), checks: [false,false,false,false,false], rewarded: [false,false,false,false,false], sourceKey: c.sourceKey, href: c.href });
+          store.xp += 15; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); saveStore();
+          showToast('✨ 已导入艾宾浩斯计划！+15 XP'); render();
+        }));
+        document.querySelectorAll('[data-toggle-srs]').forEach(b => b.addEventListener('click', () => {
+          const plan = store.srsPlans.find(p => p.id === b.dataset.toggleSrs), idx = Number(b.dataset.idx);
+          if (!plan || isNaN(idx)) return;
+          plan.checks[idx] = !plan.checks[idx];
+          if (plan.checks[idx]) {
+            store.lastActivityDate = localTodayStr(); recordHistory(0, 1);
+            if (!plan.rewarded[idx]) { plan.rewarded[idx] = true; store.xp += 10; showToast('✅ 复习节点打卡成功！+10 XP'); }
+          }
+          saveStore(); render();
+        }));
+        document.querySelectorAll('[data-reset-srs]').forEach(b => b.addEventListener('click', () => {
+          const plan = store.srsPlans.find(p => p.id === b.dataset.resetSrs);
+          if (plan) { plan.startDate = localTodayStr(); plan.checks = [false,false,false,false,false]; saveStore(); showToast('🔄 已重置为从今天起重新巩固！'); render(); }
+        }));
+        document.querySelectorAll('[data-del-srs]').forEach(b => b.addEventListener('click', () => { store.srsPlans = store.srsPlans.filter(p => p.id !== b.dataset.delSrs); saveStore(); render(); }));
+      }
+
+      if (ui.tab === 'feynman') {
+        document.getElementById('btn-mode-write').addEventListener('click', () => { clearOralTimer(); ui.oralMode = false; render(); });
+        document.getElementById('btn-mode-oral').addEventListener('click', () => { ui.oralMode = true; render(); });
+        document.querySelectorAll('[data-fsample]').forEach(b => b.addEventListener('click', () => {
+          const s = FEYNMAN_SAMPLES[Number(b.dataset.fsample)];
+          if (s) {
+            ui.feynmanForm.grade = s.grade; ui.feynmanForm.subject = s.subject; ui.feynmanForm.topic = s.topic;
+            const nextOral = (s.grade === '一年级' || s.grade === '二年级');
+            if (!nextOral) clearOralTimer();
+            ui.oralMode = nextOral; render();
+          }
+        }));
+        const gEl = document.getElementById('f-grade'), sEl = document.getElementById('f-subj'), tEl = document.getElementById('f-topic'), eEl = document.getElementById('f-explain'), gapEl = document.getElementById('f-gap'), mEl = document.getElementById('f-mnemonic');
+        if (gEl) gEl.addEventListener('change', e => { ui.feynmanForm.grade = e.target.value; if (e.target.value === '一年级' || e.target.value === '二年级') { ui.oralMode = true; render(); } });
+        if (sEl) sEl.addEventListener('change', e => { ui.feynmanForm.subject = e.target.value; });
+        if (tEl) tEl.addEventListener('input', e => { ui.feynmanForm.topic = e.target.value; });
+        if (eEl) eEl.addEventListener('input', e => { ui.feynmanForm.explain = e.target.value; });
+        if (gapEl) gapEl.addEventListener('input', e => { ui.feynmanForm.gap = e.target.value; });
+        if (mEl) mEl.addEventListener('input', e => { ui.feynmanForm.mnemonic = e.target.value; });
+        document.querySelectorAll('[data-oral-aud]').forEach(b => b.addEventListener('click', () => { ui.oralAudience = b.dataset.oralAud; render(); }));
+        document.querySelectorAll('[data-oral-step]').forEach(cb => cb.addEventListener('change', () => {
+          ui.oralChecks[cb.dataset.oralStep] = cb.checked;
+          const it = cb.closest('.habit-item'); if (it) it.classList.toggle('checked', cb.checked);
+          const cnt = document.getElementById('oral-cnt-val'); if (cnt) cnt.textContent = String(ORAL_STEPS.filter(s => ui.oralChecks[s.id]).length);
+        }));
+        const ot = document.getElementById('btn-oral-timer'), or = document.getElementById('btn-oral-reset');
+        if (ot) ot.addEventListener('click', () => {
+          if (ui.oralRunning) { clearOralTimer(); render(); return; }
+          if (ui.oralSec <= 0) ui.oralSec = 30;
+          ui.oralRunning = true;
+          ui.oralHandle = setInterval(() => {
+            ui.oralSec = Math.max(0, ui.oralSec - 1);
+            const el = document.getElementById('oral-sec-val'); if (el) el.textContent = String(ui.oralSec);
+            if (ui.oralSec <= 0) { clearOralTimer(); playChime(); showToast('👏 30 秒小老师开讲完成！'); render(); }
+          }, 1000);
+          render();
+        });
+        if (or) or.addEventListener('click', () => { clearOralTimer(); ui.oralSec = 30; render(); });
+        document.getElementById('btn-save-feynman').addEventListener('click', () => {
+          const topic = (ui.feynmanForm.topic || '').trim();
+          if (!topic) { showToast('请先写下主题！'); return; }
+          if (ui.oralMode) {
+            const cnt = ORAL_STEPS.filter(s => ui.oralChecks[s.id]).length;
+            if (cnt < 2) { showToast('请至少勾选 2 项口述自检！'); return; }
+            clearOralTimer();
+            store.feynmanLogs.unshift({ id: 'fey_' + Date.now(), grade: ui.feynmanForm.grade, subject: ui.feynmanForm.subject, topic, explain: `口述模式向「${ui.oralAudience}」流畅讲解完毕（${cnt}/3）。`, gap: '', mnemonic: (ui.feynmanForm.mnemonic || '').trim(), oral: true, ts: Date.now() });
+            ui.oralChecks = {}; ui.oralSec = 30;
+          } else {
+            const exp = (ui.feynmanForm.explain || '').trim();
+            if (exp.length < 8) { showToast('请写至少 8 字大白话讲解（或切低龄口述模式）！'); return; }
+            store.feynmanLogs.unshift({ id: 'fey_' + Date.now(), grade: ui.feynmanForm.grade, subject: ui.feynmanForm.subject, topic, explain: exp, gap: (ui.feynmanForm.gap || '').trim(), mnemonic: (ui.feynmanForm.mnemonic || '').trim(), oral: false, ts: Date.now() });
+          }
+          ui.feynmanForm.topic = ''; ui.feynmanForm.explain = ''; ui.feynmanForm.gap = ''; ui.feynmanForm.mnemonic = '';
+          store.xp += 30; store.lastActivityDate = localTodayStr(); recordHistory(0, 1); playChime(); saveStore();
+          showToast('🏅 颁发「费曼小老师认证卡」！+30 XP！'); render();
+        });
+        const pc = document.getElementById('btn-print-certs'); if (pc) pc.addEventListener('click', () => window.print());
+        document.querySelectorAll('[data-del-feynman]').forEach(b => b.addEventListener('click', () => { store.feynmanLogs = store.feynmanLogs.filter(x => x.id !== b.dataset.delFeynman); saveStore(); render(); }));
+      }
+
+      if (ui.tab === 'roadmap') {
+        document.querySelectorAll('[data-habit]').forEach(cb => cb.addEventListener('change', () => {
+          const today = localTodayStr();
+          if (!store.habitChecksByDate[today]) store.habitChecksByDate[today] = {};
+          store.habitChecksByDate[today][cb.dataset.habit] = cb.checked;
+          store.lastActivityDate = today;
+          saveStore(); render();
+        }));
+        const ph = document.getElementById('btn-print-habits'); if (ph) ph.addEventListener('click', () => window.print());
+      }
+    }
+
+    syncGradesWrongIntoFsrs(true);
+    touchLastPlayed();
+    render();
+  </script>
+</body>
+</html>

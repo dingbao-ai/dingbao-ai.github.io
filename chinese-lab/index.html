@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1–6 年级语文互动工坊（拼音·描红·阅读·飞花令） · Study Hub</title>
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #ECFDF5 0%, #FFFDF7 48%, #FEF3C7 100%);
+      --card: #FFFFFF; --ink: #0F172A; --sub: #475569; --border: #E2E8F0;
+      --primary: #0F766E; --primary-dark: #115E59; --amber: #B45309; --rose: #BE123C;
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    body.eye-care {
+      --bg: linear-gradient(160deg, #F3EBD6 0%, #F7F1E1 52%, #EDE2C8 100%);
+      --card: #FCF8EE; --border: #DFD4B8; --sub: #4B4435;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 2px; }
+    .hero :focus-visible { outline-color: #FDE047; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+      color: var(--ink); background: var(--bg); background-attachment: fixed; line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 96px; }
+    .hero {
+      border-radius: 26px; padding: 20px 24px; color: #FFF; margin-bottom: 16px;
+      background: linear-gradient(128deg, #0F766E 0%, #047857 52%, #B45309 100%);
+      box-shadow: 0 18px 40px -14px rgba(15, 118, 110, 0.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(21px, 3vw, 28px); font-weight: 900; }
+    .hero p { margin: 0; font-size: 13.5px; color: #ECFDF5; font-weight: 600; max-width: 640px; }
+    .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hstat {
+      min-width: 92px; padding: 10px 12px; border-radius: 16px; text-align: center;
+      background: rgba(15, 23, 42, 0.3); border: 1.5px solid rgba(255,255,255,0.28);
+    }
+    .hstat-n { font-size: 21px; font-weight: 900; color: #FDE047; line-height: 1.1; }
+    .hstat-l { font-size: 12px; color: #ECFDF5; font-weight: 700; margin-top: 3px; }
+    .eye-pill {
+      min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.45); background: rgba(15, 23, 42, 0.32);
+      color: #FFF; font-family: inherit; font-size: 13px; font-weight: 900;
+    }
+
+    .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      border: 2px solid var(--border); background: var(--card); color: var(--sub);
+      border-radius: 18px; padding: 11px 8px; cursor: pointer; min-height: 54px;
+      font-size: 14px; font-weight: 900; transition: all 0.14s ease;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #0F766E, #047857); border-color: transparent; color: #FFF; }
+    .card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 22px;
+      padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18.5px; font-weight: 900; }
+    .sub-txt { margin: 0 0 14px; font-size: 14px; color: var(--sub); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-2 > * { min-width: 0; }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      border: 2px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 800;
+      cursor: pointer; min-height: 44px; min-width: 44px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    body.eye-care .chip:not(.active) { background: #FCF8EE; border-color: #CBB991; }
+    .chip.active { background: #CCFBF1; border-color: #0F766E; color: #115E59; }
+    .btn {
+      border: none; border-radius: 14px; padding: 10px 17px; font-size: 14px; font-weight: 900;
+      color: #FFF; background: linear-gradient(180deg, #0F766E, #115E59);
+      box-shadow: 0 4px 0 #134E4A; cursor: pointer; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit;
+    }
+    .btn.blue { background: linear-gradient(180deg, #0369A1, #1D4ED8); box-shadow: 0 4px 0 #1E3A8A; }
+    .btn.amber { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
+    .btn.ghost { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+    body.eye-care .btn.ghost { background: #FCF8EE; border-color: #CBB991; }
+
+    /* Pinyin Magnet */
+    .py-stage {
+      background: #F0FDF4; border: 2px solid #34D399; border-radius: 20px; padding: 18px;
+      text-align: center; margin-bottom: 14px;
+    }
+    .py-stage.invalid { background: #FFF1F2; border-color: #FB7185; }
+    body.eye-care .py-stage:not(.invalid) { background: #E8EED9; }
+    .py-big { font-size: 48px; font-weight: 900; color: #064E3B; letter-spacing: 2px; line-height: 1.15; }
+    .py-stage.invalid .py-big { color: #BE123C; font-size: 32px; }
+
+    /* Tianzige Canvas */
+    .tzg-box {
+      position: relative; width: 260px; height: 260px; margin: 0 auto 12px;
+      background: #FFFDF7; border: 3px solid #BE123C; border-radius: 14px; overflow: hidden; max-width: 100%;
+    }
+    .tzg-bg-char {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 196px; font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+      color: rgba(190, 18, 60, 0.16); pointer-events: none; user-select: none; line-height: 1;
+    }
+    .tzg-cv { position: relative; z-index: 2; width: 260px; height: 260px; touch-action: none; cursor: crosshair; display: block; }
+
+    /* Print Copybook Tianzige cells with true dashed crosshairs */
+    .print-copybook { display: none; }
+    .copy-cell {
+      position: relative; border: 2px solid #BE123C; height: 96px;
+      display: grid; place-items: center; font-size: 66px;
+      font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .copy-cell::before {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+      border-left: 1.5px dashed rgba(190, 18, 60, 0.45);
+    }
+    .copy-cell::after {
+      content: ""; position: absolute; top: 50%; left: 0; right: 0;
+      border-top: 1.5px dashed rgba(190, 18, 60, 0.45);
+    }
+
+    /* Reading Highlight */
+    .passage-box {
+      background: #FFFDF7; border: 2px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; font-size: 17px; line-height: 2; margin-bottom: 14px;
+    }
+    body.eye-care .passage-box { background: #F5EEDB; }
+    .sent-span {
+      cursor: pointer; border-radius: 8px; padding: 2px 4px; transition: background 0.14s ease;
+    }
+    .sent-span:hover { background: #FEF3C7; }
+    .sent-span.picked { background: #FDE047; color: #0F172A; font-weight: 900; box-shadow: 0 0 0 2px #D97706; }
+    .sent-span.correct-ev { background: #DCFCE7; color: #064E3B; font-weight: 900; box-shadow: 0 0 0 2px #047857; }
+
+    .opt-btn {
+      width: 100%; text-align: left; border: 2px solid #CBD5E1; background: #FFF; color: var(--ink);
+      border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 800; cursor: pointer;
+      min-height: 48px; margin-bottom: 8px;
+    }
+    body.eye-care .opt-btn:not(.ok):not(.bad) { background: #FCF8EE; border-color: #CBB991; }
+    .opt-btn.ok { background: #DCFCE7; border-color: #047857; color: #064E3B; }
+    .opt-btn.bad { background: #FFE4E6; border-color: #BE123C; color: #881337; }
+
+    .info-banner {
+      padding: 12px 15px; border-radius: 16px; background: #FFFBEB; border: 2px solid #F59E0B;
+      color: #78350F; font-size: 14px; font-weight: 800; margin-top: 10px;
+    }
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: #0F172A; color: #FFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    @media (max-width: 780px) { .tab-bar { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    @media print {
+      .hero, .tab-bar, .no-print, .toast, #study-hub-topnav { display: none !important; }
+      body { background: #FFF !important; }
+      .wrap { max-width: none; padding: 0; }
+      .print-copybook { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Study Hub Unified Top Breadcrumb & Quick-Switch Bar -->
+<style>
+  #study-hub-topnav {
+    position: sticky; top: 0;
+    z-index: 45;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  body.eye-care #study-hub-topnav {
+    background: rgba(247, 240, 222, 0.97);
+    border-bottom-color: #D2C099;
+    color: #2C2416;
+  }
+  .sh-top-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+  .sh-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .sh-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #1E293B;
+    color: #FFFFFF !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .sh-home-btn:hover { background: #0F172A; transform: translateY(-1px); }
+  .sh-home-btn:focus-visible, .sh-qlink:focus-visible, .sh-eye-btn:focus-visible, .sh-crumb a:focus-visible {
+    outline: 3px solid #0369A1;
+    outline-offset: 2px;
+  }
+  .sh-crumb {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  body.eye-care .sh-crumb { color: #5C4E37; }
+  .sh-crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #0369A1;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 4px 6px;
+  }
+  .sh-crumb a:hover { text-decoration: underline; }
+  body.eye-care .sh-crumb a { color: #075985; }
+  .sh-crumb-sep { color: #64748B; font-weight: 900; }
+  body.eye-care .sh-crumb-sep { color: #5C4E37; }
+  .sh-crumb-cur {
+    color: #0F172A;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.eye-care .sh-crumb-cur { color: #2C2416; }
+  .sh-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sh-qnav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .sh-qlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .sh-qlink:hover { background: #E2E8F0; border-color: #94A3B8; }
+  body.eye-care .sh-qlink:not(.sh-active) {
+    background: #FCF8EE;
+    border-color: #CBB991;
+    color: #2C2416 !important;
+  }
+  .sh-qlink.sh-active {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF !important;
+  }
+  .sh-eye-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.eye-care .sh-eye-btn {
+    background: #14532D;
+    border-color: #14532D;
+    color: #FFFFFF;
+  }
+  @media (max-width: 760px) {
+    .sh-top-inner { padding: 6px 10px; gap: 6px; }
+    .sh-qnav { display: none; }
+    .sh-crumb { font-size: 12.5px; }
+    .sh-home-btn { padding: 8px 11px; font-size: 13px; }
+  }
+  @media print {
+    #study-hub-topnav { display: none !important; }
+  }
+  
+</style>
+<header id="study-hub-topnav" role="banner">
+  <div class="sh-top-inner">
+    <div class="sh-left">
+      <a class="sh-home-btn" href="/" aria-label="返回奇幻学习探险乐园首页">← 返回首页</a>
+      <nav aria-label="面包屑导航">
+        <ol class="sh-crumb">
+          <li><a href="/">🏠 奇幻学习乐园</a></li>
+          <li class="sh-crumb-sep" aria-hidden="true">›</li>
+          <li class="sh-crumb-cur" aria-current="page"><span>✍️</span><span>1–6 年级语文互动工坊</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <nav class="sh-qnav" aria-label="学科频道快捷切换"><a class="sh-qlink" href="/grades/">🧭 1-6全科</a><a class="sh-qlink sh-active" href="/chinese-lab/" aria-current="page">✍️ 语文</a><a class="sh-qlink" href="/math-lab/">🧮 数学</a><a class="sh-qlink" href="/english-lab/">🎧 英语</a><a class="sh-qlink" href="/coding/">💻 编程</a><a class="sh-qlink" href="/methods/">🧠 方法</a></nav>
+      <button type="button" class="sh-eye-btn" id="sh-top-eye" aria-pressed="false" aria-label="切换护眼暖纸模式">☀️ 护眼</button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var KEY = 'study_hub_eye_care_v1';
+  var btn = document.getElementById('sh-top-eye');
+  function applyEye() {
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch(_) {}
+    document.body.classList.toggle('eye-care', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '🌿 暖纸' : '☀️ 护眼';
+    }
+  }
+  applyEye();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = !document.body.classList.contains('eye-care');
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch(_) {}
+      applyEye();
+      window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+    });
+  }
+  window.addEventListener('storage', function(e) { if (!e || e.key === KEY) applyEye(); });
+  window.addEventListener('pageshow', applyEye);
+  window.addEventListener('studyhub-eye-change', applyEye);
+})();
+</script>
+
+  <div class="wrap" id="app"></div>
+  <script>
+    const STORE_KEY = 'chinese_lab_v1';
+    const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
+    const SHARED_HIST_KEY = 'study_hub_history_v1';
+    const SHARED_LAST_KEY = 'study_hub_last_played_v1';
+    const SHARED_DAILY_KEY = 'study_hub_daily_v1';
+
+    function isPlainObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function localTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function syncHubActivity() {
+      const today = localTodayStr();
+      try {
+        const rawH = localStorage.getItem(SHARED_HIST_KEY);
+        const h = rawH ? JSON.parse(rawH) : {};
+        const hist = isPlainObj(h) ? h : {};
+        const cur = isPlainObj(hist[today]) ? hist[today] : { focusMin: 0, acts: 0 };
+        hist[today] = { focusMin: Number(cur.focusMin) || 0, acts: (Number(cur.acts) || 0) + 1 };
+        localStorage.setItem(SHARED_HIST_KEY, JSON.stringify(hist));
+      } catch (_) {}
+      try { localStorage.setItem(SHARED_LAST_KEY, JSON.stringify({ id: 'chinese-lab', ts: Date.now() })); } catch (_) {}
+      try {
+        const rawD = localStorage.getItem(SHARED_DAILY_KEY);
+        if (rawD) {
+          const d = JSON.parse(rawD);
+          if (isPlainObj(d)) { d.launchedDate = today; localStorage.setItem(SHARED_DAILY_KEY, JSON.stringify(d)); }
+        }
+      } catch (_) {}
+    }
+    function showToast(msg) {
+      const old = document.querySelector('.toast'); if (old) old.remove();
+      const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2500);
+    }
+
+    function loadStore() {
+      const def = { traced: {}, radicalsDone: {}, readDone: {}, poetryWins: 0, dictRuns: 0, xp: 0 };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        if (!isPlainObj(p)) return def;
+        return {
+          traced: isPlainObj(p.traced) ? p.traced : {},
+          radicalsDone: isPlainObj(p.radicalsDone) ? p.radicalsDone : {},
+          readDone: isPlainObj(p.readDone) ? p.readDone : {},
+          poetryWins: Number.isFinite(Number(p.poetryWins)) ? Math.max(0, Math.floor(Number(p.poetryWins))) : 0,
+          dictRuns: Number.isFinite(Number(p.dictRuns)) ? Math.max(0, Math.floor(Number(p.dictRuns))) : 0,
+          xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0
+        };
+      } catch (_) { return def; }
+    }
+    const store = loadStore();
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {} }
+    function syncEye() {
+      let on = false;
+      try { on = localStorage.getItem(SHARED_EYE_KEY) === '1'; } catch (_) {}
+      document.body.classList.toggle('eye-care', on);
+      const b = document.getElementById('btn-cn-eye');
+      if (b) { b.textContent = on ? '🌿 暖纸' : '☀️ 晴空'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    }
+    window.addEventListener('storage', e => { if (!e || e.key === SHARED_EYE_KEY) syncEye(); });
+    window.addEventListener('pageshow', syncEye);
+    window.addEventListener('studyhub-eye-change', syncEye);
+
+    // Safe Web Speech controller (prevents overlap, race, or post-stop speech)
+    let speakToken = 0, speakTimer = null;
+    function stopSpeak() {
+      speakToken++;
+      if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    function speakZh(text, rate, onDone) {
+      stopSpeak();
+      const myToken = speakToken;
+      if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
+      speakTimer = setTimeout(() => {
+        if (myToken !== speakToken) return;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'zh-CN'; u.rate = rate || 0.85;
+          if (onDone) {
+            u.onend = () => { if (myToken === speakToken) onDone(); };
+            u.onerror = () => { if (myToken === speakToken) onDone(); };
+          }
+          window.speechSynthesis.speak(u);
+        } catch (_) { if (onDone && myToken === speakToken) onDone(); }
+      }, 30);
+    }
+
+    // Standard MOE Pinyin data (with validity matrix + Mandarin homophone readings!)
+    const INITIALS = ['b','p','m','f','d','t','n','l','g','k','h','j','q','x','zh','ch','sh','r','z','c','s','y','w'];
+    const FINALS = ['a','o','e','i','u','ü','ai','ei','ui','ao','ou','iu','ie','üe','an','en','in','un','ün','ang','eng','ing','ong'];
+    const TONE_MAP = {
+      a: ['ā','á','ǎ','à'], o: ['ō','ó','ǒ','ò'], e: ['ē','é','ě','è'],
+      i: ['ī','í','ǐ','ì'], u: ['ū','ú','ǔ','ù'], 'ü': ['ǖ','ǘ','ǚ','ǜ']
+    };
+    const TONE_LABELS = ['一声平 (—)', '二声扬 (／)', '三声拐弯 (∨)', '四声降 (＼)'];
+
+    // Exact MOE legal initial+final matrix
+    const VALID_FINALS_BY_INI = {
+      b: ['a','o','i','u','ai','ei','ao','ie','an','en','in','ang','eng','ing'],
+      p: ['a','o','i','u','ai','ei','ao','ou','ie','an','en','in','ang','eng','ing'],
+      m: ['a','o','e','i','u','ai','ei','ao','ou','iu','ie','an','en','in','ang','eng','ing'],
+      f: ['a','o','u','ei','ou','an','en','ang','eng'],
+      d: ['a','e','i','u','ai','ei','ui','ao','ou','iu','ie','an','en','un','ang','eng','ing','ong'],
+      t: ['a','e','i','u','ai','ui','ao','ou','ie','an','un','ang','eng','ing','ong'],
+      n: ['a','e','i','u','ü','ai','ei','ao','ou','iu','ie','üe','an','en','in','ang','eng','ing','ong'],
+      l: ['a','e','i','u','ü','ai','ei','ao','ou','iu','ie','üe','an','in','un','ang','eng','ing','ong'],
+      g: ['a','e','u','ai','ei','ui','ao','ou','an','en','un','ang','eng','ong'],
+      k: ['a','e','u','ai','ui','ao','ou','an','en','un','ang','eng','ong'],
+      h: ['a','e','u','ai','ei','ui','ao','ou','an','en','un','ang','eng','ong'],
+      j: ['i','ü','iu','ie','üe','in','ün','ing'],
+      q: ['i','ü','iu','ie','üe','in','ün','ing'],
+      x: ['i','ü','iu','ie','üe','in','ün','ing'],
+      zh: ['a','e','i','u','ai','ei','ui','ao','ou','an','en','un','ang','eng','ong'],
+      ch: ['a','e','i','u','ai','ui','ao','ou','an','en','un','ang','eng','ong'],
+      sh: ['a','e','i','u','ai','ei','ui','ao','ou','an','en','un','ang','eng'],
+      r: ['e','i','u','ui','ao','ou','an','en','un','ang','eng','ong'],
+      z: ['a','e','i','u','ai','ei','ui','ao','ou','an','en','un','ang','eng','ong'],
+      c: ['a','e','i','u','ai','ui','ao','ou','an','en','un','ang','eng','ong'],
+      s: ['a','e','i','u','ai','ui','ao','ou','an','en','un','ang','eng','ong'],
+      y: ['a','o','e','i','ü','ao','ou','üe','an','in','ün','ang','ing','ong'],
+      w: ['a','o','u','ai','ei','an','en','ang','eng']
+    };
+    const INI_READ = { b:'波',p:'坡',m:'摸',f:'佛',d:'得',t:'特',n:'呢',l:'勒',g:'哥',k:'科',h:'喝',j:'鸡',q:'七',x:'西',zh:'知',ch:'吃',sh:'诗',r:'日',z:'资',c:'雌',s:'思',y:'衣',w:'乌' };
+    const FIN_READ = { a:'啊',o:'喔',e:'鹅',i:'衣',u:'乌','ü':'迂',ai:'哀',ei:'诶',ui:'威',ao:'熬',ou:'欧',iu:'优',ie:'耶','üe':'约',an:'安',en:'恩',in:'因',un:'温','ün':'晕',ang:'昂',eng:'亨',ing:'英',ong:'翁' };
+    // Representative Mandarin example characters (strictly tone-accurate; '' when tone does not exist in standard Putonghua)
+    const SAMPLE_SYL = {
+      'j+ü': ['居','局','举','句'], 'q+ü': ['区','渠','取','去'], 'x+ü': ['虚','徐','许','序'], 'y+ü': ['迂','鱼','雨','玉'],
+      'n+ü': ['','','女',''], 'l+ü': ['','驴','吕','绿'], 'j+üe': ['撅','决','蹶','倔'], 'q+üe': ['缺','瘸','','却'], 'x+üe': ['靴','学','雪','血'],
+      'y+üe': ['约','','','月'], 'y+an': ['烟','言','眼','燕'],
+      'b+a': ['八','拔','把','爸'], 'm+a': ['妈','麻','马','骂'], 'd+a': ['搭','达','打','大'], 'l+a': ['拉','','喇','辣'],
+      'b+o': ['波','伯','跛','簸'], 'p+o': ['坡','婆','叵','破'], 'f+o': ['','佛','',''],
+      'd+e': ['','德','',''], 'g+e': ['哥','格','葛','个'], 'h+e': ['喝','河','','贺'],
+      'j+i': ['鸡','级','几','记'], 'q+i': ['七','奇','起','气'], 'x+i': ['西','习','洗','细'],
+      'zh+i': ['知','直','纸','志'], 'ch+i': ['吃','池','尺','翅'], 'sh+i': ['诗','十','使','是'],
+      'y+i': ['衣','移','椅','意'], 'w+u': ['乌','无','五','物'], 'h+u': ['呼','湖','虎','户'],
+      'b+ai': ['掰','白','百','拜'], 'k+ai': ['开','','凯',''], 'h+ao': ['蒿','豪','好','号'], 'm+ao': ['猫','毛','卯','帽'],
+      'sh+ui': ['','谁','水','睡'], 'd+ui': ['堆','','','对'], 'l+iu': ['溜','流','柳','六'], 'n+iu': ['妞','牛','扭','拗'],
+      'sh+an': ['山','','闪','善'], 'f+eng': ['风','逢','讽','凤'], 'x+ing': ['星','行','醒','兴']
+    };
+
+    function buildPinyin(ini, fin, toneIdx) {
+      const legal = (VALID_FINALS_BY_INI[ini] || []).includes(fin);
+      if (!legal) {
+        let tip = `声母 ${ini} 不能直接和韵母 ${fin} 相拼哦！`;
+        if (['j','q','x','y'].includes(ini) && fin === 'u') {
+          tip = `声母 ${ini} 从不和 u 相拼！试试改选「ü」，看小 ü 见了 j q x y 怎样礼貌摘帽！`;
+        } else if (!['n','l','j','q','x','y'].includes(ini) && fin.startsWith('ü')) {
+          tip = `只有 n、l、j、q、x、y 可以和「${fin}」相拼，试试选 n、l 或 j q x y 吧！`;
+        }
+        return { valid: false, syllable: `${ini} + ${fin} ❌`, droppedHat: false, rule: tip, readChar: '' };
+      }
+      let droppedHat = false;
+      let f = fin;
+      if (['j','q','x','y'].includes(ini) && f.startsWith('ü')) {
+        f = 'u' + f.slice(1);
+        droppedHat = true;
+      }
+      let targetIdx = -1;
+      for (const v of ['a','o','e']) {
+        const idx = f.indexOf(v);
+        if (idx !== -1) { targetIdx = idx; break; }
+      }
+      if (targetIdx === -1) {
+        if (f.includes('iu')) targetIdx = f.indexOf('u');
+        else if (f.includes('ui')) targetIdx = f.indexOf('i');
+        else {
+          for (let i = 0; i < f.length; i++) {
+            if (TONE_MAP[f[i]]) { targetIdx = i; break; }
+          }
+        }
+      }
+      let marked = f;
+      if (targetIdx !== -1 && TONE_MAP[f[targetIdx]]) {
+        marked = f.slice(0, targetIdx) + TONE_MAP[f[targetIdx]][toneIdx] + f.slice(targetIdx + 1);
+      }
+      const pairKey = `${ini}+${fin}`;
+      const sampleArr = SAMPLE_SYL[pairKey];
+      const readChar = sampleArr ? sampleArr[toneIdx] : '';
+      return {
+        valid: true,
+        syllable: ini + marked,
+        droppedHat,
+        readChar,
+        rule: droppedHat ? '小 ü 见到 j q x y 摘掉圆帽，仍读 ü 音！' : '标调口诀：有 a 不放过，没 a 找 o e，i u 并列标在后！'
+      };
+    }
+
+    // Core G1-3 Hanzi tracing + stroke order + origin cards (MOE 通用规范汉字笔顺规范)
+    const HANZI_LIST = [
+      { ch: '火', py: 'huǒ', strokes: '点、撇、撇、捺（4画）', origin: '像燃烧跳动的火焰！第一笔千万记住先写左边小点！', words: '火山、火苗、红火' },
+      { ch: '水', py: 'shuǐ', strokes: '竖钩、横撇、撇、捺（4画）', origin: '像弯弯曲曲流淌的溪水！先中间后两边！', words: '河水、水果、泉水' },
+      { ch: '山', py: 'shān', strokes: '竖、竖折、竖（3画）', origin: '像三座高高低低的山峰！先写中间最高的竖！', words: '高山、山水、火山' },
+      { ch: '木', py: 'mù', strokes: '横、竖、撇、捺（4画）', origin: '上面是树枝，下面是树根！先横后竖，先撇后捺！', words: '木头、树木、积木' },
+      { ch: '日', py: 'rì', strokes: '竖、横折、横、横（4画）', origin: '像天上圆圆发光的太阳！先外后里再封口！', words: '日出、红日、节日' },
+      { ch: '月', py: 'yuè', strokes: '撇、横折钩、横、横（4画）', origin: '像弯弯的月牙儿！里面两短横靠左不靠右（不封死右边）！', words: '月亮、明月、八月' },
+      { ch: '田', py: 'tián', strokes: '竖、横折、横、竖、横（5画）', origin: '像纵横交错的稻田！先写里面“十”再封底横！', words: '稻田、田野、种田' },
+      { ch: '手', py: 'shǒu', strokes: '撇、横、横、竖钩（4画）', origin: '像张开的五根手指！第一笔是平撇！', words: '双手、拍手、拉手' },
+      { ch: '心', py: 'xīn', strokes: '点、卧钩、点、点（4画）', origin: '像跳动的心脏！记住“三点一卧钩”！', words: '开心、细心、专心' },
+      { ch: '方', py: 'fāng', strokes: '点、横、横折钩、撇（4画）', origin: '笔顺易错王！第三笔先写横折钩，最后一笔才是撇！', words: '方向、四方、地方' },
+      { ch: '北', py: 'běi', strokes: '竖、横、提、撇、竖弯钩（5画）', origin: '像两个人背靠背！左边先竖再横再提！', words: '北方、南北、北京' },
+      { ch: '鸟', py: 'niǎo', strokes: '撇、横折钩、点、竖折折钩、横（5画）', origin: '像昂首的小鸟，中间的点是小眼睛，千万别漏点！', words: '小鸟、飞鸟、海鸟' }
+    ];
+
+    const RADICAL_FAMILIES = [
+      {
+        base: '青', basePy: 'qīng',
+        combos: [
+          { rad: '氵', meaning: '和水有关', res: '清', py: 'qīng', word: '清水（清澈）' },
+          { rad: '讠', meaning: '和说话礼貌有关', res: '请', py: 'qǐng', word: '请问（请坐）' },
+          { rad: '日', meaning: '和太阳天气有关', res: '晴', py: 'qíng', word: '晴天（晴朗）' },
+          { rad: '目', meaning: '和眼睛有关', res: '睛', py: 'jīng', word: '眼睛（目不转睛）' },
+          { rad: '忄', meaning: '和心情感受有关', res: '情', py: 'qíng', word: '心情（友情）' }
+        ]
+      },
+      {
+        base: '包', basePy: 'bāo',
+        combos: [
+          { rad: '氵', meaning: '和水有关', res: '泡', py: 'pào', word: '泡泡（泡茶）' },
+          { rad: '火', meaning: '和火炮有关', res: '炮', py: 'pào', word: '鞭炮（花炮）' },
+          { rad: '⻊(足)', meaning: '和脚跑有关', res: '跑', py: 'pǎo', word: '跑步（奔跑）' },
+          { rad: '饣', meaning: '和吃饱有关', res: '饱', py: 'bǎo', word: '吃饱（饱满）' },
+          { rad: '扌', meaning: '和手抱有关', res: '抱', py: 'bào', word: '拥抱（抱起）' }
+        ]
+      },
+      {
+        base: '巴', basePy: 'bā',
+        combos: [
+          { rad: '扌', meaning: '和手拿有关', res: '把', py: 'bǎ', word: '一把伞（把手）' },
+          { rad: '父', meaning: '和长辈有关', res: '爸', py: 'bà', word: '爸爸' },
+          { rad: '口', meaning: '和嘴说有关', res: '吧', py: 'ba', word: '好吧（走吧）' },
+          { rad: '艹', meaning: '和植物有关', res: '芭', py: 'bā', word: '芭蕉（芭蕾）' }
+        ]
+      }
+    ];
+
+    const PASSAGES = [
+      {
+        id: 'p_g3', grade: '三年级', title: '《富饶的西沙群岛》（节选）',
+        sents: [
+          '西沙群岛也是鸟的天下。',
+          '岛上有一片片茂密的树林，树林里栖息着各种海鸟。',
+          '遍地都是鸟蛋。',
+          '树下堆积着一层厚厚的鸟粪，这是非常宝贵的肥料。'
+        ],
+        evIdx: 0,
+        evTask: '请先在上方短文中点击「圈画」能统领整段意思的中心句！',
+        q: '这段话围绕中心句，写了哪几样事物来说明鸟非常多？',
+        opts: ['海鸟、鸟蛋、厚厚的鸟粪', '只有大海和沙滩', '珊瑚、海参和大龙虾', '高山和冰雪'],
+        ans: 0,
+        exp: '先找第 1 句总起中心句，再看后 3 句分别写了各种海鸟、遍地鸟蛋、厚厚鸟粪！'
+      },
+      {
+        id: 'p_g4', grade: '五年级', title: '《太阳》（说明文片段）',
+        sents: [
+          '太阳离我们约有一亿五千万千米远。',
+          '到太阳上去，如果步行，日夜不停地走，差不多要走三千五百年；就是坐飞机，也要飞二十几年。',
+          '这么远，箭哪能射得到呢？'
+        ],
+        evIdx: 1,
+        evTask: '请先点击「圈画」最具体体现太阳遥远、把抽象数字变直观的举例子句子！',
+        q: '第 1、2 句综合运用了哪两种说明方法？',
+        opts: ['拟人和排比', '列数字和举例子', '反问和借代', '倒叙和插叙'],
+        ans: 1,
+        exp: '“一亿五千万千米”“三千五百年”是列数字，“步行/坐飞机去太阳”是举例子！'
+      },
+      {
+        id: 'p_g6', grade: '六年级', title: '《月夜江景》（环境描写赏析）',
+        sents: [
+          '深秋的夜风阵阵吹过，寒霜铺满了清冷的河岸。',
+          '远处渔船上微弱的灯火在江风中轻轻摇晃。',
+          '独自站在船头的游子裹紧衣襟，静静听着寒山寺悠远的钟声。'
+        ],
+        evIdx: 0,
+        evTask: '请先点击「圈画」直接交代季节并渲染清冷凄凉气氛的环境描写句！',
+        q: '画线环境描写在这段话中最核心的作用是：',
+        opts: ['介绍天气预报数据', '交代深秋时间，渲染孤寂气氛，烘托游子思乡愁绪', '说明游子忘了带伞', '仅仅为了凑字数'],
+        ans: 1,
+        exp: '环境描写四作用：交代背景、渲染气氛、烘托心情、推动情节！'
+      }
+    ];
+
+    const FEIHUA_DB = {
+      '月': [
+        { line: '举头望明月，低头思故乡。', poem: '李白《静夜思》·一年级' },
+        { line: '月落乌啼霜满天，江枫渔火对愁眠。', poem: '张继《枫桥夜泊》·五年级' },
+        { line: '明月松间照，清泉石上流。', poem: '王维《山居秋暝》·五年级' },
+        { line: '小时不识月，呼作白玉盘。', poem: '李白《古朗月行》·一年级' },
+        { line: '明月别枝惊鹊，清风半夜鸣蝉。', poem: '辛弃疾《西江月》·六年级' }
+      ],
+      '春': [
+        { line: '春眠不觉晓，处处闻啼鸟。', poem: '孟浩然《春晓》·一年级' },
+        { line: '不知细叶谁裁出，二月春风似剪刀。', poem: '贺知章《咏柳》·二年级' },
+        { line: '春色满园关不住，一枝红杏出墙来。', poem: '叶绍翁《游园不值》·六年级' },
+        { line: '春风又绿江南岸，明月何时照我还。', poem: '王安石《泊船瓜洲》·六年级' },
+        { line: '等闲识得东风面，万紫千红总是春。', poem: '朱熹《春日》·六年级' }
+      ],
+      '山': [
+        { line: '白日依山尽，黄河入海流。', poem: '王之涣《登鹳雀楼》·二年级' },
+        { line: '两岸青山相对出，孤帆一片日边来。', poem: '李白《望天门山》·三年级' },
+        { line: '不识庐山真面目，只缘身在此山中。', poem: '苏轼《题西林壁》·四年级' },
+        { line: '空山新雨后，天气晚来秋。', poem: '王维《山居秋暝》·五年级' },
+        { line: '绿树村边合，青山郭外斜。', poem: '孟浩然《过故人庄》·六年级' }
+      ],
+      '花': [
+        { line: '夜来风雨声，花落知多少。', poem: '孟浩然《春晓》·一年级' },
+        { line: '停车坐爱枫林晚，霜叶红于二月花。', poem: '杜牧《山行》·三年级' },
+        { line: '竹外桃花三两枝，春江水暖鸭先知。', poem: '苏轼《惠崇春江晚景》·三年级' },
+        { line: '借问酒家何处有，牧童遥指杏花村。', poem: '杜牧《清明》·三年级' },
+        { line: '接天莲叶无穷碧，映日荷花别样红。', poem: '杨万里《晓出净慈寺送林子方》·二年级' }
+      ]
+    };
+    const FEIHUA_DECOYS = [
+      '锄禾日当午，汗滴禾下土。', '鹅鹅鹅，曲项向天歌。',
+      '王师北定中原日，家祭无忘告乃翁。', '危楼高百尺，手可摘星辰。'
+    ];
+
+    const CN_DICT = {
+      1: ['春风', '雪花', '飞鸟', '开心', '左右', '太阳', '明白', '同学'],
+      2: ['石桥', '翠竹', '园丁', '尾巴', '辛苦', '温暖', '展现', '名胜古迹'],
+      3: ['早晨', '绒球', '荒野', '颜料', '排列', '规则', '丰收', '五彩缤纷'],
+      4: ['宽阔', '滚动', '柔和', '葡萄', '逐渐', '痕迹', '均匀', '震耳欲聋'],
+      5: ['精巧', '配合', '身段', '适宜', '白鹤', '吩咐', '爱慕', '同心协力'],
+      6: ['绿毯', '线条', '柔美', '惊叹', '回味', '洒脱', '沸腾', '排山倒海']
+    };
+
+    const ui = {
+      tab: 'pinyin',
+      ini: 'j', fin: 'ü', tone: 0,
+      hanziIdx: 0, radFamIdx: 0, radComboIdx: 0,
+      passIdx: 0, evPicked: -1, readAns: -1,
+      picTime: '星期天上午', picWho: '小明', picWhere: '绿油油的草地上', picDo: '开心地放风筝',
+      fhKey: '月', fhScore: 0, fhUsed: [], fhAiLine: '', fhLog: [], fhOpts: [],
+      dictGrade: 2, dictRunning: false, dictIdx: 0, dictPause: 6, dictCountdown: 0,
+      dictTimer: null, dictFallbackTimer: null, dictReveal: false, dictList: []
+    };
+
+    function stopDict() {
+      if (ui.dictTimer) { clearInterval(ui.dictTimer); ui.dictTimer = null; }
+      if (ui.dictFallbackTimer) { clearTimeout(ui.dictFallbackTimer); ui.dictFallbackTimer = null; }
+      ui.dictRunning = false;
+      ui.dictCountdown = 0;
+      stopSpeak();
+    }
+    window.addEventListener('beforeunload', stopDict);
+    window.addEventListener('pagehide', stopDict);
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareFeihuaRound() {
+      const pool = FEIHUA_DB[ui.fhKey] || FEIHUA_DB['月'];
+      let avail = pool.filter(p => !ui.fhUsed.includes(p.line));
+      if (!avail.length) { ui.fhUsed = []; avail = pool.slice(); }
+      // AI picks one line as rival cue if avail >= 2
+      const shuffledAvail = shuffle(avail);
+      const correct = shuffledAvail[0];
+      const aiCue = shuffledAvail[1] || pool.find(p => p.line !== correct.line) || correct;
+      ui.fhAiLine = `${aiCue.line}（${aiCue.poem}）`;
+
+      // Dynamic shuffled decoy pool combining FEIHUA_DECOYS + other categories without fhKey
+      const otherLines = [];
+      Object.keys(FEIHUA_DB).forEach(k => {
+        if (k === ui.fhKey) return;
+        FEIHUA_DB[k].forEach(it => { if (!it.line.includes(ui.fhKey)) otherLines.push(it.line); });
+      });
+      const decoyPool = shuffle(FEIHUA_DECOYS.filter(d => !d.includes(ui.fhKey)).concat(otherLines));
+      const pickedDecoys = Array.from(new Set(decoyPool)).slice(0, 3);
+      ui.fhOpts = shuffle([{ text: correct.line, poem: correct.poem, ok: true }].concat(pickedDecoys.map(d => ({ text: d, poem: '', ok: false }))));
+    }
+    prepareFeihuaRound();
+
+    function totalCnStars() {
+      const h = Math.min(6, Object.keys(store.traced).length);
+      const r = Math.min(6, Object.keys(store.radicalsDone).length);
+      const rd = Math.min(3, Object.keys(store.readDone).length);
+      const p = Math.min(3, store.poetryWins);
+      return Math.min(18, h + r + rd + p);
+    }
+
+    function bindTianzigeCanvas() {
+      const cv = document.getElementById('tzg-cv');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = 'rgba(190, 18, 60, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(130, 0); ctx.lineTo(130, 260);
+      ctx.moveTo(0, 130); ctx.lineTo(260, 130);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      let drawing = false, strokeCount = 0;
+      const pos = e => {
+        const r = cv.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+      };
+      cv.addEventListener('pointerdown', e => {
+        drawing = true; strokeCount++;
+        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+        const p = pos(e);
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      const finishStroke = () => {
+        if (!drawing) return;
+        drawing = false;
+        const ch = HANZI_LIST[ui.hanziIdx].ch;
+        if (strokeCount >= 2 && !store.traced[ch]) {
+          store.traced[ch] = true; store.xp += 15; saveStore(); syncHubActivity();
+          showToast(`✍️ 「${ch}」田字格描红打卡成功！+15 XP！`);
+          const statEl = document.getElementById('cn-stars-hud');
+          const trEl = document.getElementById('cn-traced-hud');
+          const xpEl = document.getElementById('cn-xp-hud');
+          if (statEl) statEl.textContent = `⭐ ${totalCnStars()}/18`;
+          if (trEl) trEl.textContent = `✍️ ${Object.keys(store.traced).length}`;
+          if (xpEl) xpEl.textContent = `⚡ ${store.xp}`;
+          const chip = document.querySelector(`[data-hz="${ui.hanziIdx}"]`);
+          if (chip) chip.textContent = `⭐${ch}`;
+        }
+      };
+      cv.addEventListener('pointerup', finishStroke);
+      cv.addEventListener('pointercancel', finishStroke);
+      const clr = document.getElementById('btn-tzg-clr');
+      if (clr) clr.addEventListener('click', () => render());
+    }
+
+    function runDictWord() {
+      if (!ui.dictRunning) return;
+      if (ui.dictIdx >= ui.dictList.length) {
+        stopDict();
+        ui.dictReveal = true;
+        store.dictRuns++; store.xp += 15; saveStore(); syncHubActivity();
+        showToast('🎉 本组 8 个词听写播报完毕！已为你展开核对答案！+15 XP');
+        render(); return;
+      }
+      const w = ui.dictList[ui.dictIdx];
+      ui.dictCountdown = 0;
+      render();
+
+      let countdownStarted = false;
+      const startPauseCountdown = () => {
+        if (countdownStarted || !ui.dictRunning) return;
+        countdownStarted = true;
+        if (ui.dictFallbackTimer) { clearTimeout(ui.dictFallbackTimer); ui.dictFallbackTimer = null; }
+        if (ui.dictTimer) { clearInterval(ui.dictTimer); ui.dictTimer = null; }
+        ui.dictCountdown = ui.dictPause;
+        const cdEl = document.getElementById('dict-cd-txt');
+        if (cdEl) cdEl.textContent = `✍️ 写字倒计时：${ui.dictCountdown} 秒`;
+        ui.dictTimer = setInterval(() => {
+          ui.dictCountdown--;
+          const el = document.getElementById('dict-cd-txt');
+          if (el) el.textContent = ui.dictCountdown > 0 ? `✍️ 写字倒计时：${ui.dictCountdown} 秒` : '🔊 准备播报下一个词...';
+          if (ui.dictCountdown <= 0) {
+            clearInterval(ui.dictTimer); ui.dictTimer = null;
+            ui.dictIdx++;
+            runDictWord();
+          }
+        }, 1000);
+      };
+
+      // Chain pause countdown cleanly AFTER utterance finishes (with 7s fallback if TTS silenced/blocked)
+      ui.dictFallbackTimer = setTimeout(startPauseCountdown, 7000);
+      speakZh(`第 ${ui.dictIdx + 1} 个词：${w}。再来一遍：${w}`, 0.78, startPauseCountdown);
+    }
+
+    function render() {
+      syncEye();
+      const pyRes = buildPinyin(ui.ini, ui.fin, ui.tone);
+      const hz = HANZI_LIST[ui.hanziIdx];
+      const rf = RADICAL_FAMILIES[ui.radFamIdx];
+      const rc = rf.combos[ui.radComboIdx] || rf.combos[0];
+      const pass = PASSAGES[ui.passIdx];
+      const stars = totalCnStars();
+      const eyeOn = document.body.classList.contains('eye-care');
+
+      document.getElementById('app').innerHTML = `
+        <header class="hero">
+          <div>
+            <h1>📜 1–6 年级语文互动工坊（拼音 · 描红 · 阅读 · 飞花令）</h1>
+            <p>借鉴洪恩识字、悟空拼音、叫叫阅读「圈画找原文」与学而思古诗词飞花令，全学段动手学活语文！</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-n" id="cn-stars-hud">⭐ ${stars}/18</div><div class="hstat-l">语文工坊星</div></div>
+            <div class="hstat"><div class="hstat-n" id="cn-traced-hud">✍️ ${Object.keys(store.traced).length}</div><div class="hstat-l">已描红汉字</div></div>
+            <div class="hstat"><div class="hstat-n" id="cn-xp-hud">⚡ ${store.xp}</div><div class="hstat-l">语文 XP</div></div>
+            <button type="button" class="eye-pill" id="btn-cn-eye" aria-pressed="${eyeOn}" aria-label="切换护眼模式">${eyeOn ? '🌿 暖纸' : '☀️ 晴空'}</button>
+          </div>
+        </header>
+
+        <nav class="tab-bar no-print" role="tablist" aria-label="语文互动工坊">
+          <button type="button" class="tab-btn ${ui.tab === 'pinyin' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'pinyin'}" data-tab="pinyin">🔤 拼音磁吸拼读</button>
+          <button type="button" class="tab-btn ${ui.tab === 'hanzi' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'hanzi'}" data-tab="hanzi">✍️ 田字格描红 &amp; 偏旁拼字</button>
+          <button type="button" class="tab-btn ${ui.tab === 'read' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'read'}" data-tab="read">📖 阅读圈画 &amp; 看图写话</button>
+          <button type="button" class="tab-btn ${ui.tab === 'poetry' ? 'active' : ''}" role="tab" aria-selected="${ui.tab === 'poetry'}" data-tab="poetry">🏮 飞花令 &amp; 语音听写</button>
+        </nav>
+
+        <main>
+          ${ui.tab === 'pinyin' ? `
+            <section class="card">
+              <h2>🔤 拼音磁吸拼读实验室 &amp; 四声过山车（G1–2 启蒙神器）</h2>
+              <p class="sub-txt">严格遵循部编版普通话拼读规则！自动拦截非法拼法，真实演示 <b>j q x y + ü 脱帽</b> 与标调口诀！</p>
+              <div class="py-stage ${pyRes.valid ? '' : 'invalid'}">
+                <div style="font-size:14px;font-weight:800;color:${pyRes.valid ? '#0F766E' : '#BE123C'};">${esc(ui.ini)}（读“${esc(INI_READ[ui.ini] || ui.ini)}”）＋ ${esc(ui.fin)}（读“${esc(FIN_READ[ui.fin] || ui.fin)}”）＋ ${esc(TONE_LABELS[ui.tone])}</div>
+                <div class="py-big">${esc(pyRes.syllable)}${pyRes.readChar ? ` <span style="font-size:28px;color:#0369A1;">（如：${esc(pyRes.readChar)}）</span>` : ''}</div>
+                <div style="margin:6px 0 12px;font-size:14px;font-weight:900;color:${!pyRes.valid || pyRes.droppedHat ? '#BE123C' : '#047857'};">${!pyRes.valid ? '🚫 拼音小警报：' : pyRes.droppedHat ? '🎩 魔法变身：' : '💡 标调规律：'}${esc(pyRes.rule)}</div>
+                <svg width="260" height="58" viewBox="0 0 260 58" aria-label="四声声调曲线" style="display:block;margin:0 auto 10px;max-width:100%;height:auto;">
+                  <path d="${ui.tone === 0 ? 'M25,20 L235,20' : ui.tone === 1 ? 'M25,46 L235,14' : ui.tone === 2 ? 'M25,28 L130,48 L235,18' : 'M25,14 L235,48'}" fill="none" stroke="${pyRes.valid ? '#0F766E' : '#BE123C'}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <button type="button" class="btn amber" id="btn-py-speak">🔊 听普通话呼读音与规则</button>
+              </div>
+              <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">① 选择声母：</div>
+              <div class="chip-row">${INITIALS.map(i => `<button type="button" class="chip ${ui.ini === i ? 'active' : ''}" data-ini="${i}">${i}</button>`).join('')}</div>
+              <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">② 选择韵母（含 ie / üe / ün）：</div>
+              <div class="chip-row">${FINALS.map(f => `<button type="button" class="chip ${ui.fin === f ? 'active' : ''}" data-fin="${f}">${f}</button>`).join('')}</div>
+              <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">③ 选择四声过山车：</div>
+              <div class="chip-row">${TONE_LABELS.map((t, ti) => `<button type="button" class="chip ${ui.tone === ti ? 'active' : ''}" data-tone="${ti}">${t}</button>`).join('')}</div>
+            </section>
+          ` : ''}
+
+          ${ui.tab === 'hanzi' ? `
+            <div class="grid-2 no-print">
+              <section class="card">
+                <h2>✍️ 田字格笔顺手写描红板（支持打印 A4 字帖）</h2>
+                <p class="sub-txt">选一个核心汉字，先听笔顺与字源故事，再在红色田字格内用手/鼠标描红练字！</p>
+                <div class="chip-row">
+                  ${HANZI_LIST.map((h, i) => `<button type="button" class="chip ${ui.hanziIdx === i ? 'active' : ''}" data-hz="${i}">${store.traced[h.ch] ? '⭐' : ''}${h.ch}</button>`).join('')}
+                </div>
+                <div class="tzg-box">
+                  <div class="tzg-bg-char">${esc(hz.ch)}</div>
+                  <canvas class="tzg-cv" id="tzg-cv" width="260" height="260"></canvas>
+                </div>
+                <div style="text-align:center;margin-bottom:10px;">
+                  <div style="font-size:17px;font-weight:900;">${esc(hz.ch)}（${esc(hz.py)}）· 笔顺：${esc(hz.strokes)}</div>
+                  <div style="font-size:13.5px;color:var(--sub);font-weight:700;margin-top:4px;">🌱 字源记忆：${esc(hz.origin)}</div>
+                  <div style="font-size:13px;color:#0F766E;font-weight:800;margin-top:3px;">组词：${esc(hz.words)}</div>
+                </div>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn amber" id="btn-hz-speak">🔊 听笔顺与字源</button>
+                  <button type="button" class="btn ghost" id="btn-tzg-clr">🧹 重写一遍</button>
+                  <button type="button" class="btn blue" id="btn-print-tzg">🖨️ 打印 A4 田字格字帖</button>
+                </div>
+              </section>
+
+              <section class="card">
+                <h2>🧩 偏旁部首乐高拼字工坊（形旁表意！）</h2>
+                <p class="sub-txt">汉字是最聪明的积木：声旁表读音，形旁表意思！组合不同偏旁秒记形近字家族：</p>
+                <div class="chip-row">
+                  ${RADICAL_FAMILIES.map((f, i) => `<button type="button" class="chip ${ui.radFamIdx === i ? 'active' : ''}" data-rfam="${i}">字族「${f.base}」</button>`).join('')}
+                </div>
+                <div class="py-stage" style="background:#FFFBEB;border-color:#F59E0B;">
+                  <div style="font-size:20px;font-weight:900;color:#92400E;">偏旁「${esc(rc.rad)}」（${esc(rc.meaning)}）＋「${esc(rf.base)}」＝</div>
+                  <div class="py-big" style="color:#B45309;">${esc(rc.res)} <span style="font-size:24px;">(${esc(rc.py)})</span></div>
+                  <div style="font-size:15px;font-weight:900;color:#78350F;margin-top:4px;">✨ 经典词组：${esc(rc.word)}</div>
+                </div>
+                <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">点偏旁拼出新汉字（集齐解锁星星）：</div>
+                <div class="chip-row">
+                  ${rf.combos.map((c, ci) => `<button type="button" class="chip ${ui.radComboIdx === ci ? 'active' : ''}" data-rcombo="${ci}">${store.radicalsDone[c.res] ? '⭐ ' : ''}${c.rad} → ${c.res}</button>`).join('')}
+                </div>
+              </section>
+            </div>
+            <div class="print-copybook">
+              <h2 style="margin:0 0 6px;">田字格手写描红字帖 · 「${esc(hz.ch)}」（${esc(hz.py)}）— ${esc(hz.strokes)}</h2>
+              <p style="margin:0 0 12px;">字源：${esc(hz.origin)} ｜ 组词：${esc(hz.words)}</p>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;">
+                ${Array.from({ length: 18 }, (_, i) => `<div class="copy-cell" style="color:${i < 6 ? 'rgba(0,0,0,0.22)' : 'transparent'};">${esc(hz.ch)}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.tab === 'read' ? `
+            <div class="grid-2">
+              <section class="card">
+                <h2>📖 叫叫式阅读「圈画找原文依据」（G3–6）</h2>
+                <p class="sub-txt">好阅读绝不蒙选项！先在短文中<b>点击圈画</b>最精准的原句依据，再答理解题（双对才解锁星星）：</p>
+                <div class="chip-row">
+                  ${PASSAGES.map((p, i) => `<button type="button" class="chip ${ui.passIdx === i ? 'active' : ''}" data-pass="${i}">${store.readDone[p.id] ? '⭐ ' : ''}${p.grade} · ${p.title}</button>`).join('')}
+                </div>
+                <div style="font-weight:900;font-size:14px;color:#92400E;margin-bottom:8px;">🖍️ 第 1 步：${esc(pass.evTask)}</div>
+                <div class="passage-box">
+                  ${pass.sents.map((s, si) => {
+                    const cls = ui.readAns !== -1 && si === pass.evIdx ? 'sent-span correct-ev' : (ui.evPicked === si ? 'sent-span picked' : 'sent-span');
+                    return `<span class="${cls}" data-ev="${si}" role="button" tabindex="0" aria-pressed="${ui.evPicked === si}">${esc(s)}</span>`;
+                  }).join(' ')}
+                </div>
+                ${ui.evPicked !== -1 ? `
+                  <div style="font-weight:900;font-size:15px;margin-bottom:8px;">
+                    ${ui.evPicked === pass.evIdx ? '✅ 圈画精准命中原文依据！' : '💡 已标记句子（如需满星，可重新点击上方最精准的依据句后再答题）！'}<br/>
+                    🎯 第 2 步：${esc(pass.q)}
+                  </div>
+                  ${pass.opts.map((o, oi) => {
+                    let cls = 'opt-btn';
+                    if (ui.readAns !== -1) {
+                      if (oi === pass.ans) cls += ' ok';
+                      else if (oi === ui.readAns) cls += ' bad';
+                    }
+                    return `<button type="button" class="${cls}" data-ropt="${oi}" ${ui.readAns !== -1 ? 'disabled' : ''}>${'ABCD'[oi]}. ${esc(o)}</button>`;
+                  }).join('')}
+                  ${ui.readAns !== -1 ? `
+                    <div class="info-banner">
+                      <div>${ui.readAns === pass.ans && ui.evPicked === pass.evIdx ? '🏆 圈画与理解双满分！' : ui.readAns === pass.ans ? '👏 选项答对啦！不过原文圈画还没对准绿色高亮那一句，重做一次拿满星吧！' : '💪 再仔细读读绿色高亮的依据句，点下方按钮重试一次！'}</div>
+                      <div style="margin-top:4px;">📖 解析：${esc(pass.exp)}</div>
+                      ${(ui.readAns !== pass.ans || ui.evPicked !== pass.evIdx) ? `<div style="margin-top:8px;"><button type="button" class="btn amber" id="btn-read-retry">🔄 重做本题冲满分</button></div>` : ''}
+                    </div>
+                  ` : ''}
+                ` : `<div class="info-banner">👆 先点一下上方短文里你觉得最关键的那句话，解锁答题区！</div>`}
+              </section>
+
+              <section class="card">
+                <h2>🖼️ 低年级看图写话「四要素拼装器」（G1–2）</h2>
+                <p class="sub-txt">把「时间 + 人物 + 地点 + 动作心情」拼在一起，30 秒造出满分看图写话好句！</p>
+                <svg width="100%" height="130" viewBox="0 0 360 130" aria-label="草地放风筝场景插画" style="border-radius:16px;background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 60%,#86EFAC 60%,#4ADE80 100%);margin-bottom:10px;max-width:100%;height:auto;">
+                  <circle cx="305" cy="32" r="18" fill="#FDE047"></circle>
+                  <polygon points="220,25 245,42 220,60 195,42" fill="#F43F5E" stroke="#FFF" stroke-width="2"></polygon>
+                  <line x1="220" y1="60" x2="145" y2="96" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"></line>
+                  <circle cx="135" cy="84" r="11" fill="#FDBA74"></circle>
+                  <rect x="126" y="95" width="18" height="24" rx="6" fill="#0369A1"></rect>
+                </svg>
+                <div class="chip-row">
+                  ${['星期天上午','春暖花开的周末','放学后'].map(t => `<button type="button" class="chip ${ui.picTime === t ? 'active' : ''}" data-pt="${t}">${t}</button>`).join('')}
+                </div>
+                <div class="chip-row">
+                  ${['小明','小红和妹妹','我和好朋友'].map(w => `<button type="button" class="chip ${ui.picWho === w ? 'active' : ''}" data-pw="${w}">${w}</button>`).join('')}
+                </div>
+                <div class="chip-row">
+                  ${['绿油油的草地上','阳光明媚的公园里','清澈的小河边'].map(l => `<button type="button" class="chip ${ui.picWhere === l ? 'active' : ''}" data-pl="${l}">${l}</button>`).join('')}
+                </div>
+                <div class="chip-row">
+                  ${['开心地放风筝','欢快地追蝴蝶','兴高采烈地野餐'].map(d => `<button type="button" class="chip ${ui.picDo === d ? 'active' : ''}" data-pd="${d}">${d}</button>`).join('')}
+                </div>
+                <div class="py-stage" style="text-align:left;">
+                  <div style="font-size:13px;font-weight:900;color:#0F766E;margin-bottom:4px;">✨ 我的满分看图写话：</div>
+                  <div style="font-size:18px;font-weight:900;color:#0F172A;">${esc(`${ui.picTime}，${ui.picWho}在${ui.picWhere}${ui.picDo}，心里像吃了蜜一样甜！`)}</div>
+                  <button type="button" class="btn amber" id="btn-pic-speak" style="margin-top:10px;">🔊 朗读我写的好句</button>
+                </div>
+              </section>
+            </div>
+          ` : ''}
+
+          ${ui.tab === 'poetry' ? `
+            <div class="grid-2">
+              <section class="card">
+                <h2>🏮 跨年级古诗词「飞花令」AI 对战（G1–6）</h2>
+                <p class="sub-txt">AI 诗童先出一句，你来接含有同一关键字的部编版小学经典名句！<b>连续答对 3 轮</b>即大胜（答错连胜归零哦）！</p>
+                <div class="chip-row">
+                  ${Object.keys(FEIHUA_DB).map(k => `<button type="button" class="chip ${ui.fhKey === k ? 'active' : ''}" data-fh="${k}">令字「${k}」</button>`).join('')}
+                </div>
+                <div class="py-stage">
+                  <div style="font-size:14px;font-weight:900;color:#0F766E;">当前令字：【${esc(ui.fhKey)}】 · 连胜进度：${ui.fhScore} / 3</div>
+                  <div style="font-size:13.5px;font-weight:800;color:#0369A1;margin-top:5px;">🤖 AI 诗童出句：${esc(ui.fhAiLine)}</div>
+                  <div style="font-size:15.5px;font-weight:900;margin-top:6px;">轮到你接含有「${esc(ui.fhKey)}」字的诗句：</div>
+                </div>
+                ${ui.fhOpts.map((o, oi) => `<button type="button" class="opt-btn" data-fho="${oi}">${'ABCD'[oi]}. ${esc(o.text)}</button>`).join('')}
+                ${ui.fhLog.length ? `<div class="info-banner">${ui.fhLog.slice(0, 3).map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
+              </section>
+
+              <section class="card">
+                <h2>🎙️ 语文自动语音报听写机（解放家长双手！）</h2>
+                <p class="sub-txt">选年级与写字停顿秒数，电脑逐词朗读 2 遍并在播报结束后开始写字倒计时，听写完一键核对答案！</p>
+                <div class="chip-row">
+                  ${[1,2,3,4,5,6].map(g => `<button type="button" class="chip ${ui.dictGrade === g ? 'active' : ''}" data-dg="${g}" ${ui.dictRunning ? 'disabled' : ''}>${g} 年级词库</button>`).join('')}
+                </div>
+                <div class="chip-row">
+                  ${[4, 6, 8, 10].map(sec => `<button type="button" class="chip ${ui.dictPause === sec ? 'active' : ''}" data-dp="${sec}" ${ui.dictRunning ? 'disabled' : ''}>停顿 ${sec} 秒</button>`).join('')}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                  ${!ui.dictRunning
+                    ? `<button type="button" class="btn amber" id="btn-dict-start">▶ 开始语音报听写（8 词）</button>`
+                    : `<button type="button" class="btn" id="btn-dict-stop" style="background:#BE123C;">⏹ 停止报听写</button>`}
+                  <button type="button" class="btn blue" id="btn-dict-rev">${ui.dictReveal ? '🙈 隐藏答案' : '👁️ 一键亮出校对答案'}</button>
+                </div>
+                ${ui.dictRunning ? `
+                  <div class="py-stage">
+                    <div style="font-size:18px;font-weight:900;">🔊 正在报第 ${ui.dictIdx + 1} / ${ui.dictList.length} 词，请写在练习本上！</div>
+                    <div id="dict-cd-txt" style="font-size:15px;font-weight:900;color:#B45309;margin-top:6px;">${ui.dictCountdown > 0 ? `✍️ 写字倒计时：${ui.dictCountdown} 秒` : '🎙️ 朗读播报中...'}</div>
+                  </div>
+                ` : ''}
+                ${ui.dictReveal ? `
+                  <div class="info-banner">
+                    <div style="margin-bottom:6px;">📋 ${ui.dictGrade} 年级本组听写校对单（点击任意词可重听）：</div>
+                    <div class="chip-row" style="margin:0;">
+                      ${(ui.dictList.length ? ui.dictList : CN_DICT[ui.dictGrade]).map(w => `<button type="button" class="chip" data-sayw="${esc(w)}">${esc(w)}</button>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </section>
+            </div>
+          ` : ''}
+        </main>
+      `;
+
+      const eyeBtn = document.getElementById('btn-cn-eye');
+      if (eyeBtn) eyeBtn.addEventListener('click', () => {
+        const next = !document.body.classList.contains('eye-care');
+        try { localStorage.setItem(SHARED_EYE_KEY, next ? '1' : '0'); } catch (_) {}
+        syncEye();
+        window.dispatchEvent(new CustomEvent('studyhub-eye-change', { detail: next }));
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { stopDict(); ui.tab = b.dataset.tab; render(); }));
+
+      if (ui.tab === 'pinyin') {
+        document.querySelectorAll('[data-ini]').forEach(b => b.addEventListener('click', () => { ui.ini = b.dataset.ini; render(); }));
+        document.querySelectorAll('[data-fin]').forEach(b => b.addEventListener('click', () => { ui.fin = b.dataset.fin; render(); }));
+        document.querySelectorAll('[data-tone]').forEach(b => b.addEventListener('click', () => { ui.tone = Number(b.dataset.tone); render(); }));
+        const spk = document.getElementById('btn-py-speak');
+        if (spk) spk.addEventListener('click', () => {
+          if (!pyRes.valid) {
+            speakZh(pyRes.rule, 0.88);
+          } else {
+            const iniCh = INI_READ[ui.ini] || ui.ini;
+            const finCh = FIN_READ[ui.fin] || ui.fin;
+            const resRead = pyRes.readChar ? `拼读像汉字「${pyRes.readChar}」。` : '';
+            speakZh(`声母${iniCh}，韵母${finCh}，${TONE_LABELS[ui.tone].slice(0, 2)}。${resRead}${pyRes.rule}`, 0.85);
+          }
+        });
+      }
+
+      if (ui.tab === 'hanzi') {
+        document.querySelectorAll('[data-hz]').forEach(b => b.addEventListener('click', () => { ui.hanziIdx = Number(b.dataset.hz); render(); }));
+        const hzSpk = document.getElementById('btn-hz-speak');
+        if (hzSpk) hzSpk.addEventListener('click', () => speakZh(`${hz.ch}，笔顺是${hz.strokes}。${hz.origin}`, 0.86));
+        const prt = document.getElementById('btn-print-tzg');
+        if (prt) prt.addEventListener('click', () => window.print());
+        document.querySelectorAll('[data-rfam]').forEach(b => b.addEventListener('click', () => { ui.radFamIdx = Number(b.dataset.rfam); ui.radComboIdx = 0; render(); }));
+        document.querySelectorAll('[data-rcombo]').forEach(b => b.addEventListener('click', () => {
+          ui.radComboIdx = Number(b.dataset.rcombo);
+          const item = RADICAL_FAMILIES[ui.radFamIdx].combos[ui.radComboIdx];
+          if (item && !store.radicalsDone[item.res]) {
+            store.radicalsDone[item.res] = true; store.xp += 10; saveStore(); syncHubActivity();
+            showToast(`🧩 拼出「${item.res}」(${item.word})！+10 XP！`);
+          }
+          speakZh(`${item.res}，${item.word}`, 0.86);
+          render();
+        }));
+        bindTianzigeCanvas();
+      }
+
+      if (ui.tab === 'read') {
+        document.querySelectorAll('[data-pass]').forEach(b => b.addEventListener('click', () => { ui.passIdx = Number(b.dataset.pass); ui.evPicked = -1; ui.readAns = -1; render(); }));
+        document.querySelectorAll('[data-ev]').forEach(sp => {
+          const pick = () => { if (ui.readAns !== -1) return; ui.evPicked = Number(sp.dataset.ev); render(); };
+          sp.addEventListener('click', pick);
+          sp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        });
+        document.querySelectorAll('[data-ropt]').forEach(b => b.addEventListener('click', () => {
+          ui.readAns = Number(b.dataset.ropt);
+          if (ui.readAns === pass.ans && ui.evPicked === pass.evIdx && !store.readDone[pass.id]) {
+            store.readDone[pass.id] = true; store.xp += 20; saveStore(); syncHubActivity();
+            showToast('📖 阅读圈画与理解双满分！+20 XP！');
+          }
+          render();
+        }));
+        const retryBtn = document.getElementById('btn-read-retry');
+        if (retryBtn) retryBtn.addEventListener('click', () => { ui.evPicked = -1; ui.readAns = -1; render(); });
+        document.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', () => { ui.picTime = b.dataset.pt; render(); }));
+        document.querySelectorAll('[data-pw]').forEach(b => b.addEventListener('click', () => { ui.picWho = b.dataset.pw; render(); }));
+        document.querySelectorAll('[data-pl]').forEach(b => b.addEventListener('click', () => { ui.picWhere = b.dataset.pl; render(); }));
+        document.querySelectorAll('[data-pd]').forEach(b => b.addEventListener('click', () => { ui.picDo = b.dataset.pd; render(); }));
+        const ps = document.getElementById('btn-pic-speak');
+        if (ps) ps.addEventListener('click', () => speakZh(`${ui.picTime}，${ui.picWho}在${ui.picWhere}${ui.picDo}，心里像吃了蜜一样甜！`, 0.86));
+      }
+
+      if (ui.tab === 'poetry') {
+        document.querySelectorAll('[data-fh]').forEach(b => b.addEventListener('click', () => {
+          ui.fhKey = b.dataset.fh; ui.fhScore = 0; ui.fhUsed = []; ui.fhLog = []; prepareFeihuaRound(); render();
+        }));
+        document.querySelectorAll('[data-fho]').forEach(b => b.addEventListener('click', () => {
+          const opt = ui.fhOpts[Number(b.dataset.fho)];
+          if (!opt) return;
+          if (opt.ok) {
+            ui.fhScore++;
+            ui.fhUsed.push(opt.text);
+            ui.fhLog.unshift(`✅ 妙句！${opt.text}（${opt.poem}）`);
+            speakZh(opt.text, 0.88);
+            if (ui.fhScore >= 3) {
+              store.poetryWins++; store.xp += 25; saveStore(); syncHubActivity();
+              showToast('🏆 飞花令三连胜大获全胜！+25 XP！');
+              ui.fhScore = 0; ui.fhUsed = [];
+            }
+            prepareFeihuaRound();
+          } else {
+            ui.fhScore = 0;
+            ui.fhLog.unshift(`❌ 「${opt.text}」里不含「${ui.fhKey}」字，连胜归零！重新发起三连胜挑战！`);
+            prepareFeihuaRound();
+          }
+          render();
+        }));
+
+        document.querySelectorAll('[data-dg]').forEach(b => b.addEventListener('click', () => { ui.dictGrade = Number(b.dataset.dg); ui.dictList = []; ui.dictReveal = false; render(); }));
+        document.querySelectorAll('[data-dp]').forEach(b => b.addEventListener('click', () => { ui.dictPause = Number(b.dataset.dp); render(); }));
+        const revBtn = document.getElementById('btn-dict-rev');
+        if (revBtn) revBtn.addEventListener('click', () => { ui.dictReveal = !ui.dictReveal; render(); });
+        document.querySelectorAll('[data-sayw]').forEach(b => b.addEventListener('click', () => speakZh(b.dataset.sayw, 0.8)));
+
+        const startD = document.getElementById('btn-dict-start');
+        if (startD) startD.addEventListener('click', () => {
+          stopDict();
+          ui.dictList = shuffle(CN_DICT[ui.dictGrade]);
+          ui.dictIdx = 0; ui.dictRunning = true; ui.dictReveal = false;
+          runDictWord();
+        });
+        const stopD = document.getElementById('btn-dict-stop');
+        if (stopD) stopD.addEventListener('click', () => { stopDict(); render(); });
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
