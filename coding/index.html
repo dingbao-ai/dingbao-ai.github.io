@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–6 年级少儿编程智能 IDE（积木 ↔ Python + 语法检测 + 代码解释） · Study Hub</title>
+  <title>Python 趣味编程大冒险（1–6 年级 · 动画学语法 + 实时沙盒 + 积木迷宫） · Study Hub</title>
   <style>
     :root {
       --bg: linear-gradient(155deg, #0F172A 0%, #1E293B 55%, #1E1B4B 100%);
@@ -35,7 +35,7 @@
     .pill.gold { background: rgba(245, 158, 11, 0.24); border-color: #FBBF24; color: #FDE047; }
     .pill.eye-btn { cursor: pointer; font-family: inherit; }
     .wrap { max-width: 1120px; margin: 18px auto 96px; padding: 0 16px; }
-    .chap-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
+    .chap-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }
     .chap-btn {
       border: 2px solid rgba(148,163,184,0.34); background: rgba(30,41,59,0.78); color: #E2E8F0;
       border-radius: 16px; padding: 10px 6px; cursor: pointer; min-height: 76px;
@@ -201,9 +201,218 @@
       padding: 8px 12px; border-radius: 12px; background: #FFFBEB; border: 1.5px solid #F59E0B;
       color: #78350F; font-size: 13px; font-weight: 900; margin-bottom: 10px;
     }
-    @media (max-width: 820px) {
+
+    /* Animated Syntax Theater & Live Python Sandbox */
+    .syn-two-col { grid-template-columns: 1.04fr 1.16fr; }
+    .syn-theater-box { display: flex; flex-direction: column; gap: 8px; }
+    .an-param-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 12px; padding: 7px 10px;
+    }
+    body.eye-care .an-param-bar { background: #F3E8CE; }
+    .an-param-btn {
+      border: 1.5px solid #D97706; background: #FFF; color: #92400E; border-radius: 999px;
+      padding: 4px 11px; min-height: 36px; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    }
+    .an-param-btn.active { background: #D97706; color: #FFF; }
+    .an-canvas {
+      background: linear-gradient(145deg, #0F172A 0%, #1E1B4B 100%);
+      border: 2.5px solid #38BDF8; border-radius: 18px; padding: 14px; color: #F8FAFC;
+      min-height: 224px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+    .an-boxes-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+    .an-varbox {
+      min-width: 118px; background: linear-gradient(180deg, #1E293B, #0F172A);
+      border: 2.5px solid #38BDF8; border-radius: 16px; padding: 10px 12px; text-align: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+    .an-varbox.glow { border-color: #FDE047; box-shadow: 0 0 18px rgba(253, 224, 71, 0.55); }
+    .an-var-tag {
+      display: inline-block; background: #F59E0B; color: #451A03; border-radius: 8px;
+      padding: 2px 9px; font-size: 12px; font-weight: 900; margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .an-var-val { font-size: 22px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #38BDF8; }
+    .an-var-val.str { color: #FDE047; }
+    .an-old { font-size: 13px; color: #94A3B8; text-decoration: line-through; }
+    .an-var-type { font-size: 11px; color: #94A3B8; margin-top: 3px; font-weight: 800; }
+    .an-calc-bubble {
+      align-self: center; background: rgba(124, 58, 237, 0.28); border: 2px solid #A78BFA;
+      border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 900; color: #EDE9FE;
+      display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;
+    }
+    .an-calc-note { font-size: 11.5px; background: #7C3AED; color: #FFF; padding: 2px 8px; border-radius: 999px; }
+
+    /* C2 Conditional Gates */
+    .an-train-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+      background: rgba(56, 189, 248, 0.16); border: 1.5px solid #38BDF8; border-radius: 12px;
+      padding: 6px 12px; font-size: 13.5px; font-weight: 900;
+    }
+    .an-train-badge { background: #FDE047; color: #451A03; padding: 2px 10px; border-radius: 8px; font-family: ui-monospace, monospace; }
+    .an-gates { display: flex; flex-direction: column; gap: 7px; }
+    .an-gate {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 13px;
+      background: rgba(30, 41, 59, 0.85); border: 2px solid #334155; transition: all 0.2s;
+    }
+    .an-gate.st-pass, .an-gate.st-win { background: rgba(6, 95, 70, 0.45); border-color: #34D399; box-shadow: 0 0 14px rgba(52, 211, 153, 0.35); }
+    .an-gate.st-fail { background: rgba(136, 19, 55, 0.35); border-color: #FB7185; opacity: 0.78; }
+    .an-gate.st-skip { opacity: 0.45; }
+    .an-light { font-size: 20px; }
+    .an-gate-info { flex: 1; min-width: 0; }
+    .an-gate-title { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 900; color: #F8FAFC; }
+    .an-gate-out { font-size: 12px; color: #BAE6FD; font-weight: 700; }
+    .an-train-here { font-size: 22px; }
+
+    /* C7 Loop Conveyor Belt */
+    .an-loop-hud { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .an-dial {
+      min-width: 112px; background: rgba(30, 41, 59, 0.9); border: 2px solid #6366F1;
+      border-radius: 14px; padding: 7px 12px; text-align: center;
+    }
+    .an-belt { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+    .an-belt-slot {
+      min-width: 64px; padding: 8px 6px; border-radius: 13px; text-align: center;
+      background: rgba(30, 41, 59, 0.85); border: 2px solid #475569; color: #CBD5E1;
+    }
+    .an-belt-slot.done { border-color: #34D399; background: rgba(6, 95, 70, 0.35); color: #A7F3D0; }
+    .an-belt-slot.active { border-color: #FDE047; background: rgba(180, 83, 9, 0.45); color: #FEF08A; box-shadow: 0 0 14px rgba(253, 224, 71, 0.45); }
+
+    /* C4 List Train Cars */
+    .an-train-cars { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .an-car {
+      min-width: 82px; background: #1E293B; border: 2.5px solid #38BDF8; border-radius: 14px;
+      padding: 8px 8px 6px; text-align: center; position: relative;
+    }
+    .an-car.spot { border-color: #FDE047; background: rgba(180, 83, 9, 0.4); box-shadow: 0 0 18px rgba(253, 224, 71, 0.55); }
+    .an-car.fresh { border-color: #34D399; background: rgba(6, 95, 70, 0.42); }
+    .an-car-val { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 900; color: #F8FAFC; margin: 2px 0; }
+    .an-car-idx {
+      background: #F59E0B; color: #451A03; border-radius: 7px; padding: 2px 6px;
+      font-size: 11px; font-weight: 900; display: inline-block; margin-top: 3px;
+    }
+
+    /* C5 Function Magic Factory */
+    .an-factory { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; align-items: center; }
+    .an-pipe { background: rgba(30, 41, 59, 0.85); border: 2px dashed #38BDF8; border-radius: 14px; padding: 8px; text-align: center; }
+    .an-pipe.out { border-color: #34D399; }
+    .an-ball {
+      margin-top: 5px; display: inline-block; background: #0284C7; color: #FFF; font-weight: 900;
+      padding: 5px 10px; border-radius: 999px; font-family: ui-monospace, monospace; font-size: 13px;
+    }
+    .an-ball.out { background: #059669; }
+    .an-machine {
+      background: linear-gradient(145deg, #312E81, #1E1B4B); border: 2.5px solid #818CF8;
+      border-radius: 16px; padding: 10px 8px; text-align: center;
+    }
+    .an-machine.active { border-color: #FDE047; box-shadow: 0 0 18px rgba(253, 224, 71, 0.4); }
+    .an-gear { font-size: 28px; display: inline-block; }
+    .an-gear.spin { animation: spinGear 1.8s linear infinite; }
+
+    /* Shared Animation Screen, Synced Code Strip & Caption */
+    .an-screen { background: #020617; border: 1.5px solid #334155; border-radius: 12px; overflow: hidden; }
+    .an-screen-bar { background: #1E293B; color: #94A3B8; font-size: 11px; font-weight: 900; padding: 4px 10px; }
+    .an-screen-body { padding: 7px 10px; min-height: 36px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #34D399; }
+    .an-screen-line { font-weight: 800; }
+    .an-code-strip {
+      background: #0F172A; border-radius: 13px; padding: 8px 10px; border: 2px solid #1E293B;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: #CBD5E1;
+    }
+    .an-code-line { display: flex; gap: 8px; padding: 3px 6px; border-radius: 7px; white-space: pre; overflow-x: auto; }
+    .an-code-line.cur { background: rgba(250, 204, 21, 0.25); color: #FEF08A; font-weight: 900; }
+    .an-code-arrow { min-width: 22px; text-align: center; color: #94A3B8; }
+    .an-caption {
+      background: #E0F2FE; border: 2px solid #0284C7; color: #0C4A6E; border-radius: 13px;
+      padding: 10px 12px; font-size: 14px; font-weight: 800; line-height: 1.55;
+    }
+    body.eye-care .an-caption { background: #EFE6CF; border-color: #B45309; color: #3D2E14; }
+    .an-step-dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .an-dot {
+      width: 32px; height: 32px; border-radius: 999px; border: 2px solid #CBD5E1; background: #FFF;
+      color: #475569; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .an-dot.done { background: #DCFCE7; border-color: #10B981; color: #065F46; }
+    .an-dot.cur { background: #0369A1; border-color: #0369A1; color: #FFF; transform: scale(1.1); }
+
+    /* Right Side Playground & 3-Tier Challenge UI */
+    .syn-mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .syn-tab {
+      border: 2px solid #CBD5E1; background: #FFF; color: #334155; border-radius: 12px;
+      padding: 8px 6px; min-height: 44px; font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+    body.eye-care .syn-tab:not(.active) { background: #FCF8EE; border-color: #CBB991; }
+    .syn-tab.active { background: linear-gradient(135deg, #0369A1, #3730A3); border-color: #0369A1; color: #FFF; }
+    .syn-tab.chal:not(.active) { border-color: #F59E0B; background: #FFFBEB; color: #92400E; }
+    .remix-card {
+      background: #ECFDF5; border: 1.5px solid #10B981; border-radius: 14px; padding: 10px 12px;
+    }
+    body.eye-care .remix-card { background: #EFEAD8; border-color: #6B8E55; }
+    .remix-ideas { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; font-weight: 700; color: #065F46; }
+    body.eye-care .remix-ideas { color: #2D4024; }
+    .chal-card {
+      background: #EEF2FF; border: 2px solid #6366F1; border-radius: 14px; padding: 11px 13px;
+    }
+    body.eye-care .chal-card { background: #EFE6CF; border-color: #7C3AED; }
+    .chal-verdict { border-radius: 13px; padding: 10px 13px; margin-bottom: 8px; }
+    .chal-verdict.pass { background: #DCFCE7; border: 2px solid #059669; color: #064E3B; }
+    .chal-verdict.nudge { background: #FFFBEB; border: 2px solid #F59E0B; color: #78350F; }
+    .syn-output-idle {
+      border-radius: 13px; padding: 11px 13px; background: #F1F5F9; border: 1.5px dashed #94A3B8;
+      color: #475569; font-size: 13px; font-weight: 700; text-align: center;
+    }
+    .syn-console { background: #020617; border: 2px solid #334155; border-radius: 14px; overflow: hidden; }
+    .syn-console-head {
+      background: #1E293B; color: #E2E8F0; padding: 6px 12px; font-size: 12px; font-weight: 900;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .syn-console-body {
+      padding: 10px 12px; min-height: 46px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px; line-height: 1.6;
+    }
+    .syn-out-line { color: #34D399; font-weight: 800; white-space: pre-wrap; }
+    .syn-err-line { color: #FDA4AF; font-weight: 800; white-space: pre-wrap; }
+    .syn-mem-panel {
+      margin-top: 8px; background: #F0F9FF; border: 1.5px solid #7DD3FC; border-radius: 13px; padding: 9px 11px;
+    }
+    body.eye-care .syn-mem-panel { background: #F5EEDB; border-color: #CBB991; }
+    .syn-mem-grid { display: flex; gap: 7px; flex-wrap: wrap; }
+    .syn-mem-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px;
+      background: #FFF; border: 1.5px solid #38BDF8; font-size: 12.5px; font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .syn-mem-chip.fn { border-color: #8B5CF6; background: #F5F3FF; }
+    .syn-mem-name { color: #B45309; }
+    .syn-mem-val { color: #0F172A; }
+    .syn-mem-type { font-size: 10.5px; background: #E0F2FE; color: #0369A1; padding: 1px 6px; border-radius: 999px; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.78); opacity: 0.25; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes boxShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-1.5deg); }
+      75% { transform: translateX(5px) rotate(1.5deg); }
+    }
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .pop { animation: popIn 0.34s ease-out; }
+    .shake { animation: boxShake 0.42s ease-in-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .shake, .an-gear.spin { animation: none !important; }
+    }
+    @media (max-width: 960px) {
+      .chap-strip { grid-template-columns: repeat(4, 1fr); }
+      .two-col, .syn-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
       .chap-strip { grid-template-columns: repeat(3, 1fr); }
-      .two-col { grid-template-columns: 1fr; }
+      .an-factory { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .stage-card { padding: 14px 12px; }
@@ -388,7 +597,7 @@
         <ol class="sh-crumb">
           <li><a href="/">🏠 奇幻学习乐园</a></li>
           <li class="sh-crumb-sep" aria-hidden="true">›</li>
-          <li class="sh-crumb-cur" aria-current="page"><span>🤖</span><span>1–6 年级少儿编程实验室</span></li>
+          <li class="sh-crumb-cur" aria-current="page"><span>🤖</span><span>Python 趣味编程大冒险（1–6 年级）</span></li>
         </ol>
       </nav>
     </div>
@@ -431,12 +640,12 @@
       <div style="display:flex;align-items:center;gap:10px;">
         <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0E7490,#3730A3);display:grid;place-items:center;font-size:24px;">🤖</div>
         <div>
-          <div style="font-weight:900;font-size:16px;">1–6 年级少儿编程智能 IDE（积木 ↔ Python）</div>
-          <div style="font-size:12px;color:#CBD5E1;">IDE 智能自动补全 · 实时语法检测纠错 · 逐行代码 &amp; AI 导师讲解 · 单步调试 · 海龟画图</div>
+          <div style="font-weight:900;font-size:16px;">Python 趣味编程大冒险（1–6 年级）</div>
+          <div style="font-size:12px;color:#CBD5E1;">5 大语法互动动画剧场 · 旁侧真 Python 沙盒 · 不会写一键出题 · 积木↔迷宫 · 海龟画图</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span class="pill gold" id="hud-stars">⭐ 0 / 18</span>
+        <span class="pill gold" id="hud-stars">⭐ 0 / 21</span>
         <span class="pill" id="hud-xp">⚡ XP 0</span>
         <button type="button" class="pill eye-btn" id="btn-code-eye" aria-pressed="false" aria-label="切换护眼模式">☀️ 晴空</button>
       </div>
@@ -448,6 +657,2541 @@
     <section class="stage-card" id="stage-card"></section>
   </main>
 
+  <!-- PY_MODULES_START -->
+  <script>
+/* Safe, zero-eval Mini-Python Interpreter, Linter & Kid-Friendly Explainer
+ * Runs 100% locally in-browser (iPad Safari safe, no lookbehind regex, no eval/Function).
+ */
+(function (global) {
+  'use strict';
+
+  function hasChinesePunct(code) { return /[：（）“”‘’，；\u3000]/.test(String(code || '')); }
+  function fixChinesePunct(code) {
+    return String(code || '')
+      .replace(/：/g, ':').replace(/（/g, '(').replace(/）/g, ')')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/，/g, ',').replace(/；/g, ';').replace(/\u3000/g, '  ');
+  }
+  function indentOf(s) {
+    const m = String(s || '').match(/^\s*/);
+    return m ? m[0].replace(/\t/g, '    ').length : 0;
+  }
+
+  // ---------- Tokenizer for a single Python statement/expression ----------
+  function tokenize(src, lineNo) {
+    const tokens = [];
+    let i = 0;
+    const len = src.length;
+    const KEYWORDS = new Set(['True', 'False', 'None', 'and', 'or', 'not', 'in', 'if', 'elif', 'else', 'for', 'while', 'def', 'return', 'break', 'continue', 'pass']);
+    while (i < len) {
+      const ch = src[i];
+      if (ch === ' ' || ch === '\t' || ch === '\r') { i++; continue; }
+      if (ch === '#') break;
+      // f-string: f"..." or f'...'
+      if ((ch === 'f' || ch === 'F') && i + 1 < len && (src[i + 1] === '"' || src[i + 1] === "'")) {
+        const q = src[i + 1];
+        i += 2;
+        let val = '';
+        let closed = false;
+        while (i < len) {
+          if (src[i] === '\\' && i + 1 < len) {
+            const nxt = src[i + 1];
+            val += nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+            i += 2; continue;
+          }
+          if (src[i] === q) { closed = true; i++; break; }
+          val += src[i++];
+        }
+        if (!closed) throw { line: lineNo, msg: `第 ${lineNo} 行 f-string 引号没有闭合哦！` };
+        tokens.push({ type: 'fstr', value: val });
+        continue;
+      }
+      // normal string
+      if (ch === '"' || ch === "'") {
+        const q = ch;
+        i++;
+        let val = '';
+        let closed = false;
+        while (i < len) {
+          if (src[i] === '\\' && i + 1 < len) {
+            const nxt = src[i + 1];
+            val += nxt === 'n' ? '\n' : nxt === 't' ? '\t' : nxt;
+            i += 2; continue;
+          }
+          if (src[i] === q) { closed = true; i++; break; }
+          val += src[i++];
+        }
+        if (!closed) throw { line: lineNo, msg: `第 ${lineNo} 行文字引号没有成对闭合哦！` };
+        tokens.push({ type: 'str', value: val });
+        continue;
+      }
+      // number
+      if (/[0-9]/.test(ch)) {
+        let start = i;
+        let hasDot = false;
+        while (i < len && (/[0-9]/.test(src[i]) || (!hasDot && src[i] === '.' && i + 1 < len && /[0-9]/.test(src[i + 1])))) {
+          if (src[i] === '.') hasDot = true;
+          i++;
+        }
+        if (i < len && /[a-zA-Z_]/.test(src[i])) {
+          throw { line: lineNo, msg: `第 ${lineNo} 行：变量名不能以数字开头哦（例如 "${src.slice(start, i + 2)}"）！` };
+        }
+        tokens.push({ type: 'num', value: Number(src.slice(start, i)) });
+        continue;
+      }
+      // identifier / keyword
+      if (/[a-zA-Z_]/.test(ch)) {
+        let start = i;
+        while (i < len && /[a-zA-Z0-9_]/.test(src[i])) i++;
+        const word = src.slice(start, i);
+        tokens.push({ type: KEYWORDS.has(word) ? 'kw' : 'id', value: word });
+        continue;
+      }
+      // two-char operators
+      const two = src.slice(i, i + 2);
+      if (['==', '!=', '<=', '>=', '//', '**', '+=', '-=', '*=', '/='].includes(two)) {
+        tokens.push({ type: 'op', value: two });
+        i += 2; continue;
+      }
+      // single-char operators & punctuation
+      if ('+-*/%<>=()[],:.'.includes(ch)) {
+        tokens.push({ type: 'op', value: ch });
+        i++; continue;
+      }
+      if (/[\u4e00-\u9fa5]/.test(ch)) {
+        throw { line: lineNo, msg: `第 ${lineNo} 行发现未加引号的中文「${ch}」：文字内容需要放进英文引号 "" 里，变量名请用英文字母！` };
+      }
+      throw { line: lineNo, msg: `第 ${lineNo} 行发现无法识别的符号「${ch}」` };
+    }
+    tokens.push({ type: 'eof', value: '' });
+    return tokens;
+  }
+
+  // ---------- Expression Recursive-Descent Parser ----------
+  function parseExpressionFromTokens(tokens, lineNo, startPos) {
+    let pos = startPos || 0;
+    const peek = (k) => tokens[Math.min(pos + (k || 0), tokens.length - 1)];
+    const eat = (type, val) => {
+      const t = peek();
+      if (type && t.type !== type) throw { line: lineNo, msg: `第 ${lineNo} 行语法有误：缺少 ${val || type}` };
+      if (val !== undefined && t.value !== val) throw { line: lineNo, msg: `第 ${lineNo} 行语法有误：预期 "${val}"，但看到 "${t.value || '行尾'}"` };
+      pos++;
+      return t;
+    };
+
+    function parseOr() {
+      let left = parseAnd();
+      while (peek().type === 'kw' && peek().value === 'or') {
+        pos++;
+        left = { type: 'logic', op: 'or', left, right: parseAnd(), line: lineNo };
+      }
+      return left;
+    }
+    function parseAnd() {
+      let left = parseNot();
+      while (peek().type === 'kw' && peek().value === 'and') {
+        pos++;
+        left = { type: 'logic', op: 'and', left, right: parseNot(), line: lineNo };
+      }
+      return left;
+    }
+    function parseNot() {
+      if (peek().type === 'kw' && peek().value === 'not') {
+        pos++;
+        return { type: 'unary', op: 'not', arg: parseNot(), line: lineNo };
+      }
+      return parseCompare();
+    }
+    function parseCompare() {
+      let left = parseAdd();
+      const ops = [];
+      const comps = [];
+      while (true) {
+        const t = peek();
+        if (t.type === 'op' && ['==', '!=', '<', '<=', '>', '>='].includes(t.value)) {
+          pos++;
+          ops.push(t.value);
+          comps.push(parseAdd());
+        } else if (t.type === 'kw' && t.value === 'in') {
+          pos++;
+          ops.push('in');
+          comps.push(parseAdd());
+        } else if (t.type === 'kw' && t.value === 'not' && peek(1).type === 'kw' && peek(1).value === 'in') {
+          pos += 2;
+          ops.push('not in');
+          comps.push(parseAdd());
+        } else {
+          break;
+        }
+      }
+      if (!ops.length) return left;
+      return { type: 'compare', left, ops, comps, line: lineNo };
+    }
+    function parseAdd() {
+      let left = parseMul();
+      while (peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = peek().value; pos++;
+        left = { type: 'bin', op, left, right: parseMul(), line: lineNo };
+      }
+      return left;
+    }
+    function parseMul() {
+      let left = parseUnary();
+      while (peek().type === 'op' && ['*', '/', '//', '%'].includes(peek().value)) {
+        const op = peek().value; pos++;
+        left = { type: 'bin', op, left, right: parseUnary(), line: lineNo };
+      }
+      return left;
+    }
+    function parseUnary() {
+      if (peek().type === 'op' && (peek().value === '-' || peek().value === '+')) {
+        const op = peek().value; pos++;
+        return { type: 'unary', op, arg: parseUnary(), line: lineNo };
+      }
+      return parsePow();
+    }
+    function parsePow() {
+      let base = parsePostfix();
+      if (peek().type === 'op' && peek().value === '**') {
+        pos++;
+        return { type: 'bin', op: '**', left: base, right: parseUnary(), line: lineNo };
+      }
+      return base;
+    }
+    function parsePostfix() {
+      let node = parseAtom();
+      while (true) {
+        if (peek().type === 'op' && peek().value === '(') {
+          pos++;
+          const args = [];
+          if (!(peek().type === 'op' && peek().value === ')')) {
+            while (true) {
+              args.push(parseOr());
+              if (peek().type === 'op' && peek().value === ',') { pos++; if (peek().type === 'op' && peek().value === ')') break; }
+              else break;
+            }
+          }
+          eat('op', ')');
+          node = { type: 'call', callee: node, args, line: lineNo };
+        } else if (peek().type === 'op' && peek().value === '[') {
+          pos++;
+          let start = null, end = null, isSlice = false;
+          if (peek().type === 'op' && peek().value === ':') {
+            isSlice = true; pos++;
+            if (!(peek().type === 'op' && peek().value === ']')) end = parseOr();
+          } else {
+            start = parseOr();
+            if (peek().type === 'op' && peek().value === ':') {
+              isSlice = true; pos++;
+              if (!(peek().type === 'op' && peek().value === ']')) end = parseOr();
+            }
+          }
+          eat('op', ']');
+          node = isSlice
+            ? { type: 'slice', obj: node, start, end, line: lineNo }
+            : { type: 'index', obj: node, index: start, line: lineNo };
+        } else if (peek().type === 'op' && peek().value === '.') {
+          pos++;
+          const prop = eat('id').value;
+          node = { type: 'attr', obj: node, prop, line: lineNo };
+        } else {
+          break;
+        }
+      }
+      return node;
+    }
+    function parseAtom() {
+      const t = peek();
+      if (t.type === 'num') { pos++; return { type: 'lit', value: t.value, line: lineNo }; }
+      if (t.type === 'str') { pos++; return { type: 'lit', value: t.value, line: lineNo }; }
+      if (t.type === 'fstr') { pos++; return { type: 'fstr', template: t.value, line: lineNo }; }
+      if (t.type === 'kw' && t.value === 'True') { pos++; return { type: 'lit', value: true, line: lineNo }; }
+      if (t.type === 'kw' && t.value === 'False') { pos++; return { type: 'lit', value: false, line: lineNo }; }
+      if (t.type === 'kw' && t.value === 'None') { pos++; return { type: 'lit', value: null, line: lineNo }; }
+      if (t.type === 'id') { pos++; return { type: 'var', name: t.value, line: lineNo }; }
+      if (t.type === 'op' && t.value === '(') {
+        pos++;
+        const e = parseOr();
+        eat('op', ')');
+        return e;
+      }
+      if (t.type === 'op' && t.value === '[') {
+        pos++;
+        const items = [];
+        if (!(peek().type === 'op' && peek().value === ']')) {
+          while (true) {
+            items.push(parseOr());
+            if (peek().type === 'op' && peek().value === ',') { pos++; if (peek().type === 'op' && peek().value === ']') break; }
+            else break;
+          }
+        }
+        eat('op', ']');
+        return { type: 'list', items, line: lineNo };
+      }
+      throw { line: lineNo, msg: `第 ${lineNo} 行表达式写得不太完整（看到 "${t.value || '行尾'}"），检查一下括号或引号吧！` };
+    }
+
+    const expr = parseOr();
+    return { expr, nextPos: pos };
+  }
+
+  function parseSingleExpr(str, lineNo) {
+    const toks = tokenize(str, lineNo);
+    const { expr, nextPos } = parseExpressionFromTokens(toks, lineNo, 0);
+    if (toks[nextPos].type !== 'eof') {
+      throw { line: lineNo, msg: `第 ${lineNo} 行多余内容 "${toks[nextPos].value}"，请检查语法！` };
+    }
+    return expr;
+  }
+
+  // ---------- Block-Indented Statement Parser ----------
+  function stripTrailingComment(raw) {
+    let inQ = null;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (inQ) {
+        if (ch === '\\') { i++; continue; }
+        if (ch === inQ) inQ = null;
+      } else {
+        if (ch === '"' || ch === "'") inQ = ch;
+        else if (ch === '#') return raw.slice(0, i);
+      }
+    }
+    return raw;
+  }
+
+  function parseProgram(code) {
+    const rawLines = String(code || '').split('\n');
+    const lines = [];
+    for (let i = 0; i < rawLines.length; i++) {
+      const noComment = stripTrailingComment(rawLines[i]);
+      const trimmed = noComment.trim();
+      if (!trimmed) continue;
+      lines.push({ lineNo: i + 1, indent: indentOf(rawLines[i]), text: trimmed, raw: rawLines[i] });
+    }
+
+    let idx = 0;
+    function parseBlock(minIndent) {
+      const stmts = [];
+      if (idx >= lines.length || lines[idx].indent < minIndent) return stmts;
+      const blockIndent = lines[idx].indent;
+      while (idx < lines.length) {
+        const cur = lines[idx];
+        if (cur.indent < blockIndent) break;
+        if (cur.indent > blockIndent) {
+          throw { line: cur.lineNo, msg: `第 ${cur.lineNo} 行缩进多出啦！请和上一句左对齐（不需要多余空格）。` };
+        }
+        stmts.push(parseStmt(blockIndent));
+      }
+      return stmts;
+    }
+
+    function parseSuite(parentIndent, parentLine, kwName) {
+      if (idx >= lines.length || lines[idx].indent <= parentIndent) {
+        throw { line: parentLine, msg: `第 ${parentLine} 行的 ${kwName} 下面缺少缩进代码（请换行并缩进 4 空格）！` };
+      }
+      return parseBlock(parentIndent + 1);
+    }
+
+    function parseStmt(baseIndent) {
+      const cur = lines[idx];
+      const ln = cur.lineNo;
+      const t = cur.text;
+
+      // if / elif / else
+      if (/^if\b/.test(t)) {
+        if (!t.endsWith(':')) throw { line: ln, msg: `第 ${ln} 行 if 条件末尾漏掉了英文冒号 :` };
+        const condStr = t.slice(2, -1).trim();
+        if (!condStr) throw { line: ln, msg: `第 ${ln} 行 if 后面缺少判断条件哦！` };
+        idx++;
+        const branches = [{ cond: parseSingleExpr(condStr, ln), body: parseSuite(baseIndent, ln, 'if'), line: ln }];
+        let elseBody = [];
+        while (idx < lines.length && lines[idx].indent === baseIndent) {
+          const nt = lines[idx].text;
+          const nln = lines[idx].lineNo;
+          if (/^elif\b/.test(nt)) {
+            if (!nt.endsWith(':')) throw { line: nln, msg: `第 ${nln} 行 elif 末尾漏掉了英文冒号 :` };
+            const ec = nt.slice(4, -1).trim();
+            idx++;
+            branches.push({ cond: parseSingleExpr(ec, nln), body: parseSuite(baseIndent, nln, 'elif'), line: nln });
+          } else if (/^else\s*:$/.test(nt)) {
+            idx++;
+            elseBody = parseSuite(baseIndent, nln, 'else');
+            break;
+          } else {
+            break;
+          }
+        }
+        return { type: 'if', branches, elseBody, line: ln };
+      }
+
+      if (/^(elif|else)\b/.test(t)) {
+        throw { line: ln, msg: `第 ${ln} 行的 ${t.split(/[\s:]/)[0]} 前面缺少与之对齐的 if 哦！` };
+      }
+
+      // for var in expr:
+      if (/^for\b/.test(t)) {
+        if (!t.endsWith(':')) throw { line: ln, msg: `第 ${ln} 行 for 循环末尾漏掉了英文冒号 :` };
+        const fm = t.match(/^for\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+in\s+(.+):$/);
+        if (!fm) throw { line: ln, msg: `第 ${ln} 行 for 循环格式应为：for i in range(5): 或 for item in bag:` };
+        idx++;
+        const body = parseSuite(baseIndent, ln, 'for');
+        return { type: 'for', varName: fm[1], iter: parseSingleExpr(fm[2].trim(), ln), body, line: ln };
+      }
+
+      // while cond:
+      if (/^while\b/.test(t)) {
+        if (!t.endsWith(':')) throw { line: ln, msg: `第 ${ln} 行 while 循环末尾漏掉了英文冒号 :` };
+        const condStr = t.slice(5, -1).trim();
+        if (!condStr) throw { line: ln, msg: `第 ${ln} 行 while 后面缺少循环条件哦！` };
+        idx++;
+        const body = parseSuite(baseIndent, ln, 'while');
+        return { type: 'while', cond: parseSingleExpr(condStr, ln), body, line: ln };
+      }
+
+      // def name(params):
+      if (/^def\b/.test(t)) {
+        if (!t.endsWith(':')) throw { line: ln, msg: `第 ${ln} 行 def 函数末尾漏掉了英文冒号 :` };
+        const dm = t.match(/^def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^)]*)\)\s*:$/);
+        if (!dm) throw { line: ln, msg: `第 ${ln} 行函数定义格式应为：def 函数名(参数):` };
+        const paramList = dm[2].trim() ? dm[2].split(',').map(p => p.trim()) : [];
+        for (const p of paramList) {
+          if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(p)) {
+            throw { line: ln, msg: `第 ${ln} 行函数参数「${p}」必须是英文字母开头的变量名哦！` };
+          }
+        }
+        idx++;
+        const body = parseSuite(baseIndent, ln, 'def');
+        return { type: 'def', name: dm[1], params: paramList, body, line: ln };
+      }
+
+      idx++;
+      if (t === 'pass') return { type: 'pass', line: ln };
+      if (t === 'break') return { type: 'break', line: ln };
+      if (t === 'continue') return { type: 'continue', line: ln };
+      if (/^return\b/.test(t)) {
+        const rest = t.slice(6).trim();
+        return { type: 'return', expr: rest ? parseSingleExpr(rest, ln) : null, line: ln };
+      }
+
+      // Assignment / augmented assignment / index assignment vs expression statement
+      const toks = tokenize(t, ln);
+      // Find top-level assignment operator (=, +=, -=, *=, /=)
+      let depth = 0, assignIdx = -1, assignOp = null;
+      for (let k = 0; k < toks.length; k++) {
+        const tk = toks[k];
+        if (tk.type === 'op' && (tk.value === '(' || tk.value === '[')) depth++;
+        else if (tk.type === 'op' && (tk.value === ')' || tk.value === ']')) depth--;
+        else if (depth === 0 && tk.type === 'op' && ['=', '+=', '-=', '*=', '/='].includes(tk.value)) {
+          assignIdx = k; assignOp = tk.value; break;
+        }
+      }
+      if (assignIdx !== -1) {
+        const lhsToks = toks.slice(0, assignIdx).concat([{ type: 'eof', value: '' }]);
+        const rhsToks = toks.slice(assignIdx + 1);
+        const { expr: rhs, nextPos } = parseExpressionFromTokens(rhsToks, ln, 0);
+        if (rhsToks[nextPos].type !== 'eof') {
+          throw { line: ln, msg: `第 ${ln} 行等号右边有多余内容 "${rhsToks[nextPos].value}"` };
+        }
+        if (lhsToks.length === 2 && lhsToks[0].type === 'id') {
+          return { type: 'assign', name: lhsToks[0].value, op: assignOp, expr: rhs, line: ln };
+        }
+        const { expr: lhs, nextPos: lnp } = parseExpressionFromTokens(lhsToks, ln, 0);
+        if (lhsToks[lnp].type === 'eof' && lhs.type === 'index') {
+          return { type: 'index_assign', target: lhs, op: assignOp, expr: rhs, line: ln };
+        }
+        throw { line: ln, msg: `第 ${ln} 行等号左边只能放变量名（或列表元素如 bag[0]）哦！` };
+      }
+
+      const { expr, nextPos } = parseExpressionFromTokens(toks, ln, 0);
+      if (toks[nextPos].type !== 'eof') {
+        throw { line: ln, msg: `第 ${ln} 行「${t}」写法有误：检查一下括号、逗号或拼写！` };
+      }
+      return { type: 'expr', expr, line: ln };
+    }
+
+    if (lines.length && lines[0].indent > 0) {
+      throw { line: lines[0].lineNo, msg: `第 ${lines[0].lineNo} 行开头多出了空格，第一条代码需要顶格写哦！` };
+    }
+    const body = parseBlock(0);
+    if (idx < lines.length) {
+      throw { line: lines[idx].lineNo, msg: `第 ${lines[idx].lineNo} 行缩进对齐有误，请检查空格数量！` };
+    }
+    return body;
+  }
+
+  // ---------- Python Value Formatter & Truthiness ----------
+  function pyBool(v) {
+    if (v === null || v === undefined || v === false || v === 0 || v === '') return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return true;
+  }
+  function pyRepr(v) {
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') return String(Number.isInteger(v) ? v : Number(v.toFixed(6)));
+    if (typeof v === 'string') return `'${v.replace(/'/g, "\\'")}'`;
+    if (Array.isArray(v)) return '[' + v.map(pyRepr).join(', ') + ']';
+    if (v && v.__pyFunc) return `<function ${v.name}>`;
+    return String(v);
+  }
+  function pyStr(v) {
+    if (typeof v === 'string') return v;
+    return pyRepr(v);
+  }
+  function pyTypeName(v) {
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return 'bool';
+    if (typeof v === 'number') return Number.isInteger(v) ? 'int' : 'float';
+    if (typeof v === 'string') return 'str';
+    if (Array.isArray(v)) return 'list';
+    if (v && v.__pyFunc) return 'function';
+    return typeof v;
+  }
+  function pyEqual(a, b) {
+    if (Array.isArray(a) && Array.isArray(b)) {
+      return a.length === b.length && a.every((x, i) => pyEqual(x, b[i]));
+    }
+    return a === b;
+  }
+
+  // ---------- Safe Evaluator ----------
+  function runPython(code, opts) {
+    const maxSteps = (opts && opts.maxSteps) || 600;
+    const maxDepth = (opts && opts.maxDepth) || 25;
+    const outputs = [];
+    const globalEnv = Object.create(null);
+    if (opts && opts.presetGlobals) {
+      Object.keys(opts.presetGlobals).forEach(k => { globalEnv[k] = opts.presetGlobals[k]; });
+    }
+    let steps = 0;
+    let ast = [];
+    try {
+      if (hasChinesePunct(code)) {
+        throw { line: 1, msg: '检测到中文标点符号（如 ：（）“”），先点上方「🔧 一键修复」再运行吧！' };
+      }
+      ast = parseProgram(code);
+    } catch (e) {
+      return { ok: false, outputs, vars: [], functions: [], ast: [], error: e && e.msg ? e : { line: 1, msg: String(e) } };
+    }
+
+    function tick(ln) {
+      if (++steps > maxSteps) {
+        throw { line: ln, msg: `循环或运行步数超过 ${maxSteps} 步啦！检查一下 while 条件或循环范围是不是死循环了哦！` };
+      }
+    }
+
+    const BUILTINS = {
+      print: (args) => {
+        if (outputs.length >= 120) throw { line: 0, msg: '屏幕输出超过 120 行啦，减少一点循环次数吧！' };
+        outputs.push(args.map(pyStr).join(' '));
+        return null;
+      },
+      len: (args, ln) => {
+        if (args.length !== 1) throw { line: ln, msg: 'len() 需要传入 1 个列表或文字哦！' };
+        const x = args[0];
+        if (typeof x === 'string' || Array.isArray(x)) return x.length;
+        throw { line: ln, msg: `第 ${ln} 行：数字不能用 len() 数长度，请传入列表或文字！` };
+      },
+      range: (args, ln) => {
+        let start = 0, stop = 0, step = 1;
+        if (args.length === 1) stop = Number(args[0]);
+        else if (args.length === 2) { start = Number(args[0]); stop = Number(args[1]); }
+        else if (args.length === 3) { start = Number(args[0]); stop = Number(args[1]); step = Number(args[2]); }
+        else throw { line: ln, msg: 'range() 接受 1 到 3 个整数参数，如 range(5) 或 range(1, 6)' };
+        if (!Number.isInteger(start) || !Number.isInteger(stop) || !Number.isInteger(step) || step === 0) {
+          throw { line: ln, msg: 'range() 里的参数必须是整数且步长不能为 0！' };
+        }
+        const out = [];
+        if (step > 0) {
+          for (let v = start; v < stop && out.length < 300; v += step) out.push(v);
+        } else {
+          for (let v = start; v > stop && out.length < 300; v += step) out.push(v);
+        }
+        return out;
+      },
+      str: (args) => (args.length ? pyStr(args[0]) : ''),
+      int: (args, ln) => {
+        const n = parseInt(args[0], 10);
+        if (Number.isNaN(n)) throw { line: ln, msg: `第 ${ln} 行：无法把 "${args[0]}" 转成整数 int` };
+        return n;
+      },
+      float: (args, ln) => {
+        const n = Number(args[0]);
+        if (Number.isNaN(n)) throw { line: ln, msg: `第 ${ln} 行：无法把 "${args[0]}" 转成小数 float` };
+        return n;
+      },
+      abs: (args) => Math.abs(Number(args[0] || 0)),
+      round: (args) => Math.round(Number(args[0] || 0)),
+      sum: (args, ln) => {
+        if (!Array.isArray(args[0])) throw { line: ln, msg: 'sum() 需要传入一个数字列表，如 sum([1, 2, 3])' };
+        return args[0].reduce((a, b) => a + Number(b), 0);
+      },
+      max: (args) => {
+        const arr = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+        return Math.max.apply(null, arr.map(Number));
+      },
+      min: (args) => {
+        const arr = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+        return Math.min.apply(null, arr.map(Number));
+      },
+      type: (args) => `<class '${pyTypeName(args[0])}'>`
+    };
+
+    function lookup(env, name, ln) {
+      if (Object.prototype.hasOwnProperty.call(env, name)) return env[name];
+      if (Object.prototype.hasOwnProperty.call(globalEnv, name)) return globalEnv[name];
+      if (Object.prototype.hasOwnProperty.call(BUILTINS, name)) return { __builtin: name };
+      throw { line: ln, msg: `第 ${ln} 行：还没见过变量或函数 "${name}" 哦！是不是忘记先给它赋值，或者拼错了？` };
+    }
+
+    function evalExpr(node, env, depth) {
+      tick(node.line || 0);
+      if (node.type === 'lit') return node.value;
+      if (node.type === 'var') return lookup(env, node.name, node.line);
+      if (node.type === 'list') return node.items.map(it => evalExpr(it, env, depth));
+      if (node.type === 'fstr') {
+        return node.template.replace(/\{([^{}]+)\}/g, (_, inner) => {
+          const e = parseSingleExpr(inner.trim(), node.line);
+          return pyStr(evalExpr(e, env, depth));
+        });
+      }
+      if (node.type === 'unary') {
+        const v = evalExpr(node.arg, env, depth);
+        if (node.op === 'not') return !pyBool(v);
+        if (node.op === '-') return -Number(v);
+        return +Number(v);
+      }
+      if (node.type === 'logic') {
+        const lv = evalExpr(node.left, env, depth);
+        if (node.op === 'and') return pyBool(lv) ? evalExpr(node.right, env, depth) : lv;
+        return pyBool(lv) ? lv : evalExpr(node.right, env, depth);
+      }
+      if (node.type === 'compare') {
+        let cur = evalExpr(node.left, env, depth);
+        for (let i = 0; i < node.ops.length; i++) {
+          const nxt = evalExpr(node.comps[i], env, depth);
+          const op = node.ops[i];
+          let ok = false;
+          if (op === '==') ok = pyEqual(cur, nxt);
+          else if (op === '!=') ok = !pyEqual(cur, nxt);
+          else if (op === '<') ok = cur < nxt;
+          else if (op === '<=') ok = cur <= nxt;
+          else if (op === '>') ok = cur > nxt;
+          else if (op === '>=') ok = cur >= nxt;
+          else if (op === 'in') ok = Array.isArray(nxt) ? nxt.some(x => pyEqual(x, cur)) : (typeof nxt === 'string' && nxt.includes(String(cur)));
+          else if (op === 'not in') ok = !(Array.isArray(nxt) ? nxt.some(x => pyEqual(x, cur)) : (typeof nxt === 'string' && nxt.includes(String(cur))));
+          if (!ok) return false;
+          cur = nxt;
+        }
+        return true;
+      }
+      if (node.type === 'bin') {
+        const l = evalExpr(node.left, env, depth);
+        const r = evalExpr(node.right, env, depth);
+        const op = node.op;
+        if (op === '+') {
+          if (typeof l === 'string' && typeof r === 'string') return l + r;
+          if (typeof l === 'number' && typeof r === 'number') return l + r;
+          if (Array.isArray(l) && Array.isArray(r)) return l.concat(r);
+          throw { line: node.line, msg: `第 ${node.line} 行：${pyTypeName(l)} 和 ${pyTypeName(r)} 不能直接用 + 相加哦！文字和数字拼接时请用 str(...) 转换！` };
+        }
+        if (op === '*') {
+          if (typeof l === 'string' && typeof r === 'number') return l.repeat(Math.max(0, Math.min(80, Math.floor(r))));
+          if (typeof l === 'number' && typeof r === 'string') return r.repeat(Math.max(0, Math.min(80, Math.floor(l))));
+          if (typeof l === 'number' && typeof r === 'number') return l * r;
+          throw { line: node.line, msg: `第 ${node.line} 行：不支持的乘法类型组合` };
+        }
+        if (op === '-') return Number(l) - Number(r);
+        if (op === '/') {
+          if (Number(r) === 0) throw { line: node.line, msg: `第 ${node.line} 行：不能除以 0 哦！` };
+          return Number(l) / Number(r);
+        }
+        if (op === '//') {
+          if (Number(r) === 0) throw { line: node.line, msg: `第 ${node.line} 行：不能除以 0 哦！` };
+          return Math.floor(Number(l) / Number(r));
+        }
+        if (op === '%') {
+          if (Number(r) === 0) throw { line: node.line, msg: `第 ${node.line} 行：取余不能除以 0 哦！` };
+          return ((Number(l) % Number(r)) + Number(r)) % Number(r);
+        }
+        if (op === '**') return Math.pow(Number(l), Math.min(20, Number(r)));
+      }
+      if (node.type === 'index') {
+        const obj = evalExpr(node.obj, env, depth);
+        let idx = evalExpr(node.index, env, depth);
+        if (!Array.isArray(obj) && typeof obj !== 'string') throw { line: node.line, msg: `第 ${node.line} 行：只有列表或文字才能用 [下标] 取值哦！` };
+        if (idx < 0) idx = obj.length + idx;
+        if (idx < 0 || idx >= obj.length) {
+          throw { line: node.line, msg: `第 ${node.line} 行：下标越界啦！列表只有 ${obj.length} 项，合法下标是 0 到 ${Math.max(0, obj.length - 1)}！` };
+        }
+        return obj[idx];
+      }
+      if (node.type === 'slice') {
+        const obj = evalExpr(node.obj, env, depth);
+        const s = node.start ? evalExpr(node.start, env, depth) : 0;
+        const e = node.end ? evalExpr(node.end, env, depth) : obj.length;
+        return obj.slice(s, e);
+      }
+      if (node.type === 'attr') {
+        const obj = evalExpr(node.obj, env, depth);
+        return { __bound: true, obj, prop: node.prop };
+      }
+      if (node.type === 'call') {
+        const callee = evalExpr(node.callee, env, depth);
+        const args = node.args.map(a => evalExpr(a, env, depth));
+        if (callee && callee.__builtin) {
+          return BUILTINS[callee.__builtin](args, node.line);
+        }
+        if (callee && callee.__bound) {
+          const { obj, prop } = callee;
+          if (Array.isArray(obj)) {
+            if (prop === 'append') { if (args.length !== 1) throw { line: node.line, msg: '.append() 需要 1 个参数' }; obj.push(args[0]); return null; }
+            if (prop === 'pop') return obj.length ? obj.pop() : null;
+            if (prop === 'remove') { const fi = obj.findIndex(x => pyEqual(x, args[0])); if (fi !== -1) obj.splice(fi, 1); return null; }
+            if (prop === 'insert') { obj.splice(Number(args[0]), 0, args[1]); return null; }
+            if (prop === 'count') return obj.filter(x => pyEqual(x, args[0])).length;
+            if (prop === 'reverse') { obj.reverse(); return null; }
+            if (prop === 'sort') { obj.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)); return null; }
+          }
+          if (typeof obj === 'string') {
+            if (prop === 'upper') return obj.toUpperCase();
+            if (prop === 'lower') return obj.toLowerCase();
+            if (prop === 'strip') return obj.trim();
+            if (prop === 'replace') return obj.split(String(args[0] || '')).join(String(args[1] || ''));
+            if (prop === 'count') return obj.split(String(args[0] || '')).length - 1;
+          }
+          throw { line: node.line, msg: `第 ${node.line} 行：${pyTypeName(obj)} 不支持 .${prop}() 方法哦！` };
+        }
+        if (callee && callee.__pyFunc) {
+          if (depth >= maxDepth) throw { line: node.line, msg: `函数 ${callee.name} 嵌套调用太深啦（超过 ${maxDepth} 层）！` };
+          if (args.length !== callee.params.length) {
+            throw { line: node.line, msg: `第 ${node.line} 行：函数 ${callee.name}() 需要 ${callee.params.length} 个参数，但你传了 ${args.length} 个！` };
+          }
+          const localEnv = Object.create(null);
+          callee.params.forEach((p, idx) => { localEnv[p] = args[idx]; });
+          const sig = execBlock(callee.body, localEnv, depth + 1);
+          return sig && sig.type === 'return' ? sig.value : null;
+        }
+        throw { line: node.line, msg: `第 ${node.line} 行：它不是可调用的函数哦！` };
+      }
+      return null;
+    }
+
+    function applyAug(oldVal, op, rhs, ln) {
+      if (op === '=') return rhs;
+      if (op === '+=') {
+        if (typeof oldVal === 'string' && typeof rhs === 'string') return oldVal + rhs;
+        if (Array.isArray(oldVal) && Array.isArray(rhs)) return oldVal.concat(rhs);
+        return Number(oldVal) + Number(rhs);
+      }
+      if (op === '-=') return Number(oldVal) - Number(rhs);
+      if (op === '*=') return typeof oldVal === 'string' ? oldVal.repeat(Math.max(0, Math.floor(rhs))) : Number(oldVal) * Number(rhs);
+      if (op === '/=') { if (Number(rhs) === 0) throw { line: ln, msg: '不能除以 0！' }; return Number(oldVal) / Number(rhs); }
+      return rhs;
+    }
+
+    function execBlock(stmts, env, depth) {
+      for (const st of stmts) {
+        tick(st.line || 0);
+        if (st.type === 'pass') continue;
+        if (st.type === 'break') return { type: 'break' };
+        if (st.type === 'continue') return { type: 'continue' };
+        if (st.type === 'return') return { type: 'return', value: st.expr ? evalExpr(st.expr, env, depth) : null };
+        if (st.type === 'expr') { evalExpr(st.expr, env, depth); continue; }
+        if (st.type === 'assign') {
+          const rhs = evalExpr(st.expr, env, depth);
+          const curVal = st.op === '=' ? null : lookup(env, st.name, st.line);
+          env[st.name] = applyAug(curVal, st.op, rhs, st.line);
+          continue;
+        }
+        if (st.type === 'index_assign') {
+          const obj = evalExpr(st.target.obj, env, depth);
+          let idx = evalExpr(st.target.index, env, depth);
+          if (!Array.isArray(obj)) throw { line: st.line, msg: `第 ${st.line} 行：只能修改列表里的元素！` };
+          if (idx < 0) idx = obj.length + idx;
+          if (idx < 0 || idx >= obj.length) throw { line: st.line, msg: `第 ${st.line} 行：列表下标越界！` };
+          const rhs = evalExpr(st.expr, env, depth);
+          obj[idx] = applyAug(obj[idx], st.op, rhs, st.line);
+          continue;
+        }
+        if (st.type === 'if') {
+          let matched = false;
+          for (const br of st.branches) {
+            if (pyBool(evalExpr(br.cond, env, depth))) {
+              matched = true;
+              const sig = execBlock(br.body, env, depth);
+              if (sig) return sig;
+              break;
+            }
+          }
+          if (!matched && st.elseBody.length) {
+            const sig = execBlock(st.elseBody, env, depth);
+            if (sig) return sig;
+          }
+          continue;
+        }
+        if (st.type === 'for') {
+          const seq = evalExpr(st.iter, env, depth);
+          const arr = Array.isArray(seq) ? seq : (typeof seq === 'string' ? seq.split('') : null);
+          if (!arr) throw { line: st.line, msg: `第 ${st.line} 行：for ... in 后面需要放 range(...)、列表或文字哦！` };
+          for (let i = 0; i < arr.length; i++) {
+            env[st.varName] = arr[i];
+            const sig = execBlock(st.body, env, depth);
+            if (sig) {
+              if (sig.type === 'break') break;
+              if (sig.type === 'continue') continue;
+              if (sig.type === 'return') return sig;
+            }
+          }
+          continue;
+        }
+        if (st.type === 'while') {
+          while (pyBool(evalExpr(st.cond, env, depth))) {
+            const sig = execBlock(st.body, env, depth);
+            if (sig) {
+              if (sig.type === 'break') break;
+              if (sig.type === 'continue') continue;
+              if (sig.type === 'return') return sig;
+            }
+          }
+          continue;
+        }
+        if (st.type === 'def') {
+          env[st.name] = { __pyFunc: true, name: st.name, params: st.params, body: st.body };
+          continue;
+        }
+      }
+      return null;
+    }
+
+    try {
+      execBlock(ast, globalEnv, 0);
+      // Optional post-run helper calls (used by challenge auto-grader to verify functions/generalization)
+      const extraChecks = [];
+      if (opts && Array.isArray(opts.callChecks)) {
+        for (const cc of opts.callChecks) {
+          const fn = globalEnv[cc.fn];
+          if (!fn || !fn.__pyFunc) {
+            extraChecks.push({ ok: false, reason: `未找到函数 ${cc.fn}` });
+          } else {
+            const localEnv = Object.create(null);
+            fn.params.forEach((p, i) => { localEnv[p] = cc.args[i]; });
+            const sig = execBlock(fn.body, localEnv, 1);
+            const ret = sig && sig.type === 'return' ? sig.value : null;
+            extraChecks.push({ ok: pyEqual(ret, cc.expect), actual: ret, expect: cc.expect });
+          }
+        }
+      }
+      const vars = [];
+      const functions = [];
+      Object.keys(globalEnv).forEach(k => {
+        const v = globalEnv[k];
+        if (v && v.__pyFunc) functions.push({ name: k, params: v.params });
+        else vars.push({ name: k, type: pyTypeName(v), value: v, repr: pyRepr(v) });
+      });
+      return { ok: true, outputs, vars, functions, ast, extraChecks, error: null };
+    } catch (e) {
+      return { ok: false, outputs, vars: [], functions: [], ast, extraChecks: [], error: e && e.msg ? e : { line: 1, msg: String(e) } };
+    }
+  }
+
+  // ---------- Kid-Friendly General Python Linter ----------
+  function lintGeneralPython(code) {
+    const diags = [];
+    const lines = String(code || '').split('\n');
+    const blockStack = [];
+    const typos = { pirnt: 'print', prnit: 'print', pring: 'print', rnage: 'range', raneg: 'range', apend: 'append', appned: 'append', ture: 'True', flase: 'False' };
+
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      const ln = i + 1;
+      const trimmed = stripTrailingComment(raw).trim();
+      if (!trimmed) continue;
+
+      if (hasChinesePunct(raw)) {
+        diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行有中文标点或全角空格（Python 要用英文符号哦）`, fixType: 'punct' });
+      }
+      const clean = fixChinesePunct(trimmed);
+
+      // Quote balance
+      let inQ = null;
+      for (let k = 0; k < clean.length; k++) {
+        const ch = clean[k];
+        if (inQ) { if (ch === '\\') { k++; continue; } if (ch === inQ) inQ = null; }
+        else if (ch === '"' || ch === "'") inQ = ch;
+      }
+      if (inQ) diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行引号 ${inQ} 没有成对闭合哦！` });
+
+      // Paren / bracket balance outside strings
+      let par = 0, brk = 0;
+      inQ = null;
+      for (let k = 0; k < clean.length; k++) {
+        const ch = clean[k];
+        if (inQ) { if (ch === '\\') { k++; continue; } if (ch === inQ) inQ = null; continue; }
+        if (ch === '"' || ch === "'") { inQ = ch; continue; }
+        if (ch === '(') par++; else if (ch === ')') par--;
+        else if (ch === '[') brk++; else if (ch === ']') brk--;
+      }
+      if (par !== 0) diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行小括号不匹配（少了 ${par > 0 ? '右括号 )' : '左括号 ('}）` });
+      if (brk !== 0) diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行方括号不匹配（少了 ${brk > 0 ? '右括号 ]' : '左括号 ['}）` });
+
+      // Common beginner typos
+      const typoRe = /\b(pirnt|prnit|pring|rnage|raneg|apend|appned|ture|flase)\b/g;
+      let tm;
+      while ((tm = typoRe.exec(clean)) !== null) {
+        const bad = tm[1], good = typos[bad];
+        diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行 "${bad}" 拼错啦，是不是想写 "${good}"？`, fixType: 'typo', lineIdx: i, badWord: bad, goodWord: good });
+      }
+
+      // Single '=' inside if/elif/while condition
+      if (/^(if|elif|while)\s+.*[^=!<>]=(?!=)/.test(clean)) {
+        diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行判断相等要用双等号 ==（单等号 = 是装进变量盒子里哦）！`, fixType: 'eqeq', lineIdx: i });
+      }
+
+      // Python 2 print without parens
+      if (/^print\s+["'a-zA-Z0-9_]/.test(clean)) {
+        diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行 print 后面别忘了加小括号，例如 print("Hello")` });
+      }
+
+      // Block headers missing ':'
+      const ind = indentOf(raw);
+      while (blockStack.length && ind <= blockStack[blockStack.length - 1].indent) {
+        const popped = blockStack.pop();
+        if (!popped.hasBody) {
+          diags.push({ line: popped.line, sev: 'error', msg: `第 ${popped.line} 行的 ${popped.kw} 下面缺少缩进代码（请换行并缩进 4 空格）` });
+        }
+      }
+      if (blockStack.length) blockStack[blockStack.length - 1].hasBody = true;
+      else if (ind > 0) diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行前面多出了缩进空格`, fixType: 'dedent', lineIdx: i });
+
+      const hdr = clean.match(/^(if|elif|else|for|while|def)\b/);
+      if (hdr) {
+        if (!clean.endsWith(':')) {
+          diags.push({ line: ln, sev: 'error', msg: `第 ${ln} 行 ${hdr[1]} 末尾漏掉了英文冒号 :`, fixType: 'colon', lineIdx: i });
+        }
+        blockStack.push({ indent: ind, line: ln, kw: hdr[1], hasBody: false });
+      }
+    }
+    while (blockStack.length) {
+      const popped = blockStack.pop();
+      if (!popped.hasBody) {
+        diags.push({ line: popped.line, sev: 'error', msg: `第 ${popped.line} 行的 ${popped.kw} 下面缺少缩进代码（换行缩进 4 空格）` });
+      }
+    }
+    return diags;
+  }
+
+  // ---------- Kid-Friendly General Python Line-by-Line Explainer ----------
+  function explainGeneralPython(code, chapterTitle) {
+    const lines = String(code || '').split('\n');
+    const out = [`👋 小小程序员，来看看你写的「${chapterTitle || 'Python 语法练习'}」每行在干什么：` , ''];
+    lines.forEach((raw, idx) => {
+      const ln = idx + 1;
+      const t = fixChinesePunct(raw.trim());
+      if (!t) return;
+      if (t.startsWith('#')) { out.push(`第 ${ln} 行（注释）：写给人类看的笔记，电脑会自动跳过。`); return; }
+      if (/^def\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*:/.test(t)) {
+        const m = t.match(/^def\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*:/);
+        out.push(`第 ${ln} 行（造魔法机器）：定义了函数 ${m[1]}()，输入口接收参数 ${m[2] || '（无参数）'}。`);
+        return;
+      }
+      if (/^return\b/.test(t)) { out.push(`第 ${ln} 行（吐出结果）：把计算结果 ${t.slice(6).trim()} 从函数滑梯送回调用处！`); return; }
+      if (/^for\s+(\w+)\s+in\s+range\((.+)\)\s*:/.test(t)) {
+        const m = t.match(/^for\s+(\w+)\s+in\s+range\((.+)\)\s*:/);
+        out.push(`第 ${ln} 行（计次循环）：启动传送带！计数器 ${m[1]} 依次取 range(${m[2]}) 里的每个数字，重复下面缩进的代码。`);
+        return;
+      }
+      if (/^for\s+(\w+)\s+in\s+(.+)\s*:/.test(t)) {
+        const m = t.match(/^for\s+(\w+)\s+in\s+(.+)\s*:/);
+        out.push(`第 ${ln} 行（逐个巡检循环）：把 ${m[2]} 里的元素依次取出放进 ${m[1]}，逐个处理！`);
+        return;
+      }
+      if (/^while\s+(.+)\s*:/.test(t)) {
+        out.push(`第 ${ln} 行（条件循环）：只要「${t.slice(5, -1).trim()}」还成立，就一直重复下面缩进的代码！`);
+        return;
+      }
+      if (/^if\s+(.+)\s*:/.test(t)) { out.push(`第 ${ln} 行（岔路口检查）：判断「${t.slice(2, -1).trim()}」是不是 True，成立就走这条绿灯路！`); return; }
+      if (/^elif\s+(.+)\s*:/.test(t)) { out.push(`第 ${ln} 行（否则再检查）：上一关没通过，再检查「${t.slice(4, -1).trim()}」是否成立！`); return; }
+      if (/^else\s*:/.test(t)) { out.push(`第 ${ln} 行（兜底岔路）：前面条件都没满足时，走这条备用路线！`); return; }
+      if (/\.append\(/.test(t)) { out.push(`第 ${ln} 行（背包扩容）：把新宝物挂到列表末尾的新车厢！`); return; }
+      if (/^print\(/.test(t)) { out.push(`第 ${ln} 行（屏幕打印）：把括号里的内容显示到黑色魔法屏幕上！`); return; }
+      if (/^[a-zA-Z_]\w*\s*=\s*\[/.test(t)) {
+        const name = t.split('=')[0].trim();
+        out.push(`第 ${ln} 行（装满列表列车）：创建了一个叫 ${name} 的列表背包，车厢从 0 号开始编号！`);
+        return;
+      }
+      if (/^[a-zA-Z_]\w*\s*[\+\-\*\/]?=/.test(t)) {
+        const m = t.match(/^([a-zA-Z_]\w*)\s*([\+\-\*\/]?=)\s*(.+)$/);
+        out.push(`第 ${ln} 行（变量盒子）：把右侧「${m[3]}」算好，存进贴着 "${m[1]}" 标签的魔法盒子里！`);
+        return;
+      }
+      out.push(`第 ${ln} 行：执行指令「${t}」。`);
+    });
+    return out.join('\n');
+  }
+
+  global.PyRuntime = {
+    hasChinesePunct,
+    fixChinesePunct,
+    runPython,
+    lintGeneralPython,
+    explainGeneralPython,
+    pyRepr,
+    pyStr
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+/* 5 Interactive Animated Python Syntax Theaters + 15 Progressive Coding Challenges
+ * Designed for Grades 1-6 kids: learn visually via playful cartoon animation -> remix live -> guided 3-tier challenges.
+ */
+(function (global) {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ---------- Playful Web Audio Synthesized SFX (zero external audio files needed) ----------
+  const Sfx = (() => {
+    let ctx = null;
+    function getCtx() {
+      if (typeof window === 'undefined') return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (_) {} }
+      return ctx;
+    }
+    function tone(freq, dur, type, vol, delay) {
+      const c = getCtx();
+      if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + (dur || 0.14));
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + (dur || 0.14) + 0.02);
+    }
+    return {
+      pop() { tone(520, 0.1, 'triangle', 0.08, 0); tone(760, 0.09, 'sine', 0.06, 0.05); },
+      coin() { tone(988, 0.09, 'sine', 0.07, 0); tone(1319, 0.18, 'sine', 0.08, 0.07); },
+      step() { tone(440, 0.08, 'triangle', 0.06, 0); },
+      buzz() { tone(220, 0.16, 'sawtooth', 0.05, 0); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, 'triangle', 0.08, i * 0.08)); }
+    };
+  })();
+
+  function speakCn(text) {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text || '').replace(/[📦🚦🔁🎒⚡🖥️🎯✅💡⭐💎🟢🔴]/g, ''));
+      u.lang = 'zh-CN';
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // ---------- 5 Syntax Chapter Definitions (Animations + Interactive Params + Remix + 3 Guided Challenges) ----------
+  const SYNTAX_CHAPTERS = {
+    c1: {
+      id: 'c1', num: 1, icon: '📦', name: '变量与打印', type: 'syntax',
+      title: '第 1 关：变量魔法盒 & print() 动画剧场',
+      subtitle: '看动画秒懂“变量贴标签装盒”与“print 向大屏幕说话”，看完马上在右边自己写！',
+      snippets: [
+        { label: 'name = "Milo"', code: 'name = "Milo"' },
+        { label: 'stars = 10', code: 'stars = 10' },
+        { label: 'stars = stars + 5', code: 'stars = stars + 5' },
+        { label: 'print(...)', code: 'print("Hi", name, stars)' }
+      ],
+      remixStarter: 'name = "Milo"\nstars = 10\nstars = stars + 5\nprint("你好", name)\nprint("现在有", stars, "颗星星！")',
+      remixIdeas: [
+        '把 "Milo" 改成你自己的名字再运行！',
+        '把 stars = stars + 5 改成 + 100 试试！',
+        '试着多写一行 print("⭐" * 5) 看看出现什么！'
+      ],
+      stories: [
+        { id: 'box', label: '📦 剧场1：变量装盒与更新' },
+        { id: 'strnum', label: '✨ 剧场2：文字拼接 vs 数字加法' }
+      ],
+      buildSteps(storyId) {
+        if (storyId === 'strnum') {
+          return [
+            {
+              line: 0, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
+              caption: '📦 穿上引号衣服的 "3" 和 "5" 是【文字积木】，不是数字哦！',
+              boxes: [{ name: 'a', val: '"3"', kind: 'str', fresh: true }, { name: 'b', val: '"5"', kind: 'str', fresh: true }],
+              calc: null, screen: []
+            },
+            {
+              line: 2, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
+              caption: '🧩 两个带引号的文字相加，"3" 和 "5" 像胶水一样粘成 "35" 打印出来！',
+              boxes: [{ name: 'a', val: '"3"', kind: 'str' }, { name: 'b', val: '"5"', kind: 'str' }],
+              calc: { expr: '"3" + "5"', res: '"35"', note: '文字胶水拼接' },
+              screen: ['35']
+            },
+            {
+              line: 3, code: ['a = "3"', 'b = "5"', 'print(a + b)', 'print(3 + 5)'],
+              caption: '🧮 不带引号的 3 + 5 才是真正的数学加法，算出 8 打印到屏幕！',
+              boxes: [{ name: 'a', val: '"3"', kind: 'str' }, { name: 'b', val: '"5"', kind: 'str' }],
+              calc: { expr: '3 + 5', res: '8', note: '数学数字加法' },
+              screen: ['35', '8']
+            }
+          ];
+        }
+        return [
+          {
+            line: 0, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
+            caption: '📦 拿出一个空魔法盒，贴上标签 name，用等号 = 把文字 "Milo" 装进去！',
+            boxes: [{ name: 'name', val: '"Milo"', kind: 'str', fresh: true }],
+            calc: null, screen: []
+          },
+          {
+            line: 1, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
+            caption: '⭐ 再拿一个盒子贴上 stars，装进数字 10（数字不需要加引号哦）！',
+            boxes: [{ name: 'name', val: '"Milo"', kind: 'str' }, { name: 'stars', val: '10', kind: 'num', fresh: true }],
+            calc: null, screen: []
+          },
+          {
+            line: 2, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
+            caption: '🔄 更新盒子！先取出原来的 10 加上 5 算出 15，再放回 stars 盒子（旧的 10 被换掉啦）！',
+            boxes: [{ name: 'name', val: '"Milo"', kind: 'str' }, { name: 'stars', val: '15', old: '10', kind: 'num', updated: true }],
+            calc: { expr: '10 + 5', res: '15', note: '算出新值再装回盒子' },
+            screen: []
+          },
+          {
+            line: 3, code: ['name = "Milo"', 'stars = 10', 'stars = stars + 5', 'print("Hi", name, stars)'],
+            caption: '🖥️ print() 像魔法广播，读取盒子里的 "Milo" 和 15，一起显示到黑色大屏幕上！',
+            boxes: [{ name: 'name', val: '"Milo"', kind: 'str', glow: true }, { name: 'stars', val: '15', kind: 'num', glow: true }],
+            calc: null,
+            screen: ['Hi Milo 15']
+          }
+        ];
+      },
+      challenges: [
+        {
+          id: 'c1_1', level: '⭐ 入门模仿', title: '制作我的探险家名片',
+          task: '照着动画，创建两个变量：name 装进你的名字（加引号），age 装进你的年龄（数字），最后用 print(name, age) 打印出来！',
+          expectHint: '示例输出：Milo 10（名字和数字都可以自己定）',
+          hint: '第 1 行写 name = "你的名字"，第 2 行写 age = 10，第 3 行写 print(name, age)。',
+          template: 'name = "___"\nage = 10\nprint(name, age)',
+          solution: 'name = "Milo"\nage = 10\nprint(name, age)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            const vName = res.vars.find(v => v.name === 'name' && v.type === 'str' && v.value.trim() && v.value !== '___');
+            const vAge = res.vars.find(v => v.name === 'age' && (v.type === 'int' || v.type === 'float'));
+            if (!vName) return { ok: false, msg: '还没给 name 变量装进文字名字哦（别忘了把 ___ 换成真实名字并加引号）！' };
+            if (!vAge) return { ok: false, msg: '还没给 age 变量装进数字年龄哦（例如 age = 10）！' };
+            if (!res.outputs.length) return { ok: false, msg: '盒子装好啦，别忘了最后一行用 print(name, age) 打印到屏幕哦！' };
+            const joined = res.outputs.join(' ');
+            if (!joined.includes(vName.value) || !joined.includes(String(vAge.value))) {
+              return { ok: false, msg: '记得把 name 和 age 两个变量都用 print(...) 打印出来哦！' };
+            }
+            return { ok: true, msg: `🎉 名片制作成功！你的变量盒子 name="${vName.value}"、age=${vAge.value} 都完美亮灯！` };
+          }
+        },
+        {
+          id: 'c1_2', level: '⭐⭐ 变式进阶', title: '金币翻倍大丰收',
+          task: '先创建变量 coins = 10，再写一句运算让 coins 增加 25（例如 coins = coins + 25），最后用 print(coins) 输出 35！',
+          expectHint: '屏幕输出：35，且变量 coins 最终等于 35',
+          hint: '照着动画第 3 步：coins = coins + 25 会先算出 10 + 25 = 35 再存回 coins！',
+          template: 'coins = 10\n# 下面写一句让 coins 增加 25 的代码：\ncoins = coins + 0\nprint(coins)',
+          solution: 'coins = 10\ncoins = coins + 25\nprint(coins)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            const c = res.vars.find(v => v.name === 'coins');
+            if (!c || c.value !== 35) return { ok: false, msg: '变量 coins 最终应该等于 35（先设 10，再加上 25）！' };
+            if (!/\+|(\+=)/.test(code)) return { ok: false, msg: '试试用加法运算（如 coins = coins + 25）来更新变量，不要直接写 coins = 35 哦！' };
+            if (!res.outputs.some(o => o.trim() === '35' || o.includes('35'))) return { ok: false, msg: '别忘了用 print(coins) 把 35 打印出来！' };
+            return { ok: true, msg: '🏆 太棒了！你已经彻底掌握了“变量盒子的值可以随时算新值更新”！' };
+          }
+        },
+        {
+          id: 'c1_3', level: '⭐⭐⭐ 创意挑战', title: '文字拼接魔法海报',
+          task: '用字符串乘法或拼接打印一条由 5 颗星组成的装饰线（如 print("⭐" * 5)），再把两个文字变量拼接打印出你的战队口号！',
+          expectHint: '至少 2 行输出，包含连续 5 颗星且用到字符串拼接（+）或乘法（*）',
+          hint: '可以写 print("⭐" * 5)，再写 hero = "闪电" 和 team = "战队"，最后 print(hero + team)！',
+          template: 'print("⭐" * 1)\na = "超级"\nb = "___"\nprint(a + b)',
+          solution: 'print("⭐" * 5)\na = "超级"\nb = "探险家"\nprint(a + b)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (code.includes('___')) return { ok: false, msg: '先把模板里的 ___ 换成你自己的战队词语哦！' };
+            if (res.outputs.length < 2) return { ok: false, msg: '海报至少要打印 2 行哦（一行星星装饰线 + 一行拼接口号）！' };
+            const hasStar = res.outputs.some(o => o.includes('⭐⭐⭐⭐⭐') || o.includes('*****'));
+            if (!hasStar) return { ok: false, msg: '试试用 print("⭐" * 5) 或 print("*" * 5) 打印 5 颗星装饰线！' };
+            if (!/\+/.test(code)) return { ok: false, msg: '再试着用加号 + 把两个文字变量拼在一起打印吧！' };
+            return { ok: true, msg: '🌟 创意满分！你把数字乘法和文字拼接都玩明白了！' };
+          }
+        }
+      ],
+      questions: [
+        { q: '运行下面代码，屏幕会输出什么？\nx = 8\nx = x + 4\nprint(x)', opts: ['8', '4', '12', 'x + 4'], ans: 2, exp: 'x 先装 8，再算出 8 + 4 = 12 存回 x，所以输出 12！' },
+        { q: '想把文字 "Hi" 装进变量 msg 并打印出来，哪一种写法正确？', opts: ['msg = Hi; print(msg)', 'msg = "Hi"\nprint(msg)', 'print = "Hi"', '1msg = "Hi"'], ans: 1, exp: '字符串文字必须加引号，变量名不能以数字开头。' },
+        { q: '运行 print("3" + "5") 和 print(3 + 5)，结果分别是什么？', opts: ['都是 8', '都是 35', '先 35，后 8', '先 8，后 35'], ans: 2, exp: '"3"+"5" 是文字拼接 "35"；3+5 才是数学加法 8！' }
+      ]
+    },
+
+    c2: {
+      id: 'c2', num: 2, icon: '🚦', name: '条件判断', type: 'syntax',
+      title: '第 2 关：if / elif / else 魔法岔路口剧场',
+      subtitle: '点击切换不同分数，看小火车怎么闯过红绿灯岔道口，秒懂冒号、缩进和双等号 ==！',
+      snippets: [
+        { label: 'if ...:', code: 'if score >= 90:\n    print("太棒了！")' },
+        { label: 'elif ...:', code: 'elif score >= 60:\n    print("合格！")' },
+        { label: 'else:', code: 'else:\n    print("继续加油！")' },
+        { label: '== 等于', code: 'if code == 2026:\n    print("解锁！")' }
+      ],
+      remixStarter: 'score = 95\nif score >= 90:\n    print("🏆 获得金星星！")\nelif score >= 60:\n    print("👍 顺利过关！")\nelse:\n    print("💪 再试一次！")',
+      remixIdeas: [
+        '把第一行 score = 95 改成 75 或 45，看看打印出哪一句！',
+        '试着把 90 改成 80，看看门槛变化！',
+        '试试写 if age == 10:（记住双等号 == 哦！）'
+      ],
+      stories: [
+        { id: 'train', label: '🚦 剧场1：红绿灯岔道火车' },
+        { id: 'eqeq', label: '🔍 剧场2：= 装盒 vs == 侦探对比' }
+      ],
+      paramOptions: [
+        { label: '试试 score = 95', val: 95 },
+        { label: '试试 score = 75', val: 75 },
+        { label: '试试 score = 45', val: 45 }
+      ],
+      defaultParam: 95,
+      buildSteps(storyId, paramVal) {
+        const sc = paramVal == null ? 95 : Number(paramVal);
+        if (storyId === 'eqeq') {
+          return [
+            {
+              line: 0, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
+              caption: '📦 第 1 行单等号 = 是【装盒动作】：把数字 7 放进 key 盒子里！',
+              gateMode: 'eqeq', score: 7, activeGate: 0, gateStates: ['idle', 'idle', 'idle'], screen: []
+            },
+            {
+              line: 1, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
+              caption: '🔍 第 2 行双等号 == 是【侦探放大镜】：不改盒子，只检查 key 里是不是 7 → True 绿灯！',
+              gateMode: 'eqeq', score: 7, activeGate: 1, gateStates: ['pass', 'idle', 'idle'], screen: []
+            },
+            {
+              line: 2, code: ['key = 7', 'if key == 7:', '    print("宝箱打开！")', 'else:', '    print("密码不对")'],
+              caption: '🎉 绿灯放行！执行缩进在 if 下面的代码，打印「宝箱打开！」',
+              gateMode: 'eqeq', score: 7, activeGate: 1, gateStates: ['win', 'skip', 'skip'], screen: ['宝箱打开！']
+            }
+          ];
+        }
+        const code = [
+          `score = ${sc}`,
+          'if score >= 90:',
+          '    print("🏆 金星星")',
+          'elif score >= 60:',
+          '    print("👍 合格")',
+          'else:',
+          '    print("💪 加油")'
+        ];
+        const steps = [
+          {
+            line: 0, code, score: sc, activeGate: 0, gateStates: ['idle', 'idle', 'idle'], screen: [],
+            caption: `🚂 小火车带着 score = ${sc} 出发，开向 3 条魔法岔道口！`
+          }
+        ];
+        if (sc >= 90) {
+          steps.push({
+            line: 1, code, score: sc, activeGate: 1, gateStates: ['pass', 'idle', 'idle'], screen: [],
+            caption: `🟢 第 1 道闸门检查 ${sc} >= 90：成立（True）！绿灯亮起，直接进 1 号轨道！`
+          });
+          steps.push({
+            line: 2, code, score: sc, activeGate: 1, gateStates: ['win', 'skip', 'skip'], screen: ['🏆 金星星'],
+            caption: '🏆 进了 1 号轨道打印「🏆 金星星」，后面的 elif 和 else 轨道自动跳过！'
+          });
+        } else if (sc >= 60) {
+          steps.push({
+            line: 1, code, score: sc, activeGate: 1, gateStates: ['fail', 'idle', 'idle'], screen: [],
+            caption: `🔴 第 1 道闸门检查 ${sc} >= 90：不成立（False）！红灯拦住，继续开向下一道！`
+          });
+          steps.push({
+            line: 3, code, score: sc, activeGate: 2, gateStates: ['fail', 'pass', 'idle'], screen: [],
+            caption: `🟢 第 2 道闸门 elif 检查 ${sc} >= 60：成立（True）！绿灯亮起，驶入 2 号轨道！`
+          });
+          steps.push({
+            line: 4, code, score: sc, activeGate: 2, gateStates: ['fail', 'win', 'skip'], screen: ['👍 合格'],
+            caption: '👍 打印「👍 合格」，后面的 else 自动跳过！'
+          });
+        } else {
+          steps.push({
+            line: 1, code, score: sc, activeGate: 1, gateStates: ['fail', 'idle', 'idle'], screen: [],
+            caption: `🔴 第 1 道闸门检查 ${sc} >= 90：不成立（False）！红灯，继续往下走！`
+          });
+          steps.push({
+            line: 3, code, score: sc, activeGate: 2, gateStates: ['fail', 'fail', 'idle'], screen: [],
+            caption: `🔴 第 2 道闸门检查 ${sc} >= 60：也不成立（False）！开向最后的 else 兜底轨道！`
+          });
+          steps.push({
+            line: 6, code, score: sc, activeGate: 3, gateStates: ['fail', 'fail', 'win'], screen: ['💪 加油'],
+            caption: '💪 进入 else 兜底轨道，打印「💪 加油」！无论什么分数都有路可走！'
+          });
+        }
+        return steps;
+      },
+      challenges: [
+        {
+          id: 'c2_1', level: '⭐ 入门模仿', title: '游乐园过山车身高闸机',
+          task: '设 height = 135，写 if height >= 120: 打印 "可以玩"，否则 else: 打印 "再长高一点"（系统还会偷偷换成 100 厘米帮你验一次 else 分支哦！）。',
+          expectHint: 'height = 135 时输出「可以玩」，换成 100 时输出「再长高一点」',
+          hint: '记住 if 和 else 后面都要加英文冒号 : ，下面的 print() 前面要缩进 4 个空格！',
+          template: 'height = 135\nif height >= 120:\n    print("___")\nelse:\n    print("___")',
+          solution: 'height = 135\nif height >= 120:\n    print("可以玩")\nelse:\n    print("再长高一点")',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\bif\b/.test(code) || !/\belse\s*:/.test(code)) return { ok: false, msg: '请同时写上 if 和 else 两条岔路哦！' };
+            if (!res.outputs.some(o => o.includes('可以玩'))) return { ok: false, msg: '当 height = 135 时应该打印 "可以玩" 哦！' };
+            // Test else branch automatically by replacing height = 135 -> height = 100
+            const altCode = code.replace(/\bheight\s*=\s*\d+/, 'height = 100');
+            const altRes = global.PyRuntime.runPython(altCode);
+            if (!altRes.ok || !altRes.outputs.some(o => o.includes('再长高'))) {
+              return { ok: false, msg: '我偷偷把 height 改成 100 试了一下，else 分支没有打印「再长高一点」哦，检查一下 else 下面！' };
+            }
+            return { ok: true, msg: '🎉 双分支全部验通！135 厘米绿灯放行，100 厘米自动走 else 提醒！' };
+          }
+        },
+        {
+          id: 'c2_2', level: '⭐⭐ 变式进阶', title: '三档分数红绿灯',
+          task: '设 score = 78，用 if / elif / else 实现：>= 90 打印 "A"，>= 60 打印 "B"，其余打印 "C"。',
+          expectHint: 'score = 78 时输出 B（需包含 if、elif、else 三段）',
+          hint: '三档判断结构：if score >= 90: ... elif score >= 60: ... else: ...',
+          template: 'score = 78\nif score >= 90:\n    print("A")\nelif score >= 60:\n    print("___")\nelse:\n    print("C")',
+          solution: 'score = 78\nif score >= 90:\n    print("A")\nelif score >= 60:\n    print("B")\nelse:\n    print("C")',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\bif\b/.test(code) || !/\belif\b/.test(code) || !/\belse\s*:/.test(code)) {
+              return { ok: false, msg: '三档红绿灯需要同时用到 if、elif 和 else 哦！' };
+            }
+            const r95 = global.PyRuntime.runPython(code.replace(/\bscore\s*=\s*\d+/, 'score = 95'));
+            const r78 = global.PyRuntime.runPython(code.replace(/\bscore\s*=\s*\d+/, 'score = 78'));
+            const r40 = global.PyRuntime.runPython(code.replace(/\bscore\s*=\s*\d+/, 'score = 40'));
+            if (!r95.outputs.some(o => o.includes('A')) || !r78.outputs.some(o => o.includes('B')) || !r40.outputs.some(o => o.includes('C'))) {
+              return { ok: false, msg: '检查一下 95→A、78→B、40→C 三条轨道的打印结果是否都对应正确！' };
+            }
+            return { ok: true, msg: '🚦 太强啦！95→A、78→B、40→C 三条魔法轨道全部精准切换！' };
+          }
+        },
+        {
+          id: 'c2_3', level: '⭐⭐⭐ 创意挑战', title: '双等号密码大门',
+          task: '设 password = 2026，用双等号 == 判断：如果 password == 2026 就打印 "大门打开"，否则打印 "密码错误"！',
+          expectHint: '用 == 比较，2026 时输出「大门打开」，其他数字输出「密码错误」',
+          hint: '记住：判断相等必须写双等号 ==，千万别写成单等号 = ！',
+          template: 'password = 2026\nif password == 2026:\n    print("___")\nelse:\n    print("___")',
+          solution: 'password = 2026\nif password == 2026:\n    print("大门打开")\nelse:\n    print("密码错误")',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/==/.test(code)) return { ok: false, msg: '这道题专门训练双等号 ==，记得写 if password == 2026: 哦！' };
+            if (!res.outputs.some(o => o.includes('打开'))) return { ok: false, msg: '密码 2026 正确时要打印「大门打开」哦！' };
+            const wrong = global.PyRuntime.runPython(code.replace(/\bpassword\s*=\s*\d+/, 'password = 1111'));
+            if (!wrong.ok || !wrong.outputs.some(o => o.includes('错误'))) return { ok: false, msg: '密码输错（如 1111）时要走 else 打印「密码错误」哦！' };
+            return { ok: true, msg: '🔓 密码大门解锁！你彻底分清了 =（赋值）和 ==（比较相等）！' };
+          }
+        }
+      ],
+      questions: [
+        { q: 'hp = 20；if hp > 50: print("满血") else: print("喝药水") 会打印什么？', opts: ['满血', '喝药水', '都打印', '不打印'], ans: 1, exp: '20 不大于 50，走 else 分支打印「喝药水」。' },
+        { q: 'Python 的 if 判断中，表示“等于”应使用哪个符号？', opts: ['=', '==', '!=', '=>'], ans: 1, exp: '双等号 == 判断相等；单等号 = 是赋值。' },
+        { q: '如果 age = 11，哪条条件为 True？', opts: ['age < 10', 'age == 12', 'age >= 10 and age <= 12', 'age != 11'], ans: 2, exp: '11 同时满足 >=10 和 <=12！' }
+      ]
+    },
+
+    c7: {
+      id: 'c7', num: 3, icon: '🔁', name: '循环魔法', type: 'syntax',
+      title: '第 3 关：for / while 循环传送带动画剧场',
+      subtitle: '看星星传送带怎么一圈圈自动干活，彻底搞懂 range(N) 为什么从 0 开始、怎么累加求和！',
+      snippets: [
+        { label: 'for i in range(5):', code: 'for i in range(5):\n    print(i)' },
+        { label: 'range(1, 6)', code: 'for i in range(1, 6):\n    print("⭐" * i)' },
+        { label: 'total = total + i', code: 'total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)' },
+        { label: 'while hp > 0:', code: 'hp = 3\nwhile hp > 0:\n    print("冲呀！体力:", hp)\n    hp = hp - 1' }
+      ],
+      remixStarter: 'for i in range(1, 6):\n    print("⭐" * i)',
+      remixIdeas: [
+        '把 range(1, 6) 改成 range(1, 9) 搭一座更高的星星金字塔！',
+        '把 "⭐" 换成 "🚀" 或 "❤️" 试试看！',
+        '试着写 while 倒计时：3 → 2 → 1 → 发射！'
+      ],
+      stories: [
+        { id: 'forloop', label: '🏭 剧场1：for 星星传送带 & 存钱罐' },
+        { id: 'whileloop', label: '🔋 剧场2：while 条件倒计时火箭' }
+      ],
+      paramOptions: [
+        { label: 'range(3) 3圈', val: 3 },
+        { label: 'range(4) 4圈', val: 4 },
+        { label: 'range(5) 5圈', val: 5 }
+      ],
+      defaultParam: 4,
+      buildSteps(storyId, paramVal) {
+        const n = Math.max(3, Math.min(5, Number(paramVal) || 4));
+        if (storyId === 'whileloop') {
+          const code = ['t = 3', 'while t > 0:', '    print("倒数", t)', '    t = t - 1', 'print("🚀 发射！")'];
+          return [
+            { line: 0, code, mode: 'while', curI: 3, total: 3, belt: [3, 2, 1], doneIdx: -1, screen: [], caption: '🔋 设定倒计时变量 t = 3，准备进入 while 循环！' },
+            { line: 2, code, mode: 'while', curI: 3, total: 3, belt: [3, 2, 1], doneIdx: 0, screen: ['倒数 3'], caption: '🟢 检查 t > 0（3 > 0 成立！），打印「倒数 3」，然后 t 减 1 变成 2！' },
+            { line: 2, code, mode: 'while', curI: 2, total: 2, belt: [3, 2, 1], doneIdx: 1, screen: ['倒数 3', '倒数 2'], caption: '🟢 再次检查 t > 0（2 > 0 成立！），打印「倒数 2」，t 减 1 变成 1！' },
+            { line: 2, code, mode: 'while', curI: 1, total: 1, belt: [3, 2, 1], doneIdx: 2, screen: ['倒数 3', '倒数 2', '倒数 1'], caption: '🟢 检查 t > 0（1 > 0 成立！），打印「倒数 1」，t 减 1 变成 0！' },
+            { line: 4, code, mode: 'while', curI: 0, total: 0, belt: [3, 2, 1], doneIdx: 3, screen: ['倒数 3', '倒数 2', '倒数 1', '🚀 发射！'], caption: '🔴 再次检查 0 > 0 不成立！跳出 while 循环，打印「🚀 发射！」' }
+          ];
+        }
+        const code = [
+          'total = 0',
+          `for i in range(${n}):`,
+          '    total = total + (i + 1)',
+          '    print("第", i, "圈 存钱罐=", total)'
+        ];
+        const belt = Array.from({ length: n }, (_, k) => k);
+        const steps = [
+          {
+            line: 0, code, mode: 'for', curI: '-', total: 0, belt, doneIdx: -1, screen: [],
+            caption: `🐷 先准备一个空的存钱罐 total = 0，传送带准备好 ${n} 个编号（0 到 ${n - 1}）！`
+          }
+        ];
+        let sum = 0;
+        const scr = [];
+        for (let k = 0; k < n; k++) {
+          sum += (k + 1);
+          scr.push(`第 ${k} 圈 存钱罐= ${sum}`);
+          steps.push({
+            line: 2, code, mode: 'for', curI: k, total: sum, belt, doneIdx: k, screen: scr.slice(),
+            caption: `⚙️ 第 ${k + 1} 圈：计数器 i = ${k}，往存钱罐投进 ${k + 1} 颗星，现在共有 ${sum} 颗！`
+          });
+        }
+        return steps;
+      },
+      challenges: [
+        {
+          id: 'c7_1', level: '⭐ 入门模仿', title: '自动报数 0 到 4',
+          task: '用 for i in range(5): 循环，把 0、1、2、3、4 依次打印在 5 行里！',
+          expectHint: '5 行输出：0, 1, 2, 3, 4（记住只写 2 行代码就能打印 5 行！）',
+          hint: '第 1 行写 for i in range(5): ，第 2 行缩进 4 空格写 print(i)！',
+          template: 'for i in range(5):\n    print(___)',
+          solution: 'for i in range(5):\n    print(i)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\bfor\b/.test(code) || !/range\s*\(/.test(code)) return { ok: false, msg: '要用 for ... in range(...) 循环来写，不要手写 5 次 print() 哦！' };
+            if (res.outputs.join(',') !== '0,1,2,3,4') return { ok: false, msg: `当前输出是 [${res.outputs.join(', ')}]，目标是从 0 到 4 一共 5 行哦！` };
+            return { ok: true, msg: '🎉 太棒了！2 行循环代码轻松搞定 5 次输出，range(5) 就是 0,1,2,3,4！' };
+          }
+        },
+        {
+          id: 'c7_2', level: '⭐⭐ 变式进阶', title: '搭建 5 层星星金字塔',
+          task: '用 for i in range(1, 6): 和 print("⭐" * i)，打印 5 层越来越长的星星塔！',
+          expectHint: '第 1 行 ⭐，第 2 行 ⭐⭐，……第 5 行 ⭐⭐⭐⭐⭐',
+          hint: 'range(1, 6) 会依次产生 1, 2, 3, 4, 5，每次打印 "⭐" * i 就能自动变长！',
+          template: 'for i in range(1, 6):\n    print("⭐" * ___)',
+          solution: 'for i in range(1, 6):\n    print("⭐" * i)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\bfor\b/.test(code)) return { ok: false, msg: '请使用 for 循环来搭建星星塔哦！' };
+            const want = ['⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'];
+            const ok = res.outputs.length === 5 && want.every((w, i) => res.outputs[i].trim() === w || res.outputs[i].trim() === '*'.repeat(i + 1));
+            if (!ok) return { ok: false, msg: '检查一下是不是刚好输出 5 层，第 1 层 1 颗星、第 5 层 5 颗星！' };
+            return { ok: true, msg: '🌟 星星金字塔建成！你把循环变量 i 用得太巧啦！' };
+          }
+        },
+        {
+          id: 'c7_3', level: '⭐⭐⭐ 创意挑战', title: '1 加到 5 存钱罐求和',
+          task: '先设 total = 0，用 for i in range(1, 6): 把 1+2+3+4+5 累加到 total 里，循环结束后 print(total) 输出 15！',
+          expectHint: '最终输出 15，且 total == 15',
+          hint: '在循环里缩进写 total = total + i，循环外顶格写 print(total)！',
+          template: 'total = 0\nfor i in range(1, 6):\n    total = total + ___\nprint(total)',
+          solution: 'total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\bfor\b|\bwhile\b/.test(code)) return { ok: false, msg: '要用 for 或 while 循环来累加求和哦！' };
+            const tv = res.vars.find(v => v.name === 'total');
+            if (!tv || tv.value !== 15) return { ok: false, msg: 'total 最终应该累加得到 15（1+2+3+4+5 = 15）！' };
+            if (!res.outputs.some(o => o.trim() === '15')) return { ok: false, msg: '循环结束后记得顶格写 print(total) 把 15 打印出来！' };
+            return { ok: true, msg: '🏆 高手！累加器思想（total = total + i）是编程里最核心的魔法之一！' };
+          }
+        }
+      ],
+      questions: [
+        { q: 'for i in range(4): 会依次让 i 等于哪些数字？', opts: ['1, 2, 3, 4', '0, 1, 2, 3', '0, 1, 2, 3, 4', '1, 2, 3'], ans: 1, exp: 'range(4) 从 0 开始数 4 个数：0、1、2、3（不含 4）！' },
+        { q: 'range(1, 5) 一共会循环几次？', opts: ['3 次', '4 次', '5 次', '6 次'], ans: 1, exp: '包含起点 1，不包含终点 5，即 1、2、3、4 共 4 次！' },
+        { q: 'while 循环最需要注意避免什么错误？', opts: ['加冒号', '条件永远为 True 造成死循环', '使用 print()', '变量名太短'], ans: 1, exp: 'while 循环里一定要记得更新条件变量（如 t = t - 1），否则会一直停不下来！' }
+      ]
+    },
+
+    c4: {
+      id: 'c4', num: 4, icon: '🎒', name: '列表背包', type: 'syntax',
+      title: '第 4 关：list 探险背包列车动画剧场',
+      subtitle: '看编号从 0 开始的宝物列车怎么按序号取宝、用 .append() 加新车厢、用 len() 数车厢！',
+      snippets: [
+        { label: 'bag = [...]', code: 'bag = ["apple", "map", "key"]' },
+        { label: 'bag[0] 取第1个', code: 'print(bag[0])' },
+        { label: '.append(...)', code: 'bag.append("gem")' },
+        { label: 'len(bag)', code: 'print(len(bag))' },
+        { label: 'for x in bag:', code: 'for item in bag:\n    print("宝物:", item)' }
+      ],
+      remixStarter: 'bag = ["apple", "map", "key"]\nprint("0号车厢:", bag[0])\nbag.append("gem")\nprint("总车厢数:", len(bag))\nfor item in bag:\n    print("🎒", item)',
+      remixIdeas: [
+        '把 bag[0] 改成 bag[2] 或 bag[-1]（最后一节车厢）看看！',
+        '用 bag.append("sword") 再加一节宝剑车厢！',
+        '把背包里的单词换成你最喜欢的 3 种零食！'
+      ],
+      stories: [
+        { id: 'train', label: '🚂 剧场1：车厢编号 & append 加车厢' },
+        { id: 'scan', label: '🔦 剧场2：for 探照灯巡检全列车' }
+      ],
+      paramOptions: [
+        { label: '取 bag[0]', val: 0 },
+        { label: '取 bag[1]', val: 1 },
+        { label: '取 bag[2]', val: 2 }
+      ],
+      defaultParam: 1,
+      buildSteps(storyId, paramVal) {
+        const pickIdx = Number(paramVal == null ? 1 : paramVal);
+        const initCars = [
+          { icon: '🍎', val: '"apple"' },
+          { icon: '🗺️', val: '"map"' },
+          { icon: '🔑', val: '"key"' }
+        ];
+        if (storyId === 'scan') {
+          const code = ['bag = ["apple", "map", "key"]', 'for item in bag:', '    print("找到", item)'];
+          return [
+            { line: 0, code, cars: initCars, spot: -1, showLen: false, screen: [], caption: '🚂 装好 3 节车厢的探险背包列车，准备用 for 循环逐节巡检！' },
+            { line: 2, code, cars: initCars, spot: 0, showLen: false, screen: ['找到 apple'], caption: '🔦 探照灯扫到 0 号车厢，item = "apple"，打印「找到 apple」！' },
+            { line: 2, code, cars: initCars, spot: 1, showLen: false, screen: ['找到 apple', '找到 map'], caption: '🔦 滑到 1 号车厢，item = "map"，打印「找到 map」！' },
+            { line: 2, code, cars: initCars, spot: 2, showLen: false, screen: ['找到 apple', '找到 map', '找到 key'], caption: '🔦 滑到 2 号车厢，item = "key"，整列背包巡检完毕！' }
+          ];
+        }
+        const pickedVal = initCars[pickIdx] ? initCars[pickIdx].val.replace(/"/g, '') : 'map';
+        const code = [
+          'bag = ["apple", "map", "key"]',
+          `print(bag[${pickIdx}])`,
+          'bag.append("gem")',
+          'print(len(bag))'
+        ];
+        const fourCars = initCars.concat([{ icon: '💎', val: '"gem"', fresh: true }]);
+        return [
+          {
+            line: 0, code, cars: initCars, spot: -1, showLen: false, screen: [],
+            caption: '🚂 方括号 [ ] 造出一列探险背包列车！记住：车厢序号一定从 0 开始数（0, 1, 2）！'
+          },
+          {
+            line: 1, code, cars: initCars, spot: pickIdx, showLen: false, screen: [pickedVal],
+            caption: `🔦 bag[${pickIdx}] 精准锁定 ${pickIdx} 号车厢（第 ${pickIdx + 1} 节），取出 "${pickedVal}" 打印出来！`
+          },
+          {
+            line: 2, code, cars: fourCars, spot: 3, showLen: false, screen: [pickedVal],
+            caption: '➕ .append("gem") 挂上一节崭新的 3 号钻石车厢，排在列车最后面！'
+          },
+          {
+            line: 3, code, cars: fourCars, spot: -1, showLen: true, screen: [pickedVal, '4'],
+            caption: '🔢 len(bag) 从头数到尾一共 4 节车厢，把总数 4 打印到屏幕！'
+          }
+        ];
+      },
+      challenges: [
+        {
+          id: 'c4_1', level: '⭐ 入门模仿', title: '召唤 1 号车厢的宠物',
+          task: '创建 pets = ["cat", "dog", "fox"]，使用下标精准打印出第 2 只宠物 "dog"（记住从 0 开始数哦！）。',
+          expectHint: '输出：dog（使用 pets[1]）',
+          hint: 'pets[0] 是 "cat"，pets[1] 才是 "dog" 哦！写 print(pets[1])！',
+          template: 'pets = ["cat", "dog", "fox"]\nprint(pets[___])',
+          solution: 'pets = ["cat", "dog", "fox"]\nprint(pets[1])',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/pets\s*\[/.test(code)) return { ok: false, msg: '要用方括号下标 pets[...] 来取宠物，不要直接写 print("dog") 哦！' };
+            if (!res.outputs.some(o => o.trim() === 'dog')) return { ok: false, msg: '输出还不是 dog 哦！记住计算机从 0 开始数：0 是 cat，1 是 dog！' };
+            return { ok: true, msg: '🐶 召唤成功！你已经牢牢记住了“列表下标从 0 开始”的黄金规则！' };
+          }
+        },
+        {
+          id: 'c4_2', level: '⭐⭐ 变式进阶', title: '给背包挂上宝石新车厢',
+          task: '创建 bag = ["apple", "map"]，用 bag.append("gem") 加入宝石，然后用 print(len(bag)) 打印最新总数 3！',
+          expectHint: '输出：3，且列表 bag 里包含 "gem"',
+          hint: '第 2 行写 bag.append("gem")，第 3 行写 print(len(bag))！',
+          template: 'bag = ["apple", "map"]\nbag.append("___")\nprint(len(bag))',
+          solution: 'bag = ["apple", "map"]\nbag.append("gem")\nprint(len(bag))',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!/\.append\s*\(/.test(code)) return { ok: false, msg: '记得使用 .append("gem") 方法向列表末尾添加宝石哦！' };
+            const bv = res.vars.find(v => v.name === 'bag' && v.type === 'list');
+            if (!bv || !bv.value.includes('gem') || bv.value.length !== 3) return { ok: false, msg: 'bag 应该有 3 个元素，且包含 "gem"！' };
+            if (!res.outputs.some(o => o.trim() === '3')) return { ok: false, msg: '别忘了最后用 print(len(bag)) 打印总数 3！' };
+            return { ok: true, msg: '💎 新车厢挂接成功！.append() 加元素 + len() 数总数，太丝滑了！' };
+          }
+        },
+        {
+          id: 'c4_3', level: '⭐⭐⭐ 创意挑战', title: '用 for 循环点名全部宝物',
+          task: '创建一个至少有 3 个元素的列表（比如水果或游戏道具），再用 for item in ...: 循环逐行打印列表里的每一项！',
+          expectHint: '至少 3 行输出，每一行对应列表里的元素',
+          hint: '先写 items = ["木剑", "盾牌", "药水"]，再写 for x in items: 下一行缩进 print(x)！',
+          template: 'items = ["木剑", "盾牌", "药水"]\nfor x in items:\n    print(___)',
+          solution: 'items = ["木剑", "盾牌", "药水"]\nfor x in items:\n    print(x)',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            const lv = res.vars.find(v => v.type === 'list' && v.value.length >= 3);
+            if (!lv) return { ok: false, msg: '请先创建一个至少包含 3 个元素的列表哦！' };
+            if (!/\bfor\b/.test(code)) return { ok: false, msg: '请使用 for 循环来遍历打印列表里的每一项！' };
+            if (res.outputs.length < lv.value.length) return { ok: false, msg: '打印的行数少于列表长度，检查一下循环里的 print！' };
+            return { ok: true, msg: '🎒 全员点名完毕！列表 + for 循环是处理大批数据的超级组合！' };
+          }
+        }
+      ],
+      questions: [
+        { q: 'pets = ["cat", "dog", "fox"]，pets[1] 是哪只动物？', opts: ['cat', 'dog', 'fox', '报错'], ans: 1, exp: '下标从 0 开始：pets[0]="cat"，pets[1]="dog"！' },
+        { q: '怎样把 "sword" 放进列表 items 末尾？', opts: ['items.add("sword")', 'items.push("sword")', 'items.append("sword")', 'append(items, "sword")'], ans: 2, exp: '列表末尾添加方法为 .append(...)。' },
+        { q: 'nums = [10, 20, 30, 40]，len(nums) 等于多少？', opts: ['4', '3', '40', '100'], ans: 0, exp: 'len() 返回元素总数 4。' }
+      ]
+    },
+
+    c5: {
+      id: 'c5', num: 5, icon: '⚡', name: '函数超能力', type: 'syntax',
+      title: '第 5 关：def 超能力魔法加工厂剧场',
+      subtitle: '把数字丢进魔法漏斗，看齿轮运转再从 return 滑梯吐出答案，彻底理解 def 与 return！',
+      snippets: [
+        { label: 'def double(n):', code: 'def double(n):\n    return n * 2' },
+        { label: 'return ...', code: '    return n * 2' },
+        { label: '调用函数', code: 'print(double(7))' },
+        { label: '双参数函数', code: 'def area(w, h):\n    return w * h' }
+      ],
+      remixStarter: 'def power_up(n):\n    return n * 2 + 10\n\nprint("7 变身:", power_up(7))\nprint("15 变身:", power_up(15))',
+      remixIdeas: [
+        '把 n * 2 + 10 改成 n * 10，造一台“十倍放大机”！',
+        '试着多写一行 print(power_up(100)) 重复使用这台机器！',
+        '试试写一个带两个参数的加法机 def add(a, b): return a + b'
+      ],
+      stories: [
+        { id: 'factory', label: '⚙️ 剧场1：数字变身加工厂' },
+        { id: 'greet', label: '📣 剧场2：自动打招呼广播机' }
+      ],
+      paramOptions: [
+        { label: '丢进数字 5', val: 5 },
+        { label: '丢进数字 7', val: 7 },
+        { label: '丢进数字 12', val: 12 }
+      ],
+      defaultParam: 7,
+      buildSteps(storyId, paramVal) {
+        const inp = Number(paramVal == null ? 7 : paramVal);
+        if (storyId === 'greet') {
+          const code = ['def greet(who):', '    return "Hello, " + who + "!"', 'print(greet("Milo"))', 'print(greet("Luna"))'];
+          return [
+            { line: 0, code, phase: 'build', fnName: 'greet(who)', rule: '"Hello, " + who + "!"', inVal: '', outVal: '', screen: [], caption: '🛠️ def 造好一台「欢迎广播机」，造好时先待命，不会自己打印哦！' },
+            { line: 2, code, phase: 'run', fnName: 'greet(who)', rule: '"Hello, " + "Milo" + "!"', inVal: '"Milo"', outVal: '"Hello, Milo!"', screen: ['Hello, Milo!'], caption: '📣 放入 "Milo" → 加工出 "Hello, Milo!" 从 return 滑梯送到屏幕！' },
+            { line: 3, code, phase: 'run', fnName: 'greet(who)', rule: '"Hello, " + "Luna" + "!"', inVal: '"Luna"', outVal: '"Hello, Luna!"', screen: ['Hello, Milo!', 'Hello, Luna!'], caption: '♻️ 同一台机器再放入 "Luna" → 秒出 "Hello, Luna!"，一次造机、无限复用！' }
+          ];
+        }
+        const out1 = inp * 2 + 10;
+        const inp2 = inp + 8;
+        const out2 = inp2 * 2 + 10;
+        const code = [
+          'def power_up(n):',
+          '    return n * 2 + 10',
+          `ans = power_up(${inp})`,
+          'print(ans)',
+          `print(power_up(${inp2}))`
+        ];
+        return [
+          {
+            line: 0, code, phase: 'build', fnName: 'power_up(n)', rule: 'n × 2 + 10', inVal: '', outVal: '', screen: [],
+            caption: '🛠️ 第 1–2 行用 def 造好魔法加工厂 power_up(n)（注意：定义函数只是造机器，此时还没开机运行！）'
+          },
+          {
+            line: 2, code, phase: 'feed', fnName: 'power_up(n)', rule: `${inp} × 2 + 10`, inVal: String(inp), outVal: '', screen: [],
+            caption: `📥 第 3 行开机调用 power_up(${inp})！把数字 ${inp} 丢进输入漏斗，参数 n 变成了 ${inp}！`
+          },
+          {
+            line: 1, code, phase: 'run', fnName: 'power_up(n)', rule: `${inp} × 2 + 10 = ${out1}`, inVal: String(inp), outVal: String(out1), screen: [String(out1)],
+            caption: `⚙️ 齿轮飞转算出 ${out1}，通过 return 滑梯吐进 ans 盒子并打印 ${out1}！`
+          },
+          {
+            line: 4, code, phase: 'run', fnName: 'power_up(n)', rule: `${inp2} × 2 + 10 = ${out2}`, inVal: String(inp2), outVal: String(out2), screen: [String(out1), String(out2)],
+            caption: `♻️ 第 5 行复用同一台机器！丢进 ${inp2} 立刻吐出 ${out2}，省心又整洁！`
+          }
+        ];
+      },
+      challenges: [
+        {
+          id: 'c5_1', level: '⭐ 入门模仿', title: '打造“双倍魔法机”',
+          task: '用 def double(n): 定义一个函数，使用 return n * 2 返回两倍值，再调用 print(double(7)) 输出 14（系统还会偷偷丢进 10 测一下是不是输出 20 哦！）。',
+          expectHint: '输出 14，且 double(10) 返回 20',
+          hint: '第 1 行 def double(n): ，第 2 行缩进写 return n * 2 ，第 3 行顶格写 print(double(7))！',
+          template: 'def double(n):\n    return ___\n\nprint(double(7))',
+          solution: 'def double(n):\n    return n * 2\n\nprint(double(7))',
+          verify(code) {
+            const res = global.PyRuntime.runPython(code, { callChecks: [{ fn: 'double', args: [7], expect: 14 }, { fn: 'double', args: [10], expect: 20 }] });
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!res.functions.some(f => f.name === 'double')) return { ok: false, msg: '请使用 def double(n): 定义名为 double 的函数哦！' };
+            if (!res.extraChecks[0].ok || !res.extraChecks[1].ok) {
+              return { ok: false, msg: `你的函数算 double(10) 返回了 ${res.extraChecks[1].actual}，应该是 20（别忘了写 return n * 2）！` };
+            }
+            if (!res.outputs.some(o => o.trim() === '14')) return { ok: false, msg: '函数造好啦，别忘了最后顶格调用 print(double(7)) 打印 14！' };
+            return { ok: true, msg: '⚡ 双倍魔法机验收满分！输入 7 出 14，输入 10 出 20，万能复用！' };
+          }
+        },
+        {
+          id: 'c5_2', level: '⭐⭐ 变式进阶', title: '自动问好广播机',
+          task: '定义函数 def greet(name):（可以 print 或 return "Hello " + name），并在下面至少调用 2 次向两位不同朋友打招呼！',
+          expectHint: '至少输出 2 行包含 Hello 的问候语',
+          hint: '在函数里写 print("Hello " + name)，然后在下面调用 greet("Milo") 和 greet("Amy")！',
+          template: 'def greet(name):\n    print("Hello " + name)\n\ngreet("Milo")\ngreet("___")',
+          solution: 'def greet(name):\n    print("Hello " + name)\n\ngreet("Milo")\ngreet("Amy")',
+          verify(code, res) {
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (code.includes('___')) return { ok: false, msg: '先把 ___ 换成你第二位朋友的名字哦！' };
+            if (!res.functions.some(f => f.name === 'greet')) return { ok: false, msg: '还没定义 def greet(name): 函数哦！' };
+            const calls = (code.match(/\bgreet\s*\(/g) || []).length;
+            if (calls < 3) return { ok: false, msg: '除了定义的那一行，下面记得至少调用 2 次 greet(...) 向两位朋友打招呼！' };
+            if (res.outputs.length < 2) return { ok: false, msg: '屏幕至少要打印出 2 条问候语哦（如果函数用了 return，记得外面套上 print()）！' };
+            return { ok: true, msg: '📣 太棒了！写一次 greet()，就能给全班同学打招呼！' };
+          }
+        },
+        {
+          id: 'c5_3', level: '⭐⭐⭐ 创意挑战', title: '长方形面积计算器',
+          task: '定义双参数函数 def area(w, h): 返回 w * h，然后调用 print(area(6, 4)) 输出 24（系统还会验算 area(5, 3) == 15！）。',
+          expectHint: '输出 24，且 area(5, 3) 返回 15',
+          hint: '两个参数用英文逗号隔开：def area(w, h): 里面缩进写 return w * h！',
+          template: 'def area(w, h):\n    return ___\n\nprint(area(6, 4))',
+          solution: 'def area(w, h):\n    return w * h\n\nprint(area(6, 4))',
+          verify(code) {
+            const res = global.PyRuntime.runPython(code, { callChecks: [{ fn: 'area', args: [6, 4], expect: 24 }, { fn: 'area', args: [5, 3], expect: 15 }] });
+            if (!res.ok) return { ok: false, msg: res.error.msg };
+            if (!res.functions.some(f => f.name === 'area')) return { ok: false, msg: '请定义名为 area(w, h) 的函数！' };
+            if (!res.extraChecks[0].ok || !res.extraChecks[1].ok) return { ok: false, msg: '检查一下函数里有没有写 return w * h！' };
+            if (!res.outputs.some(o => o.trim() === '24')) return { ok: false, msg: '最后别忘了调用 print(area(6, 4)) 输出 24！' };
+            return { ok: true, msg: '🏆 数学+编程双满级！你的面积函数可以瞬间算出任何长方形的面积！' };
+          }
+        }
+      ],
+      questions: [
+        { q: 'Python 定义函数必须用哪个关键字？', opts: ['func', 'def', 'make', 'let'], ans: 1, exp: 'def 是 define 的缩写。' },
+        { q: 'def add_bonus(s): return s + 10；print(add_bonus(85)) 输出？', opts: ['85', '10', '95', 's + 10'], ans: 2, exp: '85 + 10 = 95。' },
+        { q: '为什么把重复代码封装成函数？', opts: ['让代码变长', '电脑强制规定', '方便复用、结构清晰易维护', '删除变量'], ans: 2, exp: '模块化复用，一次编写、到处调用！' }
+      ]
+    }
+  };
+
+  // ---------- Visual Stage Renderers (Cartoon SVG/HTML Animated Scenes) ----------
+  function renderVisualStage(chapId, step) {
+    const screenHtml = `
+      <div class="an-screen">
+        <div class="an-screen-bar">🖥️ 魔法输出屏幕</div>
+        <div class="an-screen-body">
+          ${step.screen && step.screen.length
+            ? step.screen.map((l, idx) => `<div class="an-screen-line ${idx === step.screen.length - 1 ? 'pop' : ''}">&gt; ${esc(l)}</div>`).join('')
+            : '<div style="color:#64748B;font-size:12px;">（等待 print() 输出...）</div>'}
+        </div>
+      </div>
+    `;
+
+    if (chapId === 'c1') {
+      return `
+        <div class="an-canvas c1-scene">
+          <div class="an-boxes-row">
+            ${(step.boxes || []).map(b => `
+              <div class="an-varbox ${b.fresh ? 'pop' : ''} ${b.updated ? 'shake' : ''} ${b.glow ? 'glow' : ''}">
+                <div class="an-var-tag">🏷️ ${esc(b.name)}</div>
+                <div class="an-var-val ${b.kind}">${b.old ? `<span class="an-old">${esc(b.old)} → </span>` : ''}${esc(b.val)}</div>
+                <div class="an-var-type">${b.kind === 'str' ? '文字 str' : '数字 int'}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${step.calc ? `
+            <div class="an-calc-bubble pop">
+              <span>🧮 ${esc(step.calc.expr)} = <b>${esc(step.calc.res)}</b></span>
+              <span class="an-calc-note">${esc(step.calc.note)}</span>
+            </div>
+          ` : ''}
+          ${screenHtml}
+        </div>
+      `;
+    }
+
+    if (chapId === 'c2') {
+      const gates = step.gateMode === 'eqeq'
+        ? [
+            { title: '🔍 key == 7 ?', out: '打印「宝箱打开！」', st: step.gateStates[0] },
+            { title: '🛣️ else 否则', out: '打印「密码不对」', st: step.gateStates[1] }
+          ]
+        : [
+            { title: '🚦 if score >= 90', out: '🏆 金星星', st: step.gateStates[0] },
+            { title: '🚦 elif score >= 60', out: '👍 合格', st: step.gateStates[1] },
+            { title: '🛣️ else 兜底轨道', out: '💪 加油', st: step.gateStates[2] }
+          ];
+      return `
+        <div class="an-canvas c2-scene">
+          <div class="an-train-bar pop">
+            <span>🚂 探险火车出发：</span>
+            <span class="an-train-badge">${step.gateMode === 'eqeq' ? 'key = 7' : `score = ${step.score}`}</span>
+          </div>
+          <div class="an-gates">
+            ${gates.map((g, idx) => `
+              <div class="an-gate st-${g.st}">
+                <div class="an-light">${g.st === 'pass' || g.st === 'win' ? '🟢' : g.st === 'fail' ? '🔴' : g.st === 'skip' ? '⚪' : '🟡'}</div>
+                <div class="an-gate-info">
+                  <div class="an-gate-title">${esc(g.title)}</div>
+                  <div class="an-gate-out">${g.st === 'win' ? '🚂 ✅ ' : g.st === 'skip' ? '⏭️ 跳过 · ' : ''}${esc(g.out)}</div>
+                </div>
+                ${step.activeGate === idx + 1 ? '<span class="an-train-here pop">🚂</span>' : ''}
+              </div>
+            `).join('')}
+          </div>
+          ${screenHtml}
+        </div>
+      `;
+    }
+
+    if (chapId === 'c7') {
+      return `
+        <div class="an-canvas c7-scene">
+          <div class="an-loop-hud">
+            <div class="an-dial pop">
+              <div style="font-size:11px;color:#CBD5E1;">${step.mode === 'while' ? '🔋 当前体力 t' : '🎯 计数器 i'}</div>
+              <div style="font-size:24px;font-weight:900;color:#FDE047;">${esc(step.curI)}</div>
+            </div>
+            <div class="an-dial">
+              <div style="font-size:11px;color:#CBD5E1;">${step.mode === 'while' ? '🚦 条件 t > 0' : '🐷 存钱罐 total'}</div>
+              <div style="font-size:20px;font-weight:900;color:#34D399;">${step.mode === 'while' ? (step.curI > 0 ? '🟢 True' : '🔴 False') : step.total}</div>
+            </div>
+          </div>
+          <div class="an-belt">
+            ${(step.belt || []).map((val, idx) => `
+              <div class="an-belt-slot ${idx === step.doneIdx ? 'active pop' : idx < step.doneIdx ? 'done' : ''}">
+                <div style="font-size:11px;">${step.mode === 'while' ? `倒数` : `第${idx + 1}圈`}</div>
+                <div style="font-size:17px;font-weight:900;">${step.mode === 'while' ? val : `i=${val}`}</div>
+                <div>${idx <= step.doneIdx ? '⭐' : '⬜'}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${screenHtml}
+        </div>
+      `;
+    }
+
+    if (chapId === 'c4') {
+      return `
+        <div class="an-canvas c4-scene">
+          <div style="font-size:12px;font-weight:900;color:#BAE6FD;margin-bottom:6px;">🚂 列表列车 bag（看车厢底部的 0 号起始下标！）</div>
+          <div class="an-train-cars">
+            ${(step.cars || []).map((c, idx) => `
+              <div class="an-car ${step.spot === idx ? 'spot pop' : ''} ${c.fresh ? 'fresh pop' : ''}">
+                <div style="font-size:24px;">${c.icon}</div>
+                <div class="an-car-val">${esc(c.val)}</div>
+                <div class="an-car-idx">下标 [${idx}]</div>
+              </div>
+            `).join('')}
+          </div>
+          ${step.showLen ? `<div class="an-calc-bubble pop">📏 len(bag) = <b>${step.cars.length}</b> 节车厢！</div>` : ''}
+          ${screenHtml}
+        </div>
+      `;
+    }
+
+    if (chapId === 'c5') {
+      const spinning = step.phase === 'run' || step.phase === 'feed';
+      return `
+        <div class="an-canvas c5-scene">
+          <div class="an-factory">
+            <div class="an-pipe in">
+              <div style="font-size:11px;color:#BAE6FD;">📥 输入漏斗</div>
+              <div class="an-ball ${step.inVal ? 'pop' : ''}">${step.inVal ? esc(step.inVal) : '等待输入'}</div>
+            </div>
+            <div class="an-machine ${spinning ? 'active' : ''}">
+              <div class="an-gear ${spinning ? 'spin' : ''}">⚙️</div>
+              <div style="font-size:12px;font-weight:900;color:#FDE047;">def ${esc(step.fnName)}</div>
+              <div style="font-size:12px;color:#E2E8F0;margin-top:2px;">${esc(step.rule)}</div>
+            </div>
+            <div class="an-pipe out">
+              <div style="font-size:11px;color:#A7F3D0;">🎁 return 滑梯</div>
+              <div class="an-ball out ${step.outVal ? 'pop' : ''}">${step.outVal ? esc(step.outVal) : (step.phase === 'build' ? '已建好' : '...')}</div>
+            </div>
+          </div>
+          ${screenHtml}
+        </div>
+      `;
+    }
+    return screenHtml;
+  }
+
+  global.SyntaxTheater = {
+    SYNTAX_CHAPTERS,
+    renderVisualStage,
+    Sfx,
+    speakCn
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+/* Interactive Syntax Theater & Side-by-Side Live Python Sandbox + 3-Tier Challenge Controller */
+(function (global) {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  let animTimer = null;
+  let aiSeq = 0;
+
+  // Per-chapter UI state preserved while switching tabs/chapters
+  const sState = {
+    storyByChap: {},
+    paramByChap: {},
+    stepIdx: 0,
+    playing: false,
+    slowMode: false,
+    sfxOn: true,
+    voiceOn: false,
+    rightTab: 'sandbox', // 'sandbox' | 'challenge' | 'quiz'
+    chalIdxByChap: {},
+    sandboxCode: {},
+    chalCode: {},
+    runResult: {},     // key: `${chapId}:${mode}:${chalIdx}` -> { res, verify }
+    showHint: {},
+    explainByKey: {},
+    aiLoading: false
+  };
+
+  function stopAnim() {
+    if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+    sState.playing = false;
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  function getStoryId(ch) {
+    return sState.storyByChap[ch.id] || ch.stories[0].id;
+  }
+  function getParamVal(ch) {
+    if (sState.paramByChap[ch.id] !== undefined) return sState.paramByChap[ch.id];
+    return ch.defaultParam !== undefined ? ch.defaultParam : null;
+  }
+  function getSteps(ch) {
+    return ch.buildSteps(getStoryId(ch), getParamVal(ch));
+  }
+  function getChalIdx(ch) {
+    return sState.chalIdxByChap[ch.id] || 0;
+  }
+  function getActiveCodeKey(ch) {
+    return sState.rightTab === 'challenge'
+      ? `${ch.id}:chal:${getChalIdx(ch)}`
+      : `${ch.id}:sandbox`;
+  }
+  function getEditorCode(ch) {
+    if (sState.rightTab === 'challenge') {
+      const idx = getChalIdx(ch);
+      const key = `${ch.id}_${idx}`;
+      if (sState.chalCode[key] === undefined) {
+        sState.chalCode[key] = `# 在这里写下你的代码，写不出来可以点上方「📝 填入填空框架」哦！\n`;
+      }
+      return sState.chalCode[key];
+    }
+    if (sState.sandboxCode[ch.id] === undefined) {
+      sState.sandboxCode[ch.id] = ch.remixStarter;
+    }
+    return sState.sandboxCode[ch.id];
+  }
+  function setEditorCode(ch, val) {
+    if (sState.rightTab === 'challenge') {
+      sState.chalCode[`${ch.id}_${getChalIdx(ch)}`] = val;
+    } else {
+      sState.sandboxCode[ch.id] = val;
+    }
+  }
+
+  function renderLintHtml(code) {
+    const diags = global.PyRuntime.lintGeneralPython(code);
+    const errs = diags.filter(d => d.sev === 'error');
+    const cls = errs.length ? 'lint-bar has-err' : (diags.length ? 'lint-bar has-warn' : 'lint-bar');
+    return {
+      diags,
+      html: `
+        <div class="${cls}" role="status" aria-live="polite">
+          <div>${errs.length ? `⚠️ 语法小助手：发现 ${errs.length} 处小问题` : '✅ Python 语法检查通过，随时可以运行！'}</div>
+          ${diags.length ? `
+            <ul class="lint-list">
+              ${diags.slice(0, 4).map((d, i) => `
+                <li class="lint-item">
+                  <span>• ${esc(d.msg)}</span>
+                  ${d.fixType ? `<button type="button" class="lint-fix-btn" data-synfix="${i}">🔧 一键修复</button>` : ''}
+                </li>
+              `).join('')}
+            </ul>
+          ` : ''}
+        </div>
+      `
+    };
+  }
+
+  function applyLintFix(code, d) {
+    const ls = String(code || '').split('\n');
+    if (d.fixType === 'punct') return global.PyRuntime.fixChinesePunct(code);
+    if (d.fixType === 'colon' && ls[d.lineIdx] != null) {
+      ls[d.lineIdx] = ls[d.lineIdx].replace(/\s*$/, ':');
+      return ls.join('\n');
+    }
+    if (d.fixType === 'dedent' && ls[d.lineIdx] != null) {
+      ls[d.lineIdx] = ls[d.lineIdx].replace(/^\s+/, '');
+      return ls.join('\n');
+    }
+    if (d.fixType === 'typo' && ls[d.lineIdx] != null && d.goodWord) {
+      ls[d.lineIdx] = ls[d.lineIdx].replace(d.badWord, d.goodWord);
+      return ls.join('\n');
+    }
+    if (d.fixType === 'eqeq' && ls[d.lineIdx] != null) {
+      ls[d.lineIdx] = ls[d.lineIdx].replace(/([^=!<>])=(?!=)/, '$1==');
+      return ls.join('\n');
+    }
+    return code;
+  }
+
+  function renderResultHtml(ch) {
+    const key = getActiveCodeKey(ch);
+    const pack = sState.runResult[key];
+    if (!pack) {
+      return `
+        <div class="syn-output-idle">
+          🖥️ 点击上方 <b>${sState.rightTab === 'challenge' ? '「▶ 运行并验题」' : '「▶ 运行我的代码」'}</b>，这里会立刻亮出运行结果和你的变量魔法盒！
+        </div>
+      `;
+    }
+    const { res, verify } = pack;
+    const isChal = sState.rightTab === 'challenge';
+    const nextIdx = getChalIdx(ch) + 1;
+    const hasNext = isChal && nextIdx < ch.challenges.length;
+
+    return `
+      ${isChal && verify ? `
+        <div class="chal-verdict ${verify.ok ? 'pass' : 'nudge'}">
+          <div style="font-weight:900;font-size:14.5px;">${verify.ok ? '🏆 挑战通过！太厉害啦！' : '💡 差一点点就成功啦！'}</div>
+          <div style="margin-top:4px;font-size:13.5px;">${esc(verify.msg)}</div>
+          ${verify.ok && hasNext ? `<div style="margin-top:8px;"><button type="button" class="btn sm amber" id="syn-next-chal">👉 挑战下一题（${esc(ch.challenges[nextIdx].level)}）</button></div>` : ''}
+        </div>
+      ` : ''}
+      <div class="syn-console">
+        <div class="syn-console-head">
+          <span>🖥️ 魔法运行屏幕</span>
+          <span style="font-size:11.5px;color:${res.ok ? '#34D399' : '#FDA4AF'};">${res.ok ? `✅ 运行成功（输出 ${res.outputs.length} 行）` : '❌ 遇到小故障'}</span>
+        </div>
+        <div class="syn-console-body">
+          ${res.outputs.length ? res.outputs.map(line => `<div class="syn-out-line">&gt; ${esc(line)}</div>`).join('') : ''}
+          ${!res.ok && res.error ? `<div class="syn-err-line">🐞 ${esc(res.error.msg)}</div>` : ''}
+          ${res.ok && !res.outputs.length ? `<div style="color:#94A3B8;font-size:12.5px;">（程序顺利跑完啦！试试加一行 print(...) 让它把结果显示在屏幕上吧！）</div>` : ''}
+        </div>
+      </div>
+      ${res.ok && (res.vars.length || res.functions.length) ? `
+        <div class="syn-mem-panel">
+          <div style="font-size:12px;font-weight:900;color:#0C4A6E;margin-bottom:6px;">📦 我的变量魔法盒 &amp; 函数机器（运行后实时状态）：</div>
+          <div class="syn-mem-grid">
+            ${res.vars.map(v => `
+              <div class="syn-mem-chip">
+                <span class="syn-mem-name">🏷️ ${esc(v.name)}</span>
+                <span class="syn-mem-val">${esc(v.repr)}</span>
+                <span class="syn-mem-type">${esc(v.type)}</span>
+              </div>
+            `).join('')}
+            ${res.functions.map(f => `
+              <div class="syn-mem-chip fn">
+                <span class="syn-mem-name">⚙️ def ${esc(f.name)}(${esc(f.params.join(', '))})</span>
+                <span class="syn-mem-type">函数机器</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function renderExplainHtml(ch) {
+    if (sState.aiLoading) {
+      return `<div class="explain-box"><div class="explain-head"><span>🤖 AI 编程导师正在仔细读你的代码...</span><span class="explain-badge">思考中</span></div></div>`;
+    }
+    const info = sState.explainByKey[getActiveCodeKey(ch)];
+    if (!info) return '';
+    return `
+      <div class="explain-box">
+        <div class="explain-head">
+          <span>🧠 代码逐行讲解</span>
+          <span class="explain-badge">${esc(info.source)}</span>
+        </div>
+        <div class="explain-body">${esc(info.text)}</div>
+      </div>
+    `;
+  }
+
+  function renderChapter(ch, appState, ui) {
+    const steps = getSteps(ch);
+    if (sState.stepIdx >= steps.length) sState.stepIdx = 0;
+    const step = steps[sState.stepIdx];
+    const storyId = getStoryId(ch);
+    const paramVal = getParamVal(ch);
+    const solvedMap = appState.solvedChal || {};
+    const solvedInChap = ch.challenges.filter(c => solvedMap[c.id]).length;
+
+    const leftHtml = `
+      <div class="box syn-theater-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="font-weight:900;font-size:15.5px;color:#0F172A;">🎬 语法互动动画剧场</div>
+          <span style="font-size:12px;font-weight:900;color:#0369A1;background:#E0F2FE;padding:3px 10px;border-radius:999px;">第 ${sState.stepIdx + 1} / ${steps.length} 幕</span>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          ${ch.stories.map(st => `
+            <button type="button" class="btn sm ${storyId === st.id ? 'blue' : 'ghost'}" data-syn-story="${st.id}">${esc(st.label)}</button>
+          `).join('')}
+        </div>
+
+        ${ch.paramOptions && storyId === ch.stories[0].id ? `
+          <div class="an-param-bar">
+            <span style="font-size:12px;font-weight:900;color:#92400E;">🎛️ 换个数据看动画：</span>
+            ${ch.paramOptions.map(p => `
+              <button type="button" class="an-param-btn ${Number(paramVal) === Number(p.val) ? 'active' : ''}" data-syn-param="${p.val}">${esc(p.label)}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${global.SyntaxTheater.renderVisualStage(ch.id, step)}
+
+        <div class="an-code-strip" aria-label="动画同步高亮代码">
+          ${step.code.map((ln, idx) => `
+            <div class="an-code-line ${step.line === idx ? 'cur' : ''}">
+              <span class="an-code-arrow">${step.line === idx ? '👉' : String(idx + 1)}</span>
+              <span>${esc(ln)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="an-caption">💬 ${esc(step.caption)}</div>
+
+        <div class="an-step-dots">
+          ${steps.map((_, idx) => `<button type="button" class="an-dot ${idx === sState.stepIdx ? 'cur' : idx < sState.stepIdx ? 'done' : ''}" data-syn-step="${idx}" aria-label="跳到第 ${idx + 1} 步">${idx + 1}</button>`).join('')}
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn sm ${sState.playing ? 'rose' : 'amber'}" id="syn-play">${sState.playing ? '⏸ 暂停动画' : '▶ 播放动画'}</button>
+          <button type="button" class="btn sm blue" id="syn-next">⏭ 下一步</button>
+          <button type="button" class="btn sm ghost" id="syn-replay">🔄 重播</button>
+          <button type="button" class="btn sm ghost" id="syn-speed">${sState.slowMode ? '🐢 慢放' : '🚀 正常'}</button>
+          <button type="button" class="btn sm ghost" id="syn-sfx">${sState.sfxOn ? '🔊 音效' : '🔇 静音'}</button>
+          <button type="button" class="btn sm ghost" id="syn-voice">${sState.voiceOn ? '🗣️ 语音开' : '🗣️ 语音关'}</button>
+        </div>
+
+        <div style="margin-top:10px;padding-top:10px;border-top:1.5px dashed #CBD5E1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:800;color:var(--sub);">看懂了吗？马上在右边亲手写一写！</span>
+          <button type="button" class="btn sm" id="syn-try-right">✍️ 照着动画去右边写 →</button>
+        </div>
+      </div>
+    `;
+
+    let rightBody = '';
+    if (sState.rightTab === 'quiz') {
+      const q = ch.questions[ui.qIdx];
+      rightBody = ui.qDone ? `
+        <div style="text-align:center;padding:24px 10px;">
+          <div style="font-size:44px;">🏆</div>
+          <div style="font-size:19px;font-weight:900;">趣味小测验答对 ${ui.qScore} / ${ch.questions.length} 题！</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" class="btn ghost" id="q-retry">🔄 再刷一次</button>
+            <button type="button" class="btn blue" id="syn-go-chal">🎯 去写实战出题</button>
+            <button type="button" class="btn amber" id="q-next-chap">下一关 →</button>
+          </div>
+        </div>
+      ` : `
+        <div style="font-size:12.5px;font-weight:900;color:#0369A1;margin-bottom:6px;">概念快测 · 第 ${ui.qIdx + 1} / ${ch.questions.length} 题</div>
+        <div style="font-weight:900;font-size:15.5px;white-space:pre-wrap;margin-bottom:10px;">${esc(q.q)}</div>
+        ${q.opts.map((o, oi) => {
+          let cls = 'opt-btn';
+          if (ui.qAns !== -1) { if (oi === q.ans) cls += ' ok'; else if (oi === ui.qAns) cls += ' bad'; }
+          return `<button type="button" class="${cls}" data-qopt="${oi}" ${ui.qAns !== -1 ? 'disabled' : ''}><span>${'ABCD'[oi]}.</span><span style="white-space:pre-wrap;font-family:ui-monospace,sans-serif;">${esc(o)}</span></button>`;
+        }).join('')}
+        ${ui.qAns !== -1 ? `
+          <div class="log-box" style="background:${ui.qAns === q.ans ? '#DCFCE7' : '#FFE4E6'};">
+            <div><b>${ui.qAns === q.ans ? '✅ 回答正确！太棒了！' : `💡 正确答案是 ${'ABCD'[q.ans]}`}</b></div>
+            <div style="margin-top:4px;">解析：${esc(q.exp)}</div>
+            <div style="margin-top:8px;text-align:right;"><button type="button" class="btn sm amber" id="q-next">${ui.qIdx + 1 < ch.questions.length ? '下一题 →' : '结算星星 🏆'}</button></div>
+          </div>
+        ` : ''}
+      `;
+    } else {
+      const code = getEditorCode(ch);
+      const isChal = sState.rightTab === 'challenge';
+      const chalIdx = getChalIdx(ch);
+      const chal = ch.challenges[chalIdx];
+      const lint = renderLintHtml(code);
+
+      rightBody = `
+        ${isChal ? `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${ch.challenges.map((c, idx) => `
+              <button type="button" class="btn sm ${chalIdx === idx ? 'blue' : 'ghost'}" data-syn-chal="${idx}">
+                ${solvedMap[c.id] ? '✅ ' : ''}${esc(c.level)}
+              </button>
+            `).join('')}
+          </div>
+          <div class="chal-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <b style="font-size:15px;color:#1E1B4B;">🎯 ${esc(chal.title)}</b>
+              <span style="font-size:11.5px;font-weight:900;color:#B45309;background:#FEF3C7;padding:2px 9px;border-radius:999px;">${solvedMap[chal.id] ? '已通关 ⭐' : '通关得 +1⭐ +20XP'}</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:700;color:#1E293B;margin-top:5px;">${esc(chal.task)}</div>
+            <div style="font-size:12px;color:#0369A1;font-weight:800;margin-top:4px;">📌 预期效果：${esc(chal.expectHint)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn sm ghost" id="syn-chal-hint">💡 ${sState.showHint[chal.id] ? '收起思路' : '看思路提示'}</button>
+              <button type="button" class="btn sm amber" id="syn-chal-tpl">📝 不会写？填入填空框架</button>
+              <button type="button" class="btn sm ghost" id="syn-chal-sol">🔓 看参考答案</button>
+            </div>
+            ${sState.showHint[chal.id] ? `<div class="par-bar" style="margin:8px 0 0;">💡 思路锦囊：${esc(chal.hint)}</div>` : ''}
+          </div>
+        ` : `
+          <div class="remix-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <b style="font-size:14px;color:#065F46;">✨ 自由模仿实验台（学以致用）</b>
+              <button type="button" class="btn sm amber" id="syn-switch-chal">🎯 写不出来？点我出题 →</button>
+            </div>
+            <ul class="remix-ideas">
+              ${ch.remixIdeas.map(idea => `<li>${esc(idea)}</li>`).join('')}
+            </ul>
+          </div>
+        `}
+
+        <div class="ide-snip-row" aria-label="快捷语法插入">
+          <span style="font-size:12px;font-weight:900;color:var(--sub);">💡 点一下插入：</span>
+          ${ch.snippets.map((sn, i) => `<button type="button" class="snip-btn" data-syn-snip="${i}">${esc(sn.label)}</button>`).join('')}
+          ${!isChal ? `<button type="button" class="snip-btn" id="syn-reset-remix">🔄 还原范例</button>` : ''}
+        </div>
+
+        <textarea class="code-editor" id="syn-code-ed" spellcheck="false" aria-label="Python 实时练习编辑区">${esc(code)}</textarea>
+
+        <div id="syn-lint-slot">${lint.html}</div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="syn-run">${isChal ? '▶ 运行并验题 ✅' : '▶ 运行我的代码'}</button>
+          <button type="button" class="btn purple sm" id="syn-exp-local">🧠 逐行讲解</button>
+          <button type="button" class="btn purple sm" id="syn-exp-ai">🤖 AI 导师讲解</button>
+        </div>
+
+        <div id="syn-result-slot">${renderResultHtml(ch)}</div>
+        <div id="syn-explain-slot">${renderExplainHtml(ch)}</div>
+      `;
+    }
+
+    const rightHtml = `
+      <div class="box code-shell">
+        <div class="syn-mode-tabs" role="tablist">
+          <button type="button" class="syn-tab ${sState.rightTab === 'sandbox' ? 'active' : ''}" data-syn-rtab="sandbox">✨ 自由模仿写</button>
+          <button type="button" class="syn-tab chal ${sState.rightTab === 'challenge' ? 'active' : ''}" data-syn-rtab="challenge">🎯 出题引导 (${solvedInChap}/3)</button>
+          <button type="button" class="syn-tab ${sState.rightTab === 'quiz' ? 'active' : ''}" data-syn-rtab="quiz">📝 小测验</button>
+        </div>
+        ${rightBody}
+      </div>
+    `;
+
+    return `<div class="two-col syn-two-col">${leftHtml}${rightHtml}</div>`;
+  }
+
+  function bindChapter(ch, appState, ui, hooks) {
+    const steps = getSteps(ch);
+
+    function playStepEffect(idx) {
+      const s = steps[idx];
+      if (!s) return;
+      if (sState.sfxOn) {
+        if (idx === steps.length - 1) global.SyntaxTheater.Sfx.coin();
+        else global.SyntaxTheater.Sfx.pop();
+      }
+      if (sState.voiceOn) global.SyntaxTheater.speakCn(s.caption);
+    }
+
+    function startPlayback() {
+      stopAnim();
+      if (sState.stepIdx >= steps.length - 1) sState.stepIdx = 0;
+      sState.playing = true;
+      playStepEffect(sState.stepIdx);
+      hooks.render();
+      function tick() {
+        if (!sState.playing) return;
+        const curSteps = getSteps(ch);
+        if (sState.stepIdx + 1 < curSteps.length) {
+          sState.stepIdx++;
+          playStepEffect(sState.stepIdx);
+          hooks.render();
+          animTimer = setTimeout(tick, sState.slowMode ? 2800 : 1850);
+        } else {
+          sState.playing = false;
+          hooks.render();
+        }
+      }
+      animTimer = setTimeout(tick, sState.slowMode ? 2800 : 1850);
+    }
+
+    // Story & param buttons
+    document.querySelectorAll('[data-syn-story]').forEach(b => b.addEventListener('click', () => {
+      stopAnim();
+      sState.storyByChap[ch.id] = b.dataset.synStory;
+      sState.stepIdx = 0;
+      hooks.render();
+    }));
+    document.querySelectorAll('[data-syn-param]').forEach(b => b.addEventListener('click', () => {
+      stopAnim();
+      sState.paramByChap[ch.id] = Number(b.dataset.synParam);
+      sState.stepIdx = 0;
+      startPlayback();
+    }));
+    document.querySelectorAll('[data-syn-step]').forEach(b => b.addEventListener('click', () => {
+      stopAnim();
+      sState.stepIdx = Number(b.dataset.synStep);
+      playStepEffect(sState.stepIdx);
+      hooks.render();
+    }));
+
+    const playBtn = document.getElementById('syn-play');
+    if (playBtn) playBtn.addEventListener('click', () => {
+      if (sState.playing) { stopAnim(); hooks.render(); }
+      else startPlayback();
+    });
+    const nextBtn = document.getElementById('syn-next');
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+      stopAnim();
+      sState.stepIdx = (sState.stepIdx + 1) % steps.length;
+      playStepEffect(sState.stepIdx);
+      hooks.render();
+    });
+    const repBtn = document.getElementById('syn-replay');
+    if (repBtn) repBtn.addEventListener('click', () => { sState.stepIdx = 0; startPlayback(); });
+    const spdBtn = document.getElementById('syn-speed');
+    if (spdBtn) spdBtn.addEventListener('click', () => { sState.slowMode = !sState.slowMode; hooks.render(); });
+    const sfxBtn = document.getElementById('syn-sfx');
+    if (sfxBtn) sfxBtn.addEventListener('click', () => { sState.sfxOn = !sState.sfxOn; hooks.render(); });
+    const voiBtn = document.getElementById('syn-voice');
+    if (voiBtn) voiBtn.addEventListener('click', () => {
+      sState.voiceOn = !sState.voiceOn;
+      if (sState.voiceOn) global.SyntaxTheater.speakCn(steps[sState.stepIdx].caption);
+      else if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      hooks.render();
+    });
+    const tryRight = document.getElementById('syn-try-right');
+    if (tryRight) tryRight.addEventListener('click', () => {
+      stopAnim();
+      sState.rightTab = 'sandbox';
+      sState.sandboxCode[ch.id] = steps[0].code.join('\n');
+      hooks.render();
+      const ed = document.getElementById('syn-code-ed');
+      if (ed) { ed.focus(); ed.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+
+    // Right panel tabs
+    document.querySelectorAll('[data-syn-rtab]').forEach(b => b.addEventListener('click', () => {
+      sState.rightTab = b.dataset.synRtab;
+      hooks.render();
+    }));
+    const swChal = document.getElementById('syn-switch-chal');
+    if (swChal) swChal.addEventListener('click', () => { sState.rightTab = 'challenge'; hooks.render(); });
+    const goChal = document.getElementById('syn-go-chal');
+    if (goChal) goChal.addEventListener('click', () => { sState.rightTab = 'challenge'; hooks.render(); });
+
+    // Challenge controls
+    document.querySelectorAll('[data-syn-chal]').forEach(b => b.addEventListener('click', () => {
+      sState.chalIdxByChap[ch.id] = Number(b.dataset.synChal);
+      hooks.render();
+    }));
+    const chal = ch.challenges[getChalIdx(ch)];
+    const hintBtn = document.getElementById('syn-chal-hint');
+    if (hintBtn) hintBtn.addEventListener('click', () => { sState.showHint[chal.id] = !sState.showHint[chal.id]; hooks.render(); });
+    const tplBtn = document.getElementById('syn-chal-tpl');
+    if (tplBtn) tplBtn.addEventListener('click', () => {
+      setEditorCode(ch, chal.template);
+      hooks.render();
+      const ed = document.getElementById('syn-code-ed');
+      if (ed) ed.focus();
+    });
+    const solBtn = document.getElementById('syn-chal-sol');
+    if (solBtn) solBtn.addEventListener('click', () => {
+      setEditorCode(ch, chal.solution);
+      hooks.render();
+    });
+    const nextChalBtn = document.getElementById('syn-next-chal');
+    if (nextChalBtn) nextChalBtn.addEventListener('click', () => {
+      sState.chalIdxByChap[ch.id] = Math.min(ch.challenges.length - 1, getChalIdx(ch) + 1);
+      hooks.render();
+    });
+
+    // Editor + live linting + Tab/Enter auto-indent
+    const ed = document.getElementById('syn-code-ed');
+    function refreshLintDom() {
+      const slot = document.getElementById('syn-lint-slot');
+      if (!slot || !ed) return;
+      const { diags, html } = renderLintHtml(ed.value);
+      slot.innerHTML = html;
+      slot.querySelectorAll('[data-synfix]').forEach(fb => fb.addEventListener('click', () => {
+        const d = diags[Number(fb.dataset.synfix)];
+        if (!d) return;
+        const fixed = applyLintFix(ed.value, d);
+        ed.value = fixed;
+        setEditorCode(ch, fixed);
+        refreshLintDom();
+      }));
+    }
+    if (ed) {
+      refreshLintDom();
+      ed.addEventListener('input', () => { setEditorCode(ch, ed.value); refreshLintDom(); });
+      ed.addEventListener('keydown', e => {
+        if (e.key === 'Tab' && !e.shiftKey) {
+          e.preventDefault();
+          const s = ed.selectionStart, end = ed.selectionEnd;
+          ed.value = ed.value.slice(0, s) + '    ' + ed.value.slice(end);
+          ed.setSelectionRange(s + 4, s + 4);
+          ed.dispatchEvent(new Event('input'));
+          return;
+        }
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+          const s = ed.selectionStart;
+          const ls = ed.value.lastIndexOf('\n', s - 1) + 1;
+          const line = ed.value.slice(ls, s);
+          const ind = (line.match(/^\s*/) || [''])[0];
+          const extra = /[:：]\s*$/.test(line.trim()) ? '    ' : '';
+          if (ind || extra) {
+            e.preventDefault();
+            const ins = '\n' + ind + extra;
+            ed.value = ed.value.slice(0, s) + ins + ed.value.slice(ed.selectionEnd);
+            ed.setSelectionRange(s + ins.length, s + ins.length);
+            ed.dispatchEvent(new Event('input'));
+          }
+        }
+      });
+    }
+
+    // Snippet insert & reset
+    document.querySelectorAll('[data-syn-snip]').forEach(b => b.addEventListener('click', () => {
+      if (!ed) return;
+      const sn = ch.snippets[Number(b.dataset.synSnip)];
+      if (!sn) return;
+      const s = typeof ed.selectionStart === 'number' ? ed.selectionStart : ed.value.length;
+      const end = typeof ed.selectionEnd === 'number' ? ed.selectionEnd : s;
+      const pre = (s > 0 && ed.value[s - 1] !== '\n') ? '\n' : '';
+      const suf = (end < ed.value.length && ed.value[end] !== '\n') ? '\n' : '';
+      ed.value = ed.value.slice(0, s) + pre + sn.code + suf + ed.value.slice(end);
+      const np = s + pre.length + sn.code.length;
+      ed.focus(); ed.setSelectionRange(np, np);
+      ed.dispatchEvent(new Event('input'));
+    }));
+    const resetRemix = document.getElementById('syn-reset-remix');
+    if (resetRemix) resetRemix.addEventListener('click', () => {
+      sState.sandboxCode[ch.id] = ch.remixStarter;
+      hooks.render();
+    });
+
+    // Run button (free sandbox OR challenge auto-grader!)
+    const runBtn = document.getElementById('syn-run');
+    if (runBtn && ed) runBtn.addEventListener('click', () => {
+      const code = ed.value;
+      setEditorCode(ch, code);
+      const res = global.PyRuntime.runPython(code);
+      let verify = null;
+      if (sState.rightTab === 'challenge') {
+        verify = chal.verify(code, res);
+        if (verify.ok) {
+          if (sState.sfxOn) global.SyntaxTheater.Sfx.win();
+          if (!appState.solvedChal) appState.solvedChal = {};
+          const first = !appState.solvedChal[chal.id];
+          appState.solvedChal[chal.id] = true;
+          const cnt = ch.challenges.filter(c => appState.solvedChal[c.id]).length;
+          appState.stars[ch.id] = Math.min(3, Math.max(Number(appState.stars[ch.id]) || 0, cnt));
+          if (first) appState.xp += 20;
+          hooks.save();
+        } else if (sState.sfxOn) {
+          global.SyntaxTheater.Sfx.buzz();
+        }
+      } else {
+        if (res.ok) {
+          if (sState.sfxOn) global.SyntaxTheater.Sfx.coin();
+          if (res.outputs.length && !appState.sandboxTried) appState.sandboxTried = {};
+          if (res.outputs.length && !appState.sandboxTried[ch.id]) {
+            appState.sandboxTried[ch.id] = true;
+            appState.xp += 10;
+            hooks.save();
+          }
+        } else if (sState.sfxOn) {
+          global.SyntaxTheater.Sfx.buzz();
+        }
+      }
+      sState.runResult[getActiveCodeKey(ch)] = { res, verify };
+      hooks.render();
+    });
+
+    // Local & Cloud AI Explain
+    const expLocal = document.getElementById('syn-exp-local');
+    if (expLocal && ed) expLocal.addEventListener('click', () => {
+      const txt = global.PyRuntime.explainGeneralPython(ed.value, ch.title);
+      sState.explainByKey[getActiveCodeKey(ch)] = { source: '本地少儿代码解析引擎（0 延迟）', text: txt };
+      const slot = document.getElementById('syn-explain-slot');
+      if (slot) slot.innerHTML = renderExplainHtml(ch);
+    });
+    const expAi = document.getElementById('syn-exp-ai');
+    if (expAi && ed) expAi.addEventListener('click', async () => {
+      if (sState.aiLoading) return;
+      const code = ed.value;
+      const key = getActiveCodeKey(ch);
+      const mySeq = ++aiSeq;
+      sState.aiLoading = true;
+      const slot = document.getElementById('syn-explain-slot');
+      if (slot) slot.innerHTML = renderExplainHtml(ch);
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 16000);
+      try {
+        const resp = await fetch('/api/ai-explain', {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code, mode: 'syntax', levelTitle: ch.title,
+            diagnostics: global.PyRuntime.lintGeneralPython(code).map(d => d.msg)
+          })
+        });
+        const data = await resp.json();
+        if (mySeq !== aiSeq) return;
+        if (data && data.mode === 'ai' && data.text) {
+          sState.explainByKey[key] = { source: data.provider || '云端免费 AI 导师', text: data.text };
+        } else {
+          const localTxt = global.PyRuntime.explainGeneralPython(code, ch.title);
+          sState.explainByKey[key] = { source: '本地少儿代码解析引擎（离线 0 延迟）', text: localTxt };
+        }
+      } catch (_) {
+        if (mySeq !== aiSeq) return;
+        sState.explainByKey[key] = { source: '本地少儿代码解析引擎（离线 0 延迟）', text: global.PyRuntime.explainGeneralPython(code, ch.title) };
+      } finally {
+        clearTimeout(tid);
+        if (mySeq === aiSeq) {
+          sState.aiLoading = false;
+          const sl = document.getElementById('syn-explain-slot');
+          if (sl) sl.innerHTML = renderExplainHtml(ch);
+        }
+      }
+    });
+  }
+
+  function onSwitchChapter() {
+    stopAnim();
+    sState.stepIdx = 0;
+  }
+
+  global.SyntaxUI = {
+    renderChapter,
+    bindChapter,
+    stopAnim,
+    onSwitchChapter,
+    _state: sState
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <!-- PY_MODULES_END -->
   <script>
     const STORE_KEY = 'coding_quest_v1';
     const SHARED_EYE_KEY = 'study_hub_eye_care_v1';
@@ -482,39 +3226,14 @@
     }
 
     const CHAPTERS = [
+      SyntaxTheater.SYNTAX_CHAPTERS.c1,
+      SyntaxTheater.SYNTAX_CHAPTERS.c2,
+      SyntaxTheater.SYNTAX_CHAPTERS.c7,
+      SyntaxTheater.SYNTAX_CHAPTERS.c4,
+      SyntaxTheater.SYNTAX_CHAPTERS.c5,
       {
-        id: 'c1', num: 1, icon: '📦', name: '变量与打印', type: 'quiz',
-        title: '第 1 关：变量魔法盒 & print()',
-        subtitle: '认识 Python 里的“贴标签盒子”和向屏幕说话的 print()',
-        lesson: [
-          '在 Python 里，<b>变量（Variable）</b>就像贴了名字标签的收纳盒，用等号 <code>=</code> 把数字或文字装进去。',
-          '用 <code>print(...)</code> 把内容打印到屏幕。文字必须加引号（<code>"Hello"</code>），数字不加引号！'
-        ],
-        sample: 'name = "Milo"\nstars = 10\nstars = stars + 5\nprint(name, "has", stars, "stars!")',
-        questions: [
-          { q: '运行下面代码，屏幕会输出什么？\nx = 8\nx = x + 4\nprint(x)', opts: ['8', '4', '12', 'x + 4'], ans: 2, exp: 'x 先装 8，再算出 8 + 4 = 12 存回 x，所以输出 12！' },
-          { q: '想把文字 "Hi" 装进变量 msg 并打印出来，哪一种写法正确？', opts: ['msg = Hi; print(msg)', 'msg = "Hi"\nprint(msg)', 'print = "Hi"', '1msg = "Hi"'], ans: 1, exp: '字符串文字必须加引号，变量名不能以数字开头。' },
-          { q: '运行 print("3" + "5") 和 print(3 + 5)，结果分别是什么？', opts: ['都是 8', '都是 35', '先 35，后 8', '先 8，后 35'], ans: 2, exp: '"3"+"5" 是文字拼接 "35"；3+5 才是数学加法 8！' }
-        ]
-      },
-      {
-        id: 'c2', num: 2, icon: '🚦', name: '条件判断', type: 'quiz',
-        title: '第 2 关：if / else 魔法岔路口',
-        subtitle: '让电脑学会“如果……就……，否则……”做决定',
-        lesson: [
-          '用 <code>if 条件:</code> 检查条件，末尾有<b>英文冒号 <code>:</code></b>，下一行缩进 4 空格。',
-          '比较是否相等用<b>双等号 <code>==</code></b>（单等号 <code>=</code> 是装进盒子里！）。'
-        ],
-        sample: 'score = 95\nif score >= 90:\n    print("获得大星星！")\nelse:\n    print("继续加油！")',
-        questions: [
-          { q: 'hp = 20；if hp > 50: print("满血") else: print("喝药水") 会打印什么？', opts: ['满血', '喝药水', '都打印', '不打印'], ans: 1, exp: '20 不大于 50，走 else 分支打印「喝药水」。' },
-          { q: 'Python 的 if 判断中，表示“等于”应使用哪个符号？', opts: ['=', '==', '!=', '=>'], ans: 1, exp: '双等号 == 判断相等；单等号 = 是赋值。' },
-          { q: '如果 age = 11，哪条条件为 True？', opts: ['age < 10', 'age == 12', 'age >= 10 and age <= 12', 'age != 11'], ans: 2, exp: '11 同时满足 >=10 和 <=12！' }
-        ]
-      },
-      {
-        id: 'c3', num: 3, icon: '🤖', name: '积木&迷宫', type: 'maze',
-        title: '第 3 关：积木 ↔ Python 智能 IDE 机器人迷宫（语法检测 + AI 讲解 + Par 3 星）',
+        id: 'c3', num: 6, icon: '🤖', name: '积木&迷宫', type: 'maze',
+        title: '第 6 关：积木 ↔ Python 智能 IDE 机器人迷宫（语法检测 + AI 讲解 + Par 3 星）',
         subtitle: '1–3 年级图标积木零识字拼搭，4–6 年级写 Python 享受 IDE 自动补全、实时报错与逐行代码讲解！',
         mazes: [
           {
@@ -564,37 +3283,8 @@
         ]
       },
       {
-        id: 'c4', num: 4, icon: '🎒', name: '列表背包', type: 'quiz',
-        title: '第 4 关：list 探险背包',
-        subtitle: '用方括号 [ ] 装宝物，牢记序号从 0 开始！',
-        lesson: [
-          '<b>列表（List）</b>：<code>bag = ["apple", "map", "key"]</code>。',
-          '下标从 0 开始，<code>bag[0]</code> 是第 1 个；<code>.append(...)</code> 加到末尾；<code>len()</code> 数个数。'
-        ],
-        sample: 'bag = ["apple", "map", "key"]\nprint(bag[0])\nbag.append("gem")\nprint(len(bag))',
-        questions: [
-          { q: 'pets = ["cat", "dog", "fox"]，pets[1] 是哪只动物？', opts: ['cat', 'dog', 'fox', '报错'], ans: 1, exp: '下标从 0 开始：pets[0]="cat"，pets[1]="dog"！' },
-          { q: '怎样把 "sword" 放进列表 items 末尾？', opts: ['items.add("sword")', 'items.push("sword")', 'items.append("sword")', 'append(items, "sword")'], ans: 2, exp: '列表末尾添加方法为 .append(...)。' },
-          { q: 'nums = [10, 20, 30, 40]，len(nums) 等于多少？', opts: ['4', '3', '40', '100'], ans: 0, exp: 'len() 返回元素总数 4。' }
-        ]
-      },
-      {
-        id: 'c5', num: 5, icon: '⚡', name: '函数超能力', type: 'quiz',
-        title: '第 5 关：def 封装超能力函数',
-        subtitle: '把招式打包命名，随时调用！',
-        lesson: [
-          '用 <code>def 函数名(参数):</code> 定义函数，需要返回答案时用 <code>return</code>！'
-        ],
-        sample: 'def double(n):\n    return n * 2\nprint(double(7))',
-        questions: [
-          { q: 'Python 定义函数必须用哪个关键字？', opts: ['func', 'def', 'make', 'let'], ans: 1, exp: 'def 是 define 的缩写。' },
-          { q: 'def add_bonus(s): return s + 10；print(add_bonus(85)) 输出？', opts: ['85', '10', '95', 's + 10'], ans: 2, exp: '85 + 10 = 95。' },
-          { q: '为什么把重复代码封装成函数？', opts: ['让代码变长', '电脑强制规定', '方便复用、结构清晰易维护', '删除变量'], ans: 2, exp: '模块化复用，一次编写、到处调用！' }
-        ]
-      },
-      {
-        id: 'c6', num: 6, icon: '🐢', name: '海龟动画', type: 'turtle',
-        title: '第 6 关：Python 海龟智能 IDE & 动画画布（支持导出 PNG！）',
+        id: 'c6', num: 7, icon: '🐢', name: '海龟动画', type: 'turtle',
+        title: '第 7 关：Python 海龟智能 IDE & 动画画布（支持导出 PNG！）',
         subtitle: '写海龟代码享 IDE 补全、实时报错与 AI 讲解，支持四则运算与括号（如 360 / 5），创作几何艺术！',
         presets: [
           { name: '⭐ 金色五角星', code: 'color("#FDE047")\nfor i in range(5):\n    forward(130)\n    right(144)' },
@@ -604,10 +3294,14 @@
         ]
       }
     ];
+    const MAZE_CHAP_IDX = CHAPTERS.findIndex(c => c.type === 'maze');
+    const MAZE_CHAP = CHAPTERS[MAZE_CHAP_IDX];
+    const TURTLE_CHAP = CHAPTERS.find(c => c.type === 'turtle');
+    const MAX_STARS = CHAPTERS.length * 3;
 
     // Strict localStorage sanitizer (zero crash on corrupt/malicious JSON)
     function loadState() {
-      const def = { stars: {}, xp: 0, mazeCleared: {}, mazePar: {}, turtleRuns: 0, solvedQ: {} };
+      const def = { stars: {}, xp: 0, mazeCleared: {}, mazePar: {}, turtleRuns: 0, solvedQ: {}, solvedChal: {}, sandboxTried: {} };
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return def;
@@ -635,13 +3329,23 @@
         if (isPlainObj(p.solvedQ)) {
           Object.keys(p.solvedQ).forEach(k => { if (p.solvedQ[k]) cleanSolved[String(k).slice(0, 20)] = true; });
         }
+        const cleanChal = {};
+        if (isPlainObj(p.solvedChal)) {
+          Object.keys(p.solvedChal).forEach(k => { if (p.solvedChal[k]) cleanChal[String(k).slice(0, 20)] = true; });
+        }
+        const cleanSandbox = {};
+        if (isPlainObj(p.sandboxTried)) {
+          Object.keys(p.sandboxTried).forEach(k => { if (p.sandboxTried[k]) cleanSandbox[String(k).slice(0, 20)] = true; });
+        }
         return {
           stars: cleanStars,
           xp: Number.isFinite(Number(p.xp)) ? Math.max(0, Math.floor(Number(p.xp))) : 0,
           mazeCleared: cleanCleared,
           mazePar: cleanPar,
           turtleRuns: Number.isFinite(Number(p.turtleRuns)) ? Math.max(0, Math.floor(Number(p.turtleRuns))) : 0,
-          solvedQ: cleanSolved
+          solvedQ: cleanSolved,
+          solvedChal: cleanChal,
+          sandboxTried: cleanSandbox
         };
       } catch (_) { return def; }
     }
@@ -772,7 +3476,7 @@
               solution: sol,
               hint: '先收集所有💎宝石，再走到右下角(4,4)宝箱！可以点「🔓 看参考路线」学习 BFS 最优走法。'
             };
-            CHAPTERS[2].mazes.push(customMaze);
+            MAZE_CHAP.mazes.push(customMaze);
           }
         }
       } catch (_) {}
@@ -782,11 +3486,11 @@
       return String(code || '').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).length;
     }
 
-    const initMazeIdx = customMaze ? CHAPTERS[2].mazes.length - 1 : 0;
-    const initMaze = CHAPTERS[2].mazes[initMazeIdx];
+    const initMazeIdx = customMaze ? MAZE_CHAP.mazes.length - 1 : 0;
+    const initMaze = MAZE_CHAP.mazes[initMazeIdx];
 
     const ui = {
-      chapIdx: (startBlocks || customMaze) ? 2 : 0,
+      chapIdx: (startBlocks || customMaze) ? MAZE_CHAP_IDX : 0,
       qIdx: 0, qAns: -1, qScore: 0, qDone: false,
       mazeIdx: initMazeIdx,
       editorMode: startBlocks ? 'blocks' : 'python',
@@ -799,7 +3503,7 @@
       speedMs: 260, showHint: false, builderOpen: false,
       builderWalls: [[1,1],[1,2],[2,2],[3,1]], builderGems: [[0,2],[2,4]], shareUrl: '',
       mazeExplain: null, mazeAiLoading: false,
-      turtleCode: CHAPTERS[5].presets[0].code,
+      turtleCode: TURTLE_CHAP.presets[0].code,
       turtleLog: '点击「▶ 动画画图」看小海龟一步步画出几何魔法！支持 + - * / 和括号表达式！',
       turtleExplain: null, turtleAiLoading: false,
       turtleTimer: null,
@@ -811,6 +3515,7 @@
       if (mazeTimer) { clearTimeout(mazeTimer); mazeTimer = null; }
       if (ui.turtleTimer) { clearTimeout(ui.turtleTimer); ui.turtleTimer = null; }
       ui.mazeRunning = false;
+      if (window.SyntaxUI) SyntaxUI.stopAnim();
     }
     window.addEventListener('beforeunload', stopAllAnim);
     window.addEventListener('pagehide', stopAllAnim);
@@ -1117,7 +3822,7 @@
       if (diags.some(d => d.sev === 'error')) {
         out.push(`🔧 调试小建议：当前检测到 ${diags.filter(d => d.sev === 'error').length} 处语法小错误，先按红色提示修好就能顺利跑起来啦！`);
       } else if (mode === 'maze') {
-        const m = CHAPTERS[2].mazes[ui.mazeIdx];
+        const m = MAZE_CHAP.mazes[ui.mazeIdx];
         const lcnt = countMeaningfulLines(code);
         out.push(`✨ 编程思维点评：${hasIf ? '太酷了！你用上了 if 传感器实现自动避障！' : hasLoop ? '用上 for 循环大幅减少了重复代码，非常棒！' : '小挑战：试试把重复的 move() 放进 for 循环里，冲刺 3 星 Par！'}（当前 ${lcnt} 行 / 目标 ≤ ${m.parLines} 行）`);
       } else {
@@ -1131,7 +3836,7 @@
       if (mode === 'turtle' ? ui.turtleAiLoading : ui.mazeAiLoading) return;
       const code = mode === 'turtle' ? ui.turtleCode : (ui.editorMode === 'blocks' ? blocksToPython(ui.blocks) : ui.mazeCode);
       const mazeSnap = ui.mazeIdx;
-      const levelTitle = mode === 'turtle' ? '海龟画图' : CHAPTERS[2].mazes[ui.mazeIdx].name;
+      const levelTitle = mode === 'turtle' ? '海龟画图' : MAZE_CHAP.mazes[ui.mazeIdx].name;
       const diags = lintPythonCode(code, mode).map(d => d.msg);
       const mySeq = ++explainReqSeq;
       if (mode === 'turtle') { ui.turtleAiLoading = true; } else { ui.mazeAiLoading = true; }
@@ -1355,7 +4060,7 @@
     }
 
     function updateMazeLiveDom() {
-      const m = CHAPTERS[2].mazes[ui.mazeIdx];
+      const m = MAZE_CHAP.mazes[ui.mazeIdx];
       const activeCode = ui.editorMode === 'blocks' ? blocksToPython(ui.blocks) : ui.mazeCode;
       const lineCnt = countMeaningfulLines(activeCode);
       const parEl = document.getElementById('par-cnt-span');
@@ -1371,7 +4076,7 @@
 
     function resetMazePos() {
       stopAllAnim();
-      const m = CHAPTERS[2].mazes[ui.mazeIdx];
+      const m = MAZE_CHAP.mazes[ui.mazeIdx];
       ui.mazePos = { ...m.start };
       ui.mazeGems = new Set();
       ui.mazeVisited = new Set([`${m.start.r},${m.start.c}`]);
@@ -1504,7 +4209,7 @@
     }
 
     function finalizeMazeResult() {
-      const m = CHAPTERS[2].mazes[ui.mazeIdx];
+      const m = MAZE_CHAP.mazes[ui.mazeIdx];
       ui.mazeRunning = false;
       ui.activeLineNo = -1;
       ui.mazeStepQueue = null;
@@ -1535,7 +4240,7 @@
     }
 
     function executeOneMazeStep(singleStepMode) {
-      const m = CHAPTERS[2].mazes[ui.mazeIdx];
+      const m = MAZE_CHAP.mazes[ui.mazeIdx];
       const wallSet = new Set(m.walls.map(([r, c]) => `${r},${c}`));
       const gemSet = new Set(m.gems.map(([r, c]) => `${r},${c}`));
       const dr = [0, 1, 0, -1], dc = [1, 0, -1, 0];
@@ -1596,7 +4301,7 @@
       if (!ui.mazeStepQueue || !singleStep) {
         resetMazePos();
         try {
-          ui.mazeStepQueue = buildMazeTrace(code, CHAPTERS[2].mazes[ui.mazeIdx]);
+          ui.mazeStepQueue = buildMazeTrace(code, MAZE_CHAP.mazes[ui.mazeIdx]);
         } catch (err) {
           ui.mazeLog = `❌ 语法提示：${err.message}`;
           render(); return;
@@ -1744,7 +4449,7 @@
             if (prev < 3) state.xp += 15;
             saveState();
             syncHubActivity();
-            document.getElementById('hud-stars').textContent = `⭐ ${totalStars()} / 18`;
+            document.getElementById('hud-stars').textContent = `⭐ ${totalStars()} / ${MAX_STARS}`;
             document.getElementById('hud-xp').textContent = `⚡ XP ${state.xp}`;
             const c6Badge = document.getElementById('chap-star-c6');
             if (c6Badge) c6Badge.textContent = `⭐ ${Number(state.stars.c6) || 0}/3`;
@@ -1769,7 +4474,7 @@
 
     function render() {
       syncEye();
-      document.getElementById('hud-stars').textContent = `⭐ ${totalStars()} / 18`;
+      document.getElementById('hud-stars').textContent = `⭐ ${totalStars()} / ${MAX_STARS}`;
       document.getElementById('hud-xp').textContent = `⚡ XP ${state.xp}`;
       document.getElementById('chap-strip').innerHTML = CHAPTERS.map((c, i) => `
         <button type="button" class="chap-btn ${ui.chapIdx === i ? 'active' : ''}" data-chap="${i}">
@@ -1781,7 +4486,9 @@
 
       const ch = CHAPTERS[ui.chapIdx];
       let bodyHtml = '';
-      if (ch.type === 'quiz') {
+      if (ch.type === 'syntax') {
+        bodyHtml = SyntaxUI.renderChapter(ch, state, ui);
+      } else if (ch.type === 'quiz') {
         const q = ch.questions[ui.qIdx];
         bodyHtml = `
           <div class="two-col">
@@ -2001,8 +4708,11 @@
       }
 
       document.querySelectorAll('[data-chap]').forEach(b => b.addEventListener('click', () => {
-        stopAllAnim(); ui.chapIdx = Number(b.dataset.chap); ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render();
+        stopAllAnim(); SyntaxUI.onSwitchChapter(); ui.chapIdx = Number(b.dataset.chap); ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render();
       }));
+      if (ch.type === 'syntax') {
+        SyntaxUI.bindChapter(ch, state, ui, { render, save: () => { saveState(); syncHubActivity(); } });
+      }
       document.querySelectorAll('[data-qopt]').forEach(b => b.addEventListener('click', () => {
         const oi = Number(b.dataset.qopt); ui.qAns = oi;
         if (oi === ch.questions[ui.qIdx].ans) {
@@ -2023,7 +4733,7 @@
       const qRetry = document.getElementById('q-retry');
       if (qRetry) qRetry.addEventListener('click', () => { ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render(); });
       const qNextC = document.getElementById('q-next-chap');
-      if (qNextC) qNextC.addEventListener('click', () => { ui.chapIdx = (ui.chapIdx + 1) % CHAPTERS.length; ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render(); });
+      if (qNextC) qNextC.addEventListener('click', () => { SyntaxUI.onSwitchChapter(); ui.chapIdx = (ui.chapIdx + 1) % CHAPTERS.length; ui.qIdx = 0; ui.qAns = -1; ui.qScore = 0; ui.qDone = false; render(); });
 
       // Snippet quick-insert buttons
       document.querySelectorAll('[data-snip]').forEach(b => b.addEventListener('click', () => {
@@ -2053,7 +4763,7 @@
 
         document.querySelectorAll('[data-pick-maze]').forEach(b => b.addEventListener('click', () => {
           ui.mazeIdx = Number(b.dataset.pickMaze);
-          const mz = CHAPTERS[2].mazes[ui.mazeIdx];
+          const mz = MAZE_CHAP.mazes[ui.mazeIdx];
           ui.mazeCode = mz.starter;
           ui.blocks = (mz.starterBlocks || [{ type: 'move' }]).map(x => ({ ...x }));
           ui.blocksDirty = false;
@@ -2104,13 +4814,13 @@
         const mSol = document.getElementById('maze-sol');
         if (mSol) mSol.addEventListener('click', () => {
           ui.editorMode = 'python';
-          ui.mazeCode = CHAPTERS[2].mazes[ui.mazeIdx].solution;
+          ui.mazeCode = MAZE_CHAP.mazes[ui.mazeIdx].solution;
           resetMazePos(); ui.mazeLog = '🔓 已填入满分 Par 参考代码，快点「▶ 运行」或「⏭ 单步调试」观察每行高亮！'; render();
         });
         const mExpLocal = document.getElementById('maze-explain-local');
         if (mExpLocal) mExpLocal.addEventListener('click', () => {
           const code = ui.editorMode === 'blocks' ? blocksToPython(ui.blocks) : ui.mazeCode;
-          ui.mazeExplain = { source: '本地少儿代码解析引擎（0 延迟）', text: generateLocalExplanation(code, 'maze', CHAPTERS[2].mazes[ui.mazeIdx].name) };
+          ui.mazeExplain = { source: '本地少儿代码解析引擎（0 延迟）', text: generateLocalExplanation(code, 'maze', MAZE_CHAP.mazes[ui.mazeIdx].name) };
           renderExplainBox('maze');
         });
         const mExpAi = document.getElementById('maze-explain-ai');
@@ -2133,7 +4843,7 @@
           const chk = checkMazeSolvable(ui.builderWalls, ui.builderGems);
           if (!chk.ok) { ui.shareUrl = `⚠️ 无法试玩：${chk.reason}`; render(); return; }
           const sol = buildCustomSolution(ui.builderWalls, ui.builderGems);
-          const idx = CHAPTERS[2].mazes.findIndex(x => x.id === 'my_custom');
+          const idx = MAZE_CHAP.mazes.findIndex(x => x.id === 'my_custom');
           const built = {
             id: 'my_custom', builtin: false, name: '🏗️ 我的自定义迷宫', goalTip: '试玩你自己设计的迷宫！收齐宝石抵达宝箱！',
             parLines: Math.max(4, countMeaningfulLines(sol)),
@@ -2144,8 +4854,8 @@
             solution: sol,
             hint: '先观察空地通道拿完所有宝石，再走向右下角 (4,4)！点「看满分代码」可参考自动寻路解！'
           };
-          if (idx === -1) { CHAPTERS[2].mazes.push(built); ui.mazeIdx = CHAPTERS[2].mazes.length - 1; }
-          else { CHAPTERS[2].mazes[idx] = built; ui.mazeIdx = idx; }
+          if (idx === -1) { MAZE_CHAP.mazes.push(built); ui.mazeIdx = MAZE_CHAP.mazes.length - 1; }
+          else { MAZE_CHAP.mazes[idx] = built; ui.mazeIdx = idx; }
           ui.mazeCode = built.starter; ui.blocks = [{ type: 'move' }]; ui.blocksDirty = false; ui.builderOpen = false; resetMazePos(); render();
         });
         const shareC = document.getElementById('btn-share-custom');
@@ -2172,7 +4882,7 @@
         if (cv) paintTurtleBase(cv.getContext('2d'), cv, [], cv.width / 2, cv.height / 2, -Math.PI / 2);
 
         document.querySelectorAll('[data-tpreset]').forEach(b => b.addEventListener('click', () => {
-          ui.turtleCode = CHAPTERS[5].presets[Number(b.dataset.tpreset)].code; ui.turtleExplain = null; render(); runTurtleAnimated(true);
+          ui.turtleCode = TURTLE_CHAP.presets[Number(b.dataset.tpreset)].code; ui.turtleExplain = null; render(); runTurtleAnimated(true);
         }));
         const tRun = document.getElementById('turtle-run');
         if (tRun) tRun.addEventListener('click', () => runTurtleAnimated(true));
