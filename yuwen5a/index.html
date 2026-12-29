@@ -43,6 +43,29 @@ html, body {
 
 button, input, select { font-family: inherit; }
 
+/* Crisp Chinese textbook emphasis dots (加点字 / 加点成语) */
+.dot-char {
+  display: inline-block;
+  position: relative;
+  font-weight: 900;
+  color: #9F1239;
+  padding-bottom: 5px;
+  line-height: 1.2;
+}
+.dot-char::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #BE123C;
+  transform: translateX(-50%);
+}
+.opt-btn.correct .dot-char { color: #065F46; }
+.opt-btn.correct .dot-char::after { background: #047857; }
+
 /* ================= TOPBAR ================= */
 .topbar {
   position: sticky; top: 0; z-index: 60;
@@ -829,6 +852,76 @@ button, input, select { font-family: inherit; }
   tickCrossPomo();
   setInterval(tickCrossPomo, 1000);
   window.addEventListener('storage', function(e) { if (!e || e.key === POMO_KEY) tickCrossPomo(); });
+
+  // Global 20-minute active study eye-rest reminder (persists across all Study Hub pages!)
+  var EYE_STUDY_KEY = 'study_hub_eye_study_v1';
+  var EYE_INTERVAL_SEC = 20 * 60;
+  var eyeModalOpen = false;
+  function readEyeStudy() {
+    var t = ymd();
+    try {
+      var r = JSON.parse(localStorage.getItem(EYE_STUDY_KEY) || 'null');
+      if (r && r.date === t) return { date: t, sec: Math.max(0, Number(r.sec) || 0) };
+    } catch(_) {}
+    return { date: t, sec: 0 };
+  }
+  function writeEyeStudy(sec) {
+    try { localStorage.setItem(EYE_STUDY_KEY, JSON.stringify({ date: ymd(), sec: Math.max(0, Math.floor(sec)) })); } catch(_) {}
+  }
+  function showEyeRestReminder() {
+    if (eyeModalOpen) return;
+    eyeModalOpen = true;
+    chime();
+    var old = document.getElementById('sh-eye20-reminder');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'sh-eye20-reminder';
+    box.className = 'sh-pomo-toast';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', '每学习20分钟护眼休息提醒');
+    box.innerHTML =
+      '<div style="font-size:15.5px;font-weight:900;">👀 已经认真学习满 20 分钟啦！起来休息眼睛吧～</div>' +
+      '<div style="font-size:13px;font-weight:700;">🌿 20-20-20 护眼法：抬头看 <b>6 米外远处 20 秒</b>，慢慢眨眼 10 次，顺便喝口温水！</div>' +
+      '<div class="sh-pomo-toast-btns">' +
+        '<button type="button" class="sh-pt-btn" id="sh-er-start20">👁️ 开启 20 秒远眺倒计时</button>' +
+        '<button type="button" class="sh-pt-btn sec" id="sh-er-dismiss">✓ 休息好了，继续学习</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    var erH = null;
+    var sBtn = document.getElementById('sh-er-start20');
+    var dBtn = document.getElementById('sh-er-dismiss');
+    function done() {
+      if (erH) { clearInterval(erH); erH = null; }
+      writeEyeStudy(0);
+      eyeModalOpen = false;
+      box.remove();
+    }
+    if (dBtn) dBtn.addEventListener('click', done);
+    if (sBtn) sBtn.addEventListener('click', function() {
+      if (erH) return;
+      var left = 20;
+      sBtn.disabled = true;
+      sBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...';
+      erH = setInterval(function() {
+        left--;
+        if (left > 0) { sBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...'; return; }
+        clearInterval(erH); erH = null; chime();
+        try {
+          var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+          if (m && typeof m === 'object') { m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1; m.xp = (Number(m.xp) || 0) + 5; localStorage.setItem(METHODS_KEY, JSON.stringify(m)); }
+        } catch(_) {}
+        sBtn.textContent = '✅ 护眼休息完成！(+5 XP)';
+        setTimeout(done, 1100);
+      }, 1000);
+    });
+  }
+  setInterval(function() {
+    if (document.hidden || eyeModalOpen) return;
+    var st = readEyeStudy();
+    var next = st.sec + 1;
+    writeEyeStudy(next);
+    if (next >= EYE_INTERVAL_SEC) showEyeRestReminder();
+  }, 1000);
 })();
 </script>
 
@@ -955,10 +1048,10 @@ const Engine = (() => {
       },
       parent: {
         pin: null,
-        starsPerCoin: 5,
-        minsPerCoin: 5,
+        starsPerCoin: 10,
+        minsPerCoin: 3,
         dailyLimitMin: 15,
-        strictUnlock: false // Default open for flexible final-exam revision; parents can enable strict lock anytime!
+        strictUnlock: false // Default open for flexible practice; parents can enable strict lock anytime!
       },
       stats: { answered: 0, correct: 0, combo: 0, bestCombo: 0 },
       prefs: { muted: false }
@@ -975,6 +1068,12 @@ const Engine = (() => {
         state = Object.assign(base, p);
         state.arcade = Object.assign(defaultState().arcade, p.arcade || {});
         state.parent = Object.assign(defaultState().parent, p.parent || {});
+        // Tighten legacy easy defaults (5 stars/coin, 5 min/coin) when no parent PIN is locked, and cap daily limit at 15 min
+        if (!state.parent.pin && state.parent.starsPerCoin === 5 && state.parent.minsPerCoin === 5) {
+          state.parent.starsPerCoin = 10;
+          state.parent.minsPerCoin = 3;
+        }
+        state.parent.dailyLimitMin = Math.min(15, Math.max(5, Number(state.parent.dailyLimitMin) || 15));
         state.stats = Object.assign(defaultState().stats, p.stats || {});
         state.prefs = Object.assign(defaultState().prefs, p.prefs || {});
       } catch (_) { state = base; }
@@ -1176,15 +1275,37 @@ const Engine = (() => {
     return ids.map(id => DATA.questions.find(q => q.id === id)).filter(Boolean).map(prepareQuestion);
   }
 
-  // ==================== ARCADE TIME & TICKETS ====================
-  function dailyLimitSec() { return (Number(getState().parent.dailyLimitMin) || 15) * 60; }
-  function ticketSec() { return (Number(getState().parent.minsPerCoin) || 5) * 60; }
-  function dailyLeftSec() { return Math.max(0, dailyLimitSec() - (getState().arcade.usedSec || 0)); }
+  // ==================== ARCADE TIME & TICKETS (SHARED 15-MIN/DAY GLOBAL CAP) ====================
+  const GLOBAL_ARCADE_KEY = 'study_hub_arcade_daily_v1';
+  function readGlobalArcade() {
+    const t = todayStr();
+    try {
+      const r = JSON.parse(window.localStorage.getItem(GLOBAL_ARCADE_KEY) || 'null');
+      if (r && r.date === t) return { date: t, usedSec: Math.max(0, Number(r.usedSec) || 0), activeUntil: Number(r.activeUntil) || 0 };
+    } catch (_) {}
+    return { date: t, usedSec: 0, activeUntil: 0 };
+  }
+  function writeGlobalArcade(rec) {
+    try { window.localStorage.setItem(GLOBAL_ARCADE_KEY, JSON.stringify(rec)); } catch (_) {}
+  }
+  function dailyLimitSec() { return Math.min(15, Math.max(5, Number(getState().parent.dailyLimitMin) || 15)) * 60; }
+  function ticketSec() { return (Number(getState().parent.minsPerCoin) || 3) * 60; }
+  function dailyLeftSec() {
+    const localUsed = getState().arcade.usedSec || 0;
+    const globalUsed = readGlobalArcade().usedSec || 0;
+    return Math.max(0, dailyLimitSec() - Math.max(localUsed, globalUsed));
+  }
   function activeTicketLeftSec() {
     const s = getState();
-    if (!s.arcade.activeUntil) return 0;
-    const rem = Math.ceil((s.arcade.activeUntil - Date.now()) / 1000);
-    if (rem <= 0) { s.arcade.activeUntil = 0; save(); return 0; }
+    const g = readGlobalArcade();
+    const until = Math.max(s.arcade.activeUntil || 0, g.activeUntil || 0);
+    if (!until) return 0;
+    const rem = Math.ceil((until - Date.now()) / 1000);
+    if (rem <= 0) {
+      s.arcade.activeUntil = 0; save();
+      if (g.activeUntil) { g.activeUntil = 0; writeGlobalArcade(g); }
+      return 0;
+    }
     return rem;
   }
   function redeemArcadeTicket() {
@@ -1194,10 +1315,14 @@ const Engine = (() => {
     if (leftToday <= 0) return { ok: false, reason: 'daily_limit' };
     if (s.coins < 1) return { ok: false, reason: 'no_coins' };
     const grant = Math.min(ticketSec(), leftToday);
+    const g = readGlobalArcade();
+    const newUsed = Math.max(s.arcade.usedSec || 0, g.usedSec || 0) + grant;
+    const until = Date.now() + grant * 1000;
     s.coins -= 1;
-    s.arcade.usedSec = (s.arcade.usedSec || 0) + grant;
-    s.arcade.activeUntil = Date.now() + grant * 1000;
+    s.arcade.usedSec = newUsed;
+    s.arcade.activeUntil = until;
     save();
+    writeGlobalArcade({ date: todayStr(), usedSec: newUsed, activeUntil: until });
     return { ok: true, sec: grant };
   }
   function recordArcadeScore(gameId, score) {
@@ -2127,6 +2252,32 @@ const App = (() => {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function dotWrap(text) {
+    return Array.from(String(text || '')).map(ch => `<span class="dot-char">${esc(ch)}</span>`).join('');
+  }
+  function renderYwText(str, q, isOption) {
+    const raw = String(str == null ? '' : str);
+    const qPrompt = q && q.q ? String(q.q) : '';
+    const wantsDots = qPrompt.includes('加点') || qPrompt.includes('带点') || qPrompt.includes('读音完全正确');
+    if (!wantsDots) return esc(raw);
+
+    // Special case: yw_4_yuandi_125 (加点成语)
+    if (q && q.id === 'yw_4_yuandi_125' && isOption) {
+      let html = esc(raw);
+      ['呕心沥血', '足智多谋', '兴高采烈', '处心积虑'].forEach(idiom => {
+        if (html.includes(idiom)) html = html.replace(idiom, dotWrap(idiom));
+      });
+      return html;
+    }
+    // Special case: yw_1_zici_4 (加点字「落」)
+    if (q && q.id === 'yw_1_zici_4') {
+      return esc(raw).replace(/落/g, '<span class="dot-char">落</span>');
+    }
+    // Prompt: keep plain except explicit dotted target quotes
+    if (!isOption) return esc(raw);
+    // Pronunciation options: add crisp crimson dot under every character directly before （pinyin）
+    return esc(raw).replace(/([\u4e00-\u9fa5])(?=（[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s]+）)/g, '<span class="dot-char">$1</span>');
+  }
 
   // Cute Chinese Scholar Fox Mascot SVG (wearing scholar cap!)
   function mascotSvg(mood = 'happy') {
@@ -2525,7 +2676,7 @@ const App = (() => {
         </div>
       `;
     } else {
-      bodyHtml += `<h2 class="q-prompt">${esc(q.q)}</h2>`;
+      bodyHtml += `<h2 class="q-prompt">${renderYwText(q.q, q, false)}</h2>`;
     }
 
     if (q.t === 'choice' || q.t === 'judge') {
@@ -2542,7 +2693,7 @@ const App = (() => {
             return `
               <button class="opt-btn ${cls}" data-pick-opt="${idx}" ${qz.answered ? 'disabled' : ''}>
                 <span class="opt-key">${letters[idx]}</span>
-                <span>${esc(opt)}</span>
+                <span>${renderYwText(opt, q, true)}</span>
               </button>
             `;
           }).join('')}

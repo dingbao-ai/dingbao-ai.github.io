@@ -495,6 +495,76 @@
   tickCrossPomo();
   setInterval(tickCrossPomo, 1000);
   window.addEventListener('storage', function(e) { if (!e || e.key === POMO_KEY) tickCrossPomo(); });
+
+  // Global 20-minute active study eye-rest reminder (persists across all Study Hub pages!)
+  var EYE_STUDY_KEY = 'study_hub_eye_study_v1';
+  var EYE_INTERVAL_SEC = 20 * 60;
+  var eyeModalOpen = false;
+  function readEyeStudy() {
+    var t = ymd();
+    try {
+      var r = JSON.parse(localStorage.getItem(EYE_STUDY_KEY) || 'null');
+      if (r && r.date === t) return { date: t, sec: Math.max(0, Number(r.sec) || 0) };
+    } catch(_) {}
+    return { date: t, sec: 0 };
+  }
+  function writeEyeStudy(sec) {
+    try { localStorage.setItem(EYE_STUDY_KEY, JSON.stringify({ date: ymd(), sec: Math.max(0, Math.floor(sec)) })); } catch(_) {}
+  }
+  function showEyeRestReminder() {
+    if (eyeModalOpen) return;
+    eyeModalOpen = true;
+    chime();
+    var old = document.getElementById('sh-eye20-reminder');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'sh-eye20-reminder';
+    box.className = 'sh-pomo-toast';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', '每学习20分钟护眼休息提醒');
+    box.innerHTML =
+      '<div style="font-size:15.5px;font-weight:900;">👀 已经认真学习满 20 分钟啦！起来休息眼睛吧～</div>' +
+      '<div style="font-size:13px;font-weight:700;">🌿 20-20-20 护眼法：抬头看 <b>6 米外远处 20 秒</b>，慢慢眨眼 10 次，顺便喝口温水！</div>' +
+      '<div class="sh-pomo-toast-btns">' +
+        '<button type="button" class="sh-pt-btn" id="sh-er-start20">👁️ 开启 20 秒远眺倒计时</button>' +
+        '<button type="button" class="sh-pt-btn sec" id="sh-er-dismiss">✓ 休息好了，继续学习</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    var erH = null;
+    var sBtn = document.getElementById('sh-er-start20');
+    var dBtn = document.getElementById('sh-er-dismiss');
+    function done() {
+      if (erH) { clearInterval(erH); erH = null; }
+      writeEyeStudy(0);
+      eyeModalOpen = false;
+      box.remove();
+    }
+    if (dBtn) dBtn.addEventListener('click', done);
+    if (sBtn) sBtn.addEventListener('click', function() {
+      if (erH) return;
+      var left = 20;
+      sBtn.disabled = true;
+      sBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...';
+      erH = setInterval(function() {
+        left--;
+        if (left > 0) { sBtn.textContent = '👁️ 正在远眺休息 ' + left + ' 秒...'; return; }
+        clearInterval(erH); erH = null; chime();
+        try {
+          var m = JSON.parse(localStorage.getItem(METHODS_KEY) || '{}');
+          if (m && typeof m === 'object') { m.eyeBreaksDone = (Number(m.eyeBreaksDone) || 0) + 1; m.xp = (Number(m.xp) || 0) + 5; localStorage.setItem(METHODS_KEY, JSON.stringify(m)); }
+        } catch(_) {}
+        sBtn.textContent = '✅ 护眼休息完成！(+5 XP)';
+        setTimeout(done, 1100);
+      }, 1000);
+    });
+  }
+  setInterval(function() {
+    if (document.hidden || eyeModalOpen) return;
+    var st = readEyeStudy();
+    var next = st.sec + 1;
+    writeEyeStudy(next);
+    if (next >= EYE_INTERVAL_SEC) showEyeRestReminder();
+  }, 1000);
 })();
 </script>
 
