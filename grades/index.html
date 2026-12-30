@@ -854,7 +854,9 @@
       const lower = langPrefix.toLowerCase();
       const matches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith(lower));
       if (!matches.length) return null;
-      return lower === 'en' ? (matches.find(v => /Daniel|Samantha|Karen|Moira|Serena/i.test(v.name)) || matches[0]) : (matches.find(v => /Ting|Meijia|Sinji|Xiaoxiao|Chinese/i.test(v.name)) || matches[0]);
+      return lower === 'en'
+        ? (matches.find(v => /Sonia|Libby|Serena|Martha|Kate|Samantha|Jenny|Aria|Karen|Moira/i.test(v.name)) || matches[0])
+        : (matches.find(v => /Xiaoyi|Xiaoxiao|Tingting|Ting-Ting|Meijia|Sinji|Chinese/i.test(v.name)) || matches[0]);
     }
     function setSpeakingHighlight(tagId) { document.querySelectorAll('[data-speak-id]').forEach(b => b.classList.toggle('speaking', !!tagId && b.dataset.speakId === tagId)); }
     function stopSpeak() {
@@ -894,19 +896,39 @@
       stopSpeak(); stopRec(true); revokeAllRecUrls();
     });
 
+    let g16YdAudio = null;
     function speakText(text, lang, rate, tagId) {
-      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); return; }
       stopSpeak();
       const myToken = ++speakToken; ui.speakingId = tagId || null; setSpeakingHighlight(tagId);
-      const u = new SpeechSynthesisUtterance(plainText(text, lang));
-      u.lang = lang === 'en' ? 'en-GB' : 'zh-CN'; u.rate = rate;
-      const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
-      activeUtterance = u;
-      u.onend = u.onerror = () => {
+      const clean = plainText(text, lang);
+      const finish = () => {
         if (myToken !== speakToken) return;
-        speakTimer = setTimeout(() => { if (myToken !== speakToken) return; ui.speakingId = null; activeUtterance = null; setSpeakingHighlight(null); }, 320);
+        speakTimer = setTimeout(() => { if (myToken !== speakToken) return; ui.speakingId = null; activeUtterance = null; setSpeakingHighlight(null); }, 280);
       };
-      setTimeout(() => { if (myToken === speakToken) { try { window.speechSynthesis.speak(u); } catch (_) {} } }, 30);
+      const fallbackTTS = () => {
+        if (myToken !== speakToken) return;
+        if (!('speechSynthesis' in window)) { finish(); return; }
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = lang === 'en' ? 'en-GB' : 'zh-CN'; u.rate = rate; u.pitch = 1.02;
+        const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+        activeUtterance = u;
+        u.onend = u.onerror = finish;
+        setTimeout(() => { if (myToken === speakToken) { try { window.speechSynthesis.speak(u); } catch (_) { finish(); } } }, 30);
+      };
+      if (lang === 'en' && typeof Audio !== 'undefined' && clean.length <= 150) {
+        if (!g16YdAudio) { g16YdAudio = new Audio(); g16YdAudio.preload = 'none'; }
+        g16YdAudio.pause();
+        g16YdAudio.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+        g16YdAudio.preservesPitch = true;
+        g16YdAudio.playbackRate = Math.max(0.68, Math.min(1.08, (rate || 0.85) + 0.05));
+        g16YdAudio.onended = finish;
+        g16YdAudio.onerror = fallbackTTS;
+        const p = g16YdAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(fallbackTTS);
+        return;
+      }
+      if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); finish(); return; }
+      fallbackTTS();
     }
 
     function getGradeObj(gNum) { return GRADES_DATA.find(x => x.grade === gNum) || GRADES_DATA[0]; }

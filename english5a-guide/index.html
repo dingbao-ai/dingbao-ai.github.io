@@ -961,18 +961,35 @@
     });
     document.getElementById('btn-print').addEventListener('click', () => window.print());
 
-    // Make English code spans click-to-speak at comfortable 0.78x speed
+    // Make English code spans click-to-speak with natural Youdao studio audio (+ female TTS fallback)
+    const guideAudio = new Audio();
+    guideAudio.preload = 'none';
     document.querySelectorAll('code').forEach(el => {
       const txt = el.textContent.trim();
       if (/^[A-Za-z]/.test(txt) && txt.length >= 2 && txt.length <= 120) {
         el.classList.add('speakable');
         el.title = '点击朗读英文发音';
         el.addEventListener('click', () => {
-          if (!('speechSynthesis' in window)) return;
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(txt.replace(/___/g, ' '));
-          u.lang = 'en-GB'; u.rate = 0.78;
-          window.speechSynthesis.speak(u);
+          const clean = txt.replace(/___/g, ' ').replace(/\s+/g, ' ').trim();
+          const fallbackTTS = () => {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean);
+            const vs = (window.speechSynthesis.getVoices() || []).filter(v => /^en/i.test(v.lang));
+            const fem = vs.find(v => /Sonia|Libby|Serena|Martha|Kate|Samantha|Jenny|Aria|Google UK English Female/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || vs[0];
+            if (fem) { u.voice = fem; u.lang = fem.lang; } else { u.lang = 'en-GB'; }
+            u.rate = 0.80; u.pitch = 1.02;
+            window.speechSynthesis.speak(u);
+          };
+          try {
+            guideAudio.pause();
+            guideAudio.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=1`;
+            guideAudio.preservesPitch = true;
+            guideAudio.playbackRate = 0.86;
+            guideAudio.onerror = fallbackTTS;
+            const p = guideAudio.play();
+            if (p && typeof p.catch === 'function') p.catch(fallbackTTS);
+          } catch (_) { fallbackTTS(); }
         });
       }
     });

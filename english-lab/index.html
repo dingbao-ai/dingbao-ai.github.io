@@ -937,9 +937,8 @@
             const l = (v.lang || '').toLowerCase();
             if (wantUs ? l.includes('us') : l.includes('gb')) sc += 20;
             if (/Premium|Enhanced|Natural|Neural|Siri/i.test(n)) sc += 30;
-            if (vp.id === 'uk_m' && /Daniel|Arthur|Oliver|Malcolm|Ryan/i.test(n)) sc += 15;
-            if (vp.id === 'uk_f' && /Serena|Martha|Stephanie|Kate|Sonia/i.test(n)) sc += 15;
-            if (vp.id === 'us_f' && /Ava|Samantha|Allison|Zoe|Nicky|Jenny/i.test(n)) sc += 15;
+            if (/Serena|Martha|Stephanie|Kate|Sonia|Libby|Ava|Samantha|Allison|Zoe|Nicky|Jenny|Aria/i.test(n)) sc += 22;
+            if (/Daniel|Arthur|Oliver|Malcolm|Ryan|Eddy|Reed|Rocko/i.test(n)) sc -= 12;
             return sc;
           };
           vs.sort((a, b) => rankVoice(b) - rankVoice(a));

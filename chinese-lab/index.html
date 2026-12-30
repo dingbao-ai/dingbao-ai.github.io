@@ -700,7 +700,10 @@
         if (myToken !== speakToken) return;
         try {
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'zh-CN'; u.rate = rate || 0.85;
+          u.lang = 'zh-CN'; u.rate = rate || 0.85; u.pitch = 1.02;
+          const vs = (window.speechSynthesis.getVoices() || []).filter(v => /^zh/i.test(v.lang));
+          const fem = vs.find(v => /Xiaoyi|Xiaoxiao|Tingting|Ting-Ting|Meijia|Huihui|Yaoyao|Google\s*普通话/i.test(v.name)) || vs[0];
+          if (fem) { u.voice = fem; u.lang = fem.lang; }
           if (onDone) {
             u.onend = () => { if (myToken === speakToken) onDone(); };
             u.onerror = () => { if (myToken === speakToken) onDone(); };
